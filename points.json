@@ -610,6 +610,46 @@
    "lng": 7.78025,
    "x": 0,
    "d": "Lieu marqué sur la carte Google Earth des équipes."
+  },
+  {
+   "t": "secours",
+   "n": "Polizeirevier Kehl",
+   "lat": 48.57188,
+   "lng": 7.81408,
+   "x": 1,
+   "d": "Herderstraße 1, 77694 Kehl · source OpenStreetMap/Overture",
+   "tel": "+4978518930",
+   "telh": "+49 7851 8930"
+  },
+  {
+   "t": "secours",
+   "n": "Centre de coopération policière et douanière franco-allemand",
+   "lat": 48.57874,
+   "lng": 7.80453,
+   "x": 1,
+   "d": "Hafenstraße 5, 77694 Kehl · source OpenStreetMap/Overture",
+   "tel": "+49785188950",
+   "telh": "+49 7851 88950"
+  },
+  {
+   "t": "secours",
+   "n": "Ortenau Klinikum Kehl (hôpital)",
+   "lat": 48.56802,
+   "lng": 7.81159,
+   "x": 1,
+   "d": "Kanzmattstraße 2, 77694 Kehl · source OpenStreetMap/Overture",
+   "tel": "+4978518730",
+   "telh": "+49 7851 8730"
+  },
+  {
+   "t": "secours",
+   "n": "Commissariat de police du Neuhof",
+   "lat": 48.54696,
+   "lng": 7.77085,
+   "x": 1,
+   "d": "8 rue Jean Mermoz, Strasbourg · source OpenStreetMap/Overture",
+   "tel": "+33369738780",
+   "telh": "03 69 73 87 80"
   }
  ]
 }
