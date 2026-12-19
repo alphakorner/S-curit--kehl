@@ -173,6 +173,7 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style id="lk-hub">
+.lk-mailbox{margin-top:14px;display:grid;gap:8px}.lk-mailbox .lk-send{margin:0;text-decoration:none}.lk-gm{display:block;text-align:center;text-decoration:none;padding:12px}.is-off{opacity:.4;pointer-events:none;filter:grayscale(.4)}.lk-addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:rgba(220,240,255,.06);border:1px dashed rgba(220,240,255,.25);font-size:14px}.lk-addr b{color:#fff;font-size:16px;user-select:all}
 .gp-globe-host,.gp-globe-host canvas{pointer-events:none!important;cursor:default!important;touch-action:auto!important}
 .lk-nav{position:sticky;top:10px;z-index:800;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 8px);margin:10px auto 0;padding:5px;border-radius:999px;background:rgba(10,12,16,.72);border:1px solid rgba(220,240,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.4)}.lk-nav a{color:#cfd6de;text-decoration:none;font:600 13px var(--gp-font);padding:8px 12px;border-radius:999px;transition:.2s}.lk-nav a:hover{background:rgba(255,255,255,.08);color:#fff}.lk-nav button{border:0;cursor:pointer;background:#e5293a;color:#fff;font:700 13px var(--gp-font);padding:8px 14px;border-radius:999px}@media(max-width:560px){.lk-nav a{padding:7px 8px;font-size:12px}.lk-nav a:nth-child(3){display:none}}html{scroll-behavior:smooth}[id]{scroll-margin-top:70px}#cameras.kp-card{margin-top:0}.gp-ctas .lk-info{height:48px}
 
@@ -358,16 +359,16 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
   <header><h3 id="lkMT">Transmettre une information</h3><button type="button" class="lk-x" data-close aria-label="Fermer">✕</button></header>
   <div class="lk-bd">
    <div class="urg">🚨 Vous voyez Luka maintenant ou c'est urgent ? Appelez le <a href="tel:17">17</a> (France) ou le <a href="tel:110">110</a> (Allemagne). Enquêteurs : <a href="tel:0390231305">03.90.23.13.05</a>.</div>
-   <p>Ce formulaire sert uniquement à transmettre de <b>vraies informations</b> utiles aux recherches. Merci de :</p>
+   <p>Ce contact sert uniquement à transmettre de <b>vraies informations</b> utiles aux recherches. Merci de :</p>
    <ul><li>ne signaler que ce que vous avez vu, entendu ou constaté vous-même ;</li><li>ne pas inventer, exagérer ni relayer de rumeurs ;</li><li>ne pas envoyer de messages abusifs, de canulars ou d'accusations sans fondement.</li></ul>
    <label class="lk-ck"><input type="checkbox" id="lkOk1"><span>Je certifie que mon information est sincère et que je ne fais pas d'abus.</span></label>
    <label class="lk-ck"><input type="checkbox" id="lkOk2"><span>Je comprends qu'un faux témoignage peut être puni par la loi et que les informations utiles pourront être transmises aux enquêteurs.</span></label>
-   <label class="f" for="lkWhere">Lieu</label><input type="text" id="lkWhere" placeholder="Ex. : Kehl, près de l'arrêt Hochschule/Läger">
-   <label class="f" for="lkWhen">Date et heure</label><input type="text" id="lkWhen" placeholder="Ex. : 12/12 vers 5h">
-   <label class="f" for="lkWhat">Votre information</label><textarea id="lkWhat" placeholder="Décrivez précisément ce que vous avez vu ou entendu."></textarea>
-   <label class="f" for="lkWho">Vos coordonnées (pour être recontacté)</label><input type="text" id="lkWho" placeholder="Nom, téléphone">
-   <button type="button" class="lk-info lk-send" id="lkSend" disabled>Ouvrir le mail et envoyer</button>
-   <p class="lk-mini">Votre application mail s'ouvre avec le message prérempli à <b>contact@strassgo.fr</b>. Rien n'est envoyé tant que vous n'appuyez pas sur « Envoyer ».</p>
+   <div id="lkMail" class="lk-mailbox">
+    <a class="lk-info lk-send is-off" id="lkSend" href="#" aria-disabled="true">✉️ Ouvrir mon mail</a>
+    <a class="lk-btn2 lk-gm is-off" id="lkGm" href="#" target="_blank" rel="noopener" aria-disabled="true">Ouvrir dans Gmail</a>
+    <div class="lk-addr"><span>Adresse :</span> <b id="lkAddr">contact@strassgo.fr</b> <button type="button" class="lk-btn2" id="lkCopy">Copier</button></div>
+    <p class="lk-mini">Cochez les deux cases pour activer les boutons. Indiquez dans votre mail le lieu, la date, l'heure et ce que vous avez vu.</p>
+   </div>
   </div>
  </div>
 </div>
@@ -385,11 +386,12 @@ function close(){M.classList.remove("open");document.body.style.overflow="";if(l
 document.querySelectorAll("[data-info]").forEach(function(b){b.addEventListener("click",open)});
 M.addEventListener("click",function(e){if(e.target===M||e.target.closest("[data-close]"))close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.classList.contains("open"))close()});
-function chk(){send.disabled=!(ok1.checked&&ok2.checked&&document.getElementById("lkWhat").value.trim().length>5)}
-[ok1,ok2].forEach(function(c){c.addEventListener("change",chk)});document.getElementById("lkWhat").addEventListener("input",chk);
-send.addEventListener("click",function(){if(send.disabled)return;var v=function(id){return document.getElementById(id).value.trim()||"—"};
-var body="Information concernant la disparition de Luka Gaugein\n\nLieu : "+v("lkWhere")+"\nDate et heure : "+v("lkWhen")+"\n\nInformation :\n"+v("lkWhat")+"\n\nCoordonnées : "+v("lkWho")+"\n\n—\nJ'ai certifié que cette information est sincère et sans abus.\nEnvoyé depuis le hub de recherche : "+location.href.split("#")[0];
-location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("J'ai une info · Recherche Luka Gaugein")+"&body="+encodeURIComponent(body)});
+var gm=document.getElementById("lkGm"),SUBJ="J'ai une info · Recherche Luka Gaugein",BODY="Bonjour,\n\nInformation concernant la disparition de Luka Gaugein :\n\nLieu :\nDate et heure :\nCe que j'ai vu ou entendu :\n\nMes coordonnées :\n\nJe certifie que cette information est sincère et sans abus.";
+send.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(BODY);
+gm.href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@strassgo.fr&su="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(BODY);
+function chk(){var on=ok1.checked&&ok2.checked;[send,gm].forEach(function(x){x.classList.toggle("is-off",!on);x.setAttribute("aria-disabled",!on)})}
+[ok1,ok2].forEach(function(c){c.addEventListener("change",chk)});
+document.getElementById("lkCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText("contact@strassgo.fr").then(function(){b.textContent="Copié ✓"})}catch(e){}});
 /* ===== Partage ===== */
 document.getElementById("lkShare").addEventListener("click",function(){var d={title:"Disparition inquiétante · Luka Gaugein",text:"Luka Gaugein, 21 ans, vu pour la dernière fois dans la nuit du 11/12 au 12/12 à Kehl. Infos : 03.90.23.13.05 ou le 17.",url:location.href.split("#")[0]};if(navigator.share)navigator.share(d).catch(function(){});else{try{navigator.clipboard.writeText(d.text+" "+d.url);this.textContent="Lien copié ✓"}catch(e){}}});
 /* ===== Carte en direct ===== */
