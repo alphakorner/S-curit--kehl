@@ -103,7 +103,7 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 .ak-foot b{display:block;color:#fff;font-size:18px}.ak-foot p{margin:12px 0;padding-top:12px;border-top:1px solid var(--ak-line)}.ak-foot a{color:#fff}
 </style>
 </head>
-<body><div id="note-haut" class="ak-note" role="note"><i aria-hidden="true"></i><div><b>Accès réservé à la recherche</b><span>Application active uniquement pour les recherches de Luka, à des fins de vérification.</span></div></div>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
 <main class="gp-main"><nav class="lk-nav" aria-label="Navigation du hub"><a href="#hub">Avis</a><a href="#lkMap">Carte</a><a href="#chrono">Chronologie</a><a href="#cameras">Caméras</a><a href="#aider">Aider</a><button type="button" data-info>J'ai une info</button></nav><div class="kp-w">
 <header class="kp-head">
@@ -588,4 +588,4 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var wd={t:-1,n:0};setInterval(function(){if(vid.paused)vid.play().catch(function(){});if(hls&&hls.liveSyncPosition&&vid.currentTime<hls.liveSyncPosition-6)vid.currentTime=hls.liveSyncPosition;if(vid.currentTime===wd.t){if(++wd.n>=3){wd.n=0;msg("Reconnexion au flux…");if(hls){hls.destroy();hls=null}start()}}else{wd.t=vid.currentTime;wd.n=0}},1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)vid.play().catch(function(){})});
 sync();when(function(){return window.Hls},start);loadModel();requestAnimationFrame(loop)})();
 </script>
-<footer id="note-bas" class="ak-foot"><b>Alpha Korner</b>Hub de recherche Luka Gaugein · Strasbourg–Kehl<p>Application active uniquement pour les recherches de Luka, à des fins de vérification.</p><a href="#note-haut">Retour en haut</a></footer></body></html>
+<footer id="note-bas" class="ak-foot"><b>Alpha Korner</b>Hub de recherche Luka Gaugein · Strasbourg–Kehl<p>Application active uniquement pour les recherches de Luka, à des fins de vérification.</p><a href="#">Retour en haut</a></footer></body></html>
