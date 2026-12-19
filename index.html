@@ -103,7 +103,7 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 .ak-foot b{display:block;color:#fff;font-size:18px}.ak-foot p{margin:12px 0;padding-top:12px;border-top:1px solid var(--ak-line)}.ak-foot a{color:#fff}
 </style>
 </head>
-<body>
+<body class="lk-in-hero"><div id="lkSplash" aria-hidden="true"><div class="rg"></div><b>Retrouvons <span>Luka</span></b><small>Hub de recherche · Strasbourg ⇄ Kehl</small></div><script>document.documentElement.classList.add("js");(function(){var d=false;function go(){if(d)return;d=true;var s=document.getElementById("lkSplash");s.classList.add("out");document.body.classList.add("lk-ready");setTimeout(function(){s.remove()},600)}var im=new Image();im.onload=im.onerror=function(){setTimeout(go,250)};im.src=matchMedia("(max-width:760px)").matches?"hero-pont-m.jpg":"hero-pont.jpg";setTimeout(go,2200)})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
 <main class="gp-main"><nav class="lk-nav" aria-label="Navigation du hub"><a href="#hub">Avis</a><a href="#lkMap">Carte</a><a href="#chrono">Chronologie</a><a href="#terrain">Terrain</a><a href="#urgences">Urgences</a><a href="#cameras">Caméras</a><button type="button" data-info>J'ai une info</button></nav><div class="kp-w">
 <div class="lk-herobg" aria-hidden="true"><i></i></div>
@@ -175,11 +175,35 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style id="lk-hub">
+.lk-c .lk-list b,.lk-c p b{display:inline;font-size:inherit;margin:0}
+@media(max-width:560px){.lk-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;max-width:calc(100% - 16px)}.lk-nav::-webkit-scrollbar{display:none}.lk-nav a,.lk-nav button{flex:none}.lk-nav a:nth-child(3){display:inline-block}}
+.lk-tel2{display:grid;gap:12px;max-width:900px;margin:0 auto}
+.lk-hot{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:20px;padding:18px;background:linear-gradient(90deg,#c8102e,#e5293a);box-shadow:0 12px 34px rgba(229,41,58,.4)}.lk-hot small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}.lk-hot b{display:block;font-size:clamp(28px,8vw,38px);letter-spacing:.02em;margin:4px 0}.lk-hot span{font-size:13px;color:#ffe4e6}
+.lk-grp{border-radius:18px;padding:14px;background:linear-gradient(135deg,rgba(220,240,255,.08),rgba(255,255,255,.02));border:1px solid var(--ak-line)}.lk-grp h3{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.02em}
+.lk-grp>div{display:grid;gap:8px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:620px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+.lk-grp a{display:flex;flex-direction:column;justify-content:center;min-height:68px;text-decoration:none;color:#fff;border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.28);border:1px solid rgba(220,240,255,.14);transition:border-color .2s,transform .2s}.lk-grp a:hover{border-color:#ff6b74;transform:translateY(-2px)}.lk-grp b{font-size:18px;white-space:nowrap}.lk-grp .g4 b{font-size:24px}.lk-grp span{font-size:12px;color:#9aa3ad;margin-top:2px}
+/* splash + animations */
+#lkSplash{position:fixed;inset:0;z-index:5000;background:#030304;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,visibility .5s}
+#lkSplash.out{opacity:0;visibility:hidden}
+#lkSplash .rg{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.08);border-top-color:#e5293a;animation:lk-spin .9s linear infinite}
+#lkSplash b{font:800 22px var(--gp-font);color:#fff;letter-spacing:-.01em;animation:lk-pulse 1.6s ease-in-out infinite}#lkSplash b span{color:#e5293a}
+#lkSplash small{font:600 11px var(--gp-font);letter-spacing:.2em;text-transform:uppercase;color:#6b707a}
+@keyframes lk-spin{to{transform:rotate(360deg)}}@keyframes lk-pulse{50%{opacity:.55}}
+.lk-in-hero .lk-herobg{opacity:0;transition:opacity 1s ease}.lk-ready .lk-herobg{opacity:1}
+.lk-in-hero .kp-head>*{opacity:0;transform:translateY(18px)}
+.lk-ready .kp-head>*{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.lk-ready .kp-head>*:nth-child(2){transition-delay:.12s}.lk-ready .kp-head>*:nth-child(3){transition-delay:.24s}.lk-ready .kp-head>*:nth-child(4){transition-delay:.36s}.lk-ready .kp-head>*:nth-child(5){transition-delay:.48s}.lk-ready .kp-head>*:nth-child(6){transition-delay:.6s}
+.js .rv{transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)!important}
+.js .rv>*{transition:opacity .45s ease,transform .45s ease}.js .rv:not(.in)>*{opacity:0;transform:translateY(14px)}
+.js .rv.in>*:nth-child(2){transition-delay:.08s}.js .rv.in>*:nth-child(3){transition-delay:.16s}.js .rv.in>*:nth-child(4){transition-delay:.24s}.js .rv.in>*:nth-child(5){transition-delay:.32s}.js .rv.in>*:nth-child(6){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){#lkSplash{display:none}.lk-in-hero .kp-head>*,.lk-in-hero .lk-herobg,.js .rv:not(.in)>*{opacity:1!important;transform:none!important}}
+.lk-credit{text-align:center;padding:28px 16px 40px;color:#8a929c;font:13px/1.7 var(--gp-font)}.lk-credit hr{width:60px;border:0;height:2px;background:#e5293a;margin:0 auto 14px;border-radius:2px}.lk-credit b{color:#fff}.lk-credit span{display:block;color:#6b707a;font-size:12px}
 .kp-vpw canvas{filter:brightness(var(--cb,1)) contrast(var(--cc,1))}.kp-lum{position:absolute;right:10px;top:46px;z-index:4;display:flex;gap:4px}.kp-lum button{background:rgba(12,16,22,.7);color:#fff;border:1px solid rgba(220,240,255,.25);border-radius:10px;padding:6px 9px;font:700 12px var(--gp-font);cursor:pointer}.kp-lum button.on{background:#fff;color:#000}
 .lk-tap{position:absolute;inset:0;z-index:700;border:0;background:transparent;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center;padding:14px}.lk-tap span{background:rgba(10,12,16,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 16px;font:700 13px var(--gp-font);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .lk-map-card.big .lk-tap{display:none}.lk-map-card:not(.big) .leaflet-control-zoom{display:none}
 .lk-x2{display:none;position:absolute;top:10px;right:10px;z-index:900;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#e5293a;color:#fff;font:800 22px var(--gp-font);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.6)}.lk-map-card.big .lk-x2{display:block}
-.lk-map-card:not(.big) .lk-srch,.lk-map-card:not(.big) .lk-tools>*:not(#lkBig){display:none}
+.lk-map-card:not(.big) .lk-tools>*:not(#lkBig){display:none}.lk-map-card:not(.big) #lkMap{touch-action:pan-y}.lk-map-card:not(.big) .leaflet-container{cursor:zoom-in}
 .lk-map-card.big .lk-srch{padding-right:60px}
 .lk-cam{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95)!important;color:#c8102e!important;border-color:#fff!important}.lk-cam i{width:8px;height:8px;border-radius:50%;background:#e5293a;box-shadow:0 0 8px #e5293a;animation:kp-p 1.4s infinite}
 @media(min-width:761px){.lk-herobg{height:820px}.lk-herobg i{background-size:auto 100%;background-position:center top;animation-duration:40s}.lk-herobg:before{content:"";position:absolute;inset:-40px;background:url(hero-pont-m.jpg) center/cover;filter:blur(28px) brightness(.55) saturate(1.2)}}
@@ -344,13 +368,13 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 @media(prefers-reduced-motion:reduce){.lk-alert:after,.lk-fab,.lk-pin.last:before,.lk-pin.last:after{animation:none!important}}
 </style>
 <section class="lk" id="hub" aria-label="Hub de recherche Luka Gaugein">
- <div class="lk-alert" role="alert">
+ <div class="lk-alert rv" role="alert">
   <div><b>Disparu depuis</b></div>
   <div class="lk-clock" id="lkClock" aria-label="Temps écoulé depuis la disparition"><div><strong id="ckD">0</strong><small>jours</small></div><div><strong id="ckH">00</strong><small>h</small></div><div><strong id="ckM">00</strong><small>min</small></div><div><strong id="ckS">00</strong><small>s</small></div></div>
   <a class="lk-call" href="tel:0390231305">📞 03.90.23.13.05 · 17</a>
   <a class="lk-call lk-cam" href="#cameras"><i></i>📹 Caméras frontière en direct</a>
  </div>
- <div class="lk-grid">
+ <div class="lk-grid rv">
   <article class="lk-flyer" aria-label="Avis de recherche">
    <div class="lk-fh"><div class="k">AVIS DE<br>RECHERCHE</div><div class="r">disparition inquiétante<br>d'une personne <em>majeure</em></div></div>
    <div class="lk-top">
@@ -405,18 +429,13 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
   <div class="lk-c"><b>📷 Signaler avec une photo</b><p>Un objet, un vêtement, une trace ? Prenez la photo, puis envoyez-la avec l'heure et la position.</p><label class="lk-btn2 lk-file">📸 Prendre / choisir une photo<input type="file" id="lkPh" accept="image/*" capture="environment" hidden></label><img id="lkPhP" alt="" hidden><p class="lk-mini" id="lkPhM"></p></div>
  </div>
  <h2 class="lk-h rv" id="urgences"><small>Appui rapide</small>Numéros utiles</h2>
- <div class="lk-tel rv">
-  <a href="tel:0390231305" class="big"><b>03.90.23.13.05</b><span>Enquêteurs · brigade des atteintes aux personnes</span></a>
-  <a href="tel:17"><b>17</b><span>Police secours (France)</span></a>
-  <a href="tel:110"><b>110</b><span>Polizei (Allemagne)</span></a>
-  <a href="tel:112"><b>112</b><span>Urgences UE · secours</span></a>
-  <a href="tel:+49781212820"><b>+49 781 21 2820</b><span>Kriminalpolizei Offenburg</span></a>
-  <a href="tel:+4978518930"><b>+49 7851 8930</b><span>Polizeirevier Kehl · Herderstraße 1</span></a>
-  <a href="tel:+49785188950"><b>+49 7851 88950</b><span>Centre de coopération policière franco-allemand · Kehl</span></a>
-  <a href="tel:15"><b>15</b><span>SAMU (France)</span></a>
-  <a href="tel:+4978518730"><b>+49 7851 8730</b><span>Ortenau Klinikum Kehl (hôpital)</span></a>
-  <a href="tel:0388116768"><b>03 88 11 67 68</b><span>Hôpitaux universitaires de Strasbourg (standard)</span></a>
+ <div class="lk-tel2 rv">
+  <a href="tel:0390231305" class="lk-hot"><small>Enquêteurs · brigade des atteintes aux personnes</small><b>03.90.23.13.05</b><span>Toute information sur Luka</span></a>
+  <section class="lk-grp"><h3>🚨 Urgences vitales</h3><div class="g4"><a href="tel:17"><b>17</b><span>Police · France</span></a><a href="tel:110"><b>110</b><span>Polizei · Allemagne</span></a><a href="tel:112"><b>112</b><span>Urgences UE</span></a><a href="tel:15"><b>15</b><span>SAMU · France</span></a></div></section>
+  <section class="lk-grp"><h3>👮 Police locale</h3><div class="g3"><a href="tel:+4978518930"><b>+49 7851 8930</b><span>Polizeirevier Kehl</span></a><a href="tel:+49785188950"><b>+49 7851 88950</b><span>Centre coop. franco-allemand</span></a><a href="tel:+49781212820"><b>+49 781 21 2820</b><span>Kriminalpolizei Offenburg</span></a></div></section>
+  <section class="lk-grp"><h3>🏥 Hôpitaux</h3><div class="g2"><a href="tel:+4978518730"><b>+49 7851 8730</b><span>Ortenau Klinikum Kehl</span></a><a href="tel:0388116768"><b>03 88 11 67 68</b><span>Hôpitaux univ. de Strasbourg</span></a></div></section>
  </div>
+
  <p class="lk-src" style="margin-top:8px">Numéros des services allemands et des hôpitaux : données publiques OpenStreetMap / Overture. Les hôpitaux et postes de police sont aussi sur la carte (calque « Secours »).</p>
 
  <h2 class="lk-h rv" id="aider"><small>Agir</small>Comment aider</h2>
@@ -517,7 +536,7 @@ document.getElementById("lkFit").onclick=function(){if(bounds)map.fitBounds(boun
 var me=null,acc=null,fol=false,first=true;document.getElementById("lkMe").onclick=function(){fol=!fol;this.classList.toggle("on",fol);if(fol){first=true;map.locate({watch:true,enableHighAccuracy:true,maxZoom:16})}else{map.stopLocate();if(me){map.removeLayer(me);map.removeLayer(acc);me=null}}};map.on("locationfound",function(e){if(!me){acc=L.circle(e.latlng,{radius:e.accuracy,color:"#3b9bff",weight:1,fillOpacity:.12}).addTo(map);me=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#3b9bff",fillOpacity:1}).addTo(map)}else{me.setLatLng(e.latlng);acc.setLatLng(e.latlng).setRadius(e.accuracy)}me.bindPopup("Vous êtes ici · "+e.latlng.lat.toFixed(6)+", "+e.latlng.lng.toFixed(6)+" (±"+Math.round(e.accuracy)+" m)");if(first){map.setView(e.latlng,16);first=false}});
 /* plein écran */
 var card=document.querySelector(".lk-map-card"),bigB=document.getElementById("lkBig");function big(on){card.classList.toggle("big",on);document.body.classList.toggle("lk-noscroll",on);bigB.textContent=on?"✕ Fermer":"⛶ Ouvrir en grand";inter(on);setTimeout(function(){map.invalidateSize();if(!on&&bounds)map.fitBounds(bounds,{padding:[10,10]})},80);if(on)history.pushState({big:1},"")}
-document.getElementById("lkTap").onclick=function(){if(!card.classList.contains("big"))big(true)};document.getElementById("lkX").onclick=function(){bigB.click()};
+document.getElementById("lkTap").onclick=function(){if(!card.classList.contains("big"))big(true)};var q0=document.getElementById("lkQ");["pointerdown","focus"].forEach(function(ev){q0.addEventListener(ev,function(){if(!card.classList.contains("big")){big(true);setTimeout(function(){q0.focus()},120)}})});document.getElementById("lkX").onclick=function(){bigB.click()};
 bigB.onclick=function(){var on=!card.classList.contains("big");if(!on&&history.state&&history.state.big){history.back();return}big(on)};window.addEventListener("popstate",function(){if(card.classList.contains("big"))big(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&card.classList.contains("big"))bigB.click()});
 /* recherche d'adresse */
 var hit=null;document.getElementById("lkSrch").onsubmit=function(e){e.preventDefault();var q=document.getElementById("lkQ").value.trim();if(!q)return;var m=q.match(/^\s*(-?\d+\.\d+)[,;\s]+(-?\d+\.\d+)\s*$/);function show(la,lo,label){if(hit)map.removeLayer(hit);hit=L.marker([la,lo]).addTo(map).bindPopup("<b>"+esc(label)+"</b>"+popB({lat:+la,lng:+lo,n:label})).openPopup();map.setView([la,lo],17)}
@@ -711,4 +730,5 @@ function lum(){var n=isNight(),b=(n?1.3:.86)+LUM*.12,c=(n?1.12:1.02)+Math.abs(LU
 document.querySelector(".kp-lum").onclick=function(e){var l=e.target.dataset.l;if(l===undefined)return;l=+l;LUM=l===0?0:Math.max(-4,Math.min(5,LUM+l));sv("kp_lum",LUM);lum()};lum();setInterval(lum,60000);
 sync();when(function(){return window.Hls},start);loadModel();requestAnimationFrame(loop)})();
 </script>
-<footer id="note-bas" class="ak-foot"><b>Alpha Korner</b>Hub de recherche Luka Gaugein · Strasbourg–Kehl<p>Application active uniquement pour les recherches de Luka, à des fins de vérification.</p><a href="#">Retour en haut</a></footer></body></html>
+<footer id="note-bas" class="ak-foot"><b>Alpha Korner</b>Hub de recherche Luka Gaugein · Strasbourg–Kehl<p>Application active uniquement pour les recherches de Luka, à des fins de vérification.</p><a href="#">Retour en haut</a></footer>
+<div class="lk-credit"><hr>Site conçu et développé par <b>Brice JCT</b><br>Ingénieur développeur de solutions web · Alpha Korner<span>© 2026 · Hub citoyen de recherche, non officiel</span></div></body></html>
