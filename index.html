@@ -106,6 +106,7 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
 <main class="gp-main"><nav class="lk-nav" aria-label="Navigation du hub"><a href="#hub">Avis</a><a href="#lkMap">Carte</a><a href="#chrono">Chronologie</a><a href="#cameras">Caméras</a><a href="#aider">Aider</a><button type="button" data-info>J'ai une info</button></nav><div class="kp-w">
+<div class="lk-herobg" aria-hidden="true"><i></i></div>
 <header class="kp-head">
 <p class="kp-tag"><i></i>Hub de recherche · Kehl ⇄ Strasbourg</p>
 <h1 class="gp-h1" id="gp-heading">Retrouvons <span class="kp-pro">Luka</span></h1>
@@ -173,6 +174,13 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style id="lk-hub">
+.lk-herobg{position:absolute;left:50%;top:-80px;width:100vw;height:1060px;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.lk-herobg i{position:absolute;inset:0;background:url(hero-pont.jpg) center 35%/cover no-repeat;animation:lk-kb 30s ease-in-out infinite alternate;will-change:transform}
+@media(max-width:760px){.lk-herobg{height:880px}.lk-herobg i{background-image:url(hero-pont-m.jpg);background-position:42% 30%}}
+.lk-herobg:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 38%,rgba(3,3,4,.15),rgba(3,3,4,.72)),linear-gradient(rgba(3,3,4,.55),rgba(3,3,4,.25) 35%,rgba(3,3,4,.6) 75%,#030304)}
+@keyframes lk-kb{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-1.5%)}}
+.kp-head,.gp-scene{position:relative;z-index:2}.gp-main{overflow-x:hidden}
+.kp-head .gp-sub{color:#d5dbe3;text-shadow:0 2px 14px rgba(0,0,0,.8)}.kp-head .gp-h1{text-shadow:0 4px 30px rgba(0,0,0,.7)}
 .lk-mailbox{margin-top:14px;display:grid;gap:8px}.lk-mailbox .lk-send{margin:0;text-decoration:none}.lk-gm{display:block;text-align:center;text-decoration:none;padding:12px}.is-off{opacity:.4;pointer-events:none;filter:grayscale(.4)}.lk-addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:rgba(220,240,255,.06);border:1px dashed rgba(220,240,255,.25);font-size:14px}.lk-addr b{color:#fff;font-size:16px;user-select:all}
 .gp-globe-host,.gp-globe-host canvas{pointer-events:none!important;cursor:default!important;touch-action:auto!important}
 .lk-nav{position:sticky;top:10px;z-index:800;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 8px);margin:10px auto 0;padding:5px;border-radius:999px;background:rgba(10,12,16,.72);border:1px solid rgba(220,240,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.4)}.lk-nav a{color:#cfd6de;text-decoration:none;font:600 13px var(--gp-font);padding:8px 12px;border-radius:999px;transition:.2s}.lk-nav a:hover{background:rgba(255,255,255,.08);color:#fff}.lk-nav button{border:0;cursor:pointer;background:#e5293a;color:#fff;font:700 13px var(--gp-font);padding:8px 14px;border-radius:999px}@media(max-width:560px){.lk-nav a{padding:7px 8px;font-size:12px}.lk-nav a:nth-child(3){display:none}}html{scroll-behavior:smooth}[id]{scroll-margin-top:70px}#cameras.kp-card{margin-top:0}.gp-ctas .lk-info{height:48px}
