@@ -110,7 +110,7 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 <header class="kp-head">
 <p class="kp-tag"><i></i>Hub de recherche · Kehl ⇄ Strasbourg</p>
 <h1 class="gp-h1" id="gp-heading">Retrouvons <span class="kp-pro">Luka</span></h1>
-<p class="gp-sub">Luka Gaugein, 21 ans, disparu dans la nuit du 11 au 12 décembre à Kehl. Avis officiel, carte des recherches en direct, chronologie et caméras de la frontière, réunis en un seul endroit.</p><div class="gp-ctas"><button type="button" class="lk-info" data-info>J'ai une info</button><a class="gp-btn gp-btn-ghost" href="#hub">Voir la carte</a></div>
+<p class="gp-sub">21 ans · disparu à Kehl dans la nuit du 11 au 12 décembre</p><div class="gp-ctas"><button type="button" class="lk-info" data-info>J'ai une info</button><a class="gp-btn gp-btn-ghost" href="#hub">Voir la carte</a></div>
 </header>
 <div class="gp-scene" aria-hidden="true">
 <div class="gp-scene-mask">
@@ -174,6 +174,17 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style id="lk-hub">
+.lk-top{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:14px 14px 10px}
+.lk-top .lk-nm{font-size:30px;line-height:1}.lk-top .lk-seen{margin:8px 0 0;font-size:13.5px;font-weight:600}
+.lk-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 12px}
+.lk-chips div{background:#fff;border:1px solid #e3e3e0;border-radius:10px;padding:7px 10px;line-height:1.2}
+.lk-chips small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a7a84;font-weight:700}
+.lk-chips b{font-size:13.5px}
+.lk-chips .hot{border-color:#e5293a;background:#fff3f4}
+.lk-cta{margin:0 14px 14px;padding:10px 12px}.lk-cta p{font-size:10.5px;margin-bottom:2px}
+.lk-alert{justify-content:center;gap:16px;padding:10px 14px}.lk-alert>div:first-child b{font-size:13px}
+.lk-call{position:relative;z-index:1;color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;white-space:nowrap}
+@media(max-width:560px){.lk-alert{gap:10px}.lk-alert>div:first-child{width:100%;text-align:center}.lk-call{width:100%;text-align:center}}
 .lk-herobg{position:absolute;left:50%;top:-80px;width:100vw;height:1060px;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .lk-herobg i{position:absolute;inset:0;background:url(hero-pont.jpg) center 35%/cover no-repeat;animation:lk-kb 30s ease-in-out infinite alternate;will-change:transform}
 @media(max-width:760px){.lk-herobg{height:880px}.lk-herobg i{background-image:url(hero-pont-m.jpg);background-position:42% 30%}}
@@ -298,29 +309,30 @@ body{background:radial-gradient(420px 320px at 0 28%,rgba(255,40,60,.16),transpa
 </style>
 <section class="lk" id="hub" aria-label="Hub de recherche Luka Gaugein">
  <div class="lk-alert" role="alert">
-  <div><b>Disparition inquiétante · Luka Gaugein, 21 ans</b><br><span>Vu pour la dernière fois dans la nuit du 11/12 au 12/12 à Kehl</span></div>
+  <div><b>Disparu depuis</b></div>
   <div class="lk-clock" id="lkClock" aria-label="Temps écoulé depuis la disparition"><div><strong id="ckD">0</strong><small>jours</small></div><div><strong id="ckH">00</strong><small>h</small></div><div><strong id="ckM">00</strong><small>min</small></div><div><strong id="ckS">00</strong><small>s</small></div></div>
+  <a class="lk-call" href="tel:0390231305">📞 03.90.23.13.05 · 17</a>
  </div>
  <div class="lk-grid">
   <article class="lk-flyer" aria-label="Avis de recherche">
    <div class="lk-fh"><div class="k">AVIS DE<br>RECHERCHE</div><div class="r">disparition inquiétante<br>d'une personne <em>majeure</em></div></div>
-   <div class="lk-fb">
+   <div class="lk-top">
     <div class="lk-ph"><img src="luka.jpg" alt="Photo de Luka Gaugein" width="320" height="392"></div>
     <div>
-     <h2 class="lk-nm">Luka <span>GAUGEIN</span></h2>
-     <p class="lk-seen">Vu pour la dernière fois dans la nuit du 11/12 au 12/12 à Kehl</p>
-     <h4>Signalement</h4>
-     <ul><li>Âge : <b>21 ans</b></li><li>Type : <b>caucasien</b></li><li>Cheveux : <b>châtain clair</b></li><li>Yeux : <b>clairs</b></li><li>Taille : <b>1,75 m environ</b></li><li>Corpulence : <b>mince athlétique</b></li></ul>
+     <h2 class="lk-nm">Luka<br><span>GAUGEIN</span></h2>
+     <p class="lk-seen">📍 Vu pour la dernière fois dans la nuit du 11/12 au 12/12 à Kehl</p>
     </div>
    </div>
-   <div class="lk-cols lk-fb" style="grid-template-columns:1fr 1fr;padding-top:0">
-    <div><h4>Tenue vestimentaire</h4><ul><li>• T-shirt noir</li><li>• Jean noir</li><li>• Chaussures claires</li></ul></div>
-    <div><h4>Signe distinctif</h4><ul><li>• Tatouage triceps gauche ancre marine</li></ul></div>
+   <div class="lk-chips">
+    <div><small>Âge</small><b>21 ans</b></div><div><small>Taille</small><b>1,75 m environ</b></div>
+    <div><small>Cheveux</small><b>châtain clair</b></div><div><small>Yeux</small><b>clairs</b></div>
+    <div><small>Type</small><b>caucasien</b></div><div><small>Corpulence</small><b>mince athlétique</b></div>
+    <div><small>Tenue</small><b>T-shirt noir · Jean noir · Chaussures claires</b></div><div class="hot"><small>Signe distinctif</small><b>Tatouage triceps gauche ancre marine</b></div>
    </div>
    <div class="lk-cta">
     <p>Si vous avez des informations, contactez les enquêteurs de la brigade des atteintes aux personnes au</p>
     <a class="lk-num" href="tel:0390231305">03.90.23.13.05</a> <span class="lk-num" style="font-size:18px">OU LE</span> <a class="lk-num" href="tel:17">17</a>
-    <span class="lk-de">Côté allemand · Kriminalpolizei Offenburg : <a href="tel:+49781212820">+49 781 21 2820</a> · urgence 110</span>
+    <span class="lk-de">🇩🇪 Polizei Offenburg <a href="tel:+49781212820">+49 781 21 2820</a> · 110</span>
    </div>
   </article>
   <div class="lk-map-card">
