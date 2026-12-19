@@ -1,524 +1,615 @@
 {
  "maj": "2026-12-19T18:40:00+01:00",
- "note": "Positions G et repères placées depuis la capture Google Earth des équipes : approximatives (±300 m).",
+ "note": "Points officiels vérifiés. Zones G et repères : relevés sur une photo de la carte des équipes, précision ±500 m.",
  "points": [
   {
    "t": "last",
    "n": "Gold Club · dernière trace",
-   "lat": 48.5738,
-   "lng": 7.8228,
-   "d": "Discothèque, Königsberger Straße, Kehl. Vu vers 4h45 le 12/12 (caméras), raccompagné dehors en t-shirt. Téléphone, veste et papiers restés sur place."
+   "lat": 48.57695,
+   "lng": 7.818545,
+   "x": 1,
+   "d": "Discothèque, Königsberger Straße 16, 77694 Kehl. Vu vers 4h45 le 12/12 (caméras), raccompagné dehors en t-shirt. Téléphone, veste et papiers restés sur place."
+  },
+  {
+   "t": "officiel",
+   "n": "Geiger-Kreuzung (carrefour Geiger)",
+   "lat": 48.57607,
+   "lng": 7.81628,
+   "x": 1,
+   "d": "Carrefour B28 (Straßburger Straße) / Königsberger Straße. Direction prise avec un homme inconnu selon la police d'Offenburg."
   },
   {
    "t": "officiel",
    "n": "Arrêt tram D Hochschule/Läger",
-   "lat": 48.5716,
-   "lng": 7.8186,
+   "lat": 48.57545,
+   "lng": 7.81599,
+   "x": 1,
    "d": "Images de vidéosurveillance citées par la presse."
   },
   {
    "t": "officiel",
-   "n": "Carrefour Geiger (Geiger-Kreuzung)",
-   "lat": 48.5722,
-   "lng": 7.8158,
-   "d": "Direction prise avec un homme inconnu selon la police d'Offenburg."
+   "n": "Gare de Kehl · tram D",
+   "lat": 48.57591,
+   "lng": 7.8073,
+   "x": 1,
+   "d": "Arrêt Kehl Bahnhof, ligne D vers Strasbourg."
   },
   {
    "t": "officiel",
-   "n": "Pont de l'Europe",
-   "lat": 48.5712,
-   "lng": 7.8006,
-   "d": "Aucune preuve qu'il ait traversé le pont (à pied ou en tram) selon la famille."
+   "n": "Pont de l'Europe (Europabrücke)",
+   "lat": 48.5737,
+   "lng": 7.80194,
+   "x": 1,
+   "d": "Pont routier Strasbourg–Kehl. Aucune preuve qu'il ait traversé, à pied ou en tram, selon la famille."
   },
   {
    "t": "officiel",
    "n": "Pont du tram Beatus-Rhenanus",
-   "lat": 48.5747,
-   "lng": 7.8031,
-   "d": "Ligne D Strasbourg–Kehl."
+   "lat": 48.57425,
+   "lng": 7.80159,
+   "x": 1,
+   "d": "Pont de la ligne D Strasbourg–Kehl."
   },
   {
    "t": "officiel",
-   "n": "Rhin · sonar, hélico, chiens",
-   "lat": 48.566,
-   "lng": 7.799,
-   "d": "Police d'Offenburg : bateau équipé d'un sonar, hélicoptère et chiens pisteurs."
+   "n": "Passerelle des Deux Rives",
+   "lat": 48.56917,
+   "lng": 7.80361,
+   "x": 1,
+   "d": "Passerelle piétonne entre le Jardin des Deux Rives et Kehl."
+  },
+  {
+   "t": "officiel",
+   "n": "Rhin · recherches sonar",
+   "lat": 48.5715,
+   "lng": 7.8022,
+   "x": 0,
+   "d": "Police d'Offenburg : bateau équipé d'un sonar, hélicoptère et chiens pisteurs. Secteur exact non publié."
   },
   {
    "t": "battue",
    "n": "Place de l'Hippodrome · RDV battue 19/12",
-   "lat": 48.5752,
-   "lng": 7.793,
-   "d": "Battue citoyenne du samedi 19 décembre, 8h, quartier du Port-du-Rhin. Plus de 750 volontaires, Cynotechnique 67 et UMIS."
+   "lat": 48.5715,
+   "lng": 7.7965,
+   "x": 1,
+   "d": "Battue citoyenne du samedi 19 décembre, 8h, quartier du Port-du-Rhin (Strasbourg). Plus de 750 volontaires, Cynotechnique 67 et UMIS."
   },
   {
    "t": "battue",
    "n": "Battue de Kehl · 16/12",
-   "lat": 48.5725,
-   "lng": 7.815,
-   "d": "Première battue, mercredi 16 décembre, une quarantaine de personnes."
+   "lat": 48.57695,
+   "lng": 7.818545,
+   "r": 700,
+   "x": 0,
+   "d": "Première battue, mercredi 16 décembre, autour de Kehl, une quarantaine de personnes. Lieu de rendez-vous non publié : zone indicative de 700 m autour du Gold Club."
   },
   {
    "t": "zone",
    "n": "G59",
-   "lat": 48.56491,
-   "lng": 7.80223,
-   "d": "Zone de recherche G59 (carte des équipes)"
+   "lat": 48.56951,
+   "lng": 7.81709,
+   "x": 0,
+   "d": "Zone de recherche G59, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G4",
-   "lat": 48.56562,
-   "lng": 7.83072,
-   "d": "Zone de recherche G4 (carte des équipes)"
+   "lat": 48.56967,
+   "lng": 7.83951,
+   "x": 0,
+   "d": "Zone de recherche G4, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G30",
-   "lat": 48.55034,
-   "lng": 7.77645,
-   "d": "Zone de recherche G30 (carte des équipes)"
+   "lat": 48.55392,
+   "lng": 7.79921,
+   "x": 0,
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G3",
-   "lat": 48.54962,
-   "lng": 7.79056,
-   "d": "Zone de recherche G3 (carte des équipes)"
+   "lat": 48.55281,
+   "lng": 7.8105,
+   "x": 0,
+   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G23",
-   "lat": 48.54422,
-   "lng": 7.76614,
-   "d": "Zone de recherche G23 (carte des équipes)"
+   "lat": 48.54737,
+   "lng": 7.79211,
+   "x": 0,
+   "d": "Zone de recherche G23, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G33",
-   "lat": 48.54458,
-   "lng": 7.78513,
-   "d": "Zone de recherche G33 (carte des équipes)"
+   "lat": 48.54734,
+   "lng": 7.80708,
+   "x": 0,
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G3",
-   "lat": 48.54188,
-   "lng": 7.82312,
-   "d": "Zone de recherche G3 (carte des équipes)"
+   "lat": 48.5435,
+   "lng": 7.83762,
+   "x": 0,
+   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G29",
-   "lat": 48.53523,
-   "lng": 7.78459,
-   "d": "Zone de recherche G29 (carte des équipes)"
+   "lat": 48.53698,
+   "lng": 7.80827,
+   "x": 0,
+   "d": "Zone de recherche G29, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G28",
-   "lat": 48.53433,
-   "lng": 7.8044,
-   "d": "Zone de recherche G28 (carte des équipes)"
+   "lat": 48.53554,
+   "lng": 7.82411,
+   "x": 0,
+   "d": "Zone de recherche G28, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G30",
-   "lat": 48.54998,
-   "lng": 7.85243,
-   "d": "Zone de recherche G30 (carte des équipes)"
+   "lat": 48.55182,
+   "lng": 7.85941,
+   "x": 0,
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G30",
-   "lat": 48.55052,
-   "lng": 7.866,
-   "d": "Zone de recherche G30 (carte des équipes)"
+   "lat": 48.55211,
+   "lng": 7.87006,
+   "x": 0,
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G33",
-   "lat": 48.54458,
-   "lng": 7.84918,
-   "d": "Zone de recherche G33 (carte des équipes)"
+   "lat": 48.54591,
+   "lng": 7.85777,
+   "x": 0,
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G33",
-   "lat": 48.53739,
-   "lng": 7.87903,
-   "d": "Zone de recherche G33 (carte des équipes)"
+   "lat": 48.53726,
+   "lng": 7.88265,
+   "x": 0,
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G30",
-   "lat": 48.53919,
-   "lng": 7.89802,
-   "d": "Zone de recherche G30 (carte des équipes)"
+   "lat": 48.53882,
+   "lng": 7.89737,
+   "x": 0,
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G16",
-   "lat": 48.53415,
-   "lng": 7.94063,
-   "d": "Zone de recherche G16 (carte des équipes)"
+   "lat": 48.53228,
+   "lng": 7.93197,
+   "x": 0,
+   "d": "Zone de recherche G16, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G32",
-   "lat": 48.52839,
-   "lng": 7.93601,
-   "d": "Zone de recherche G32 (carte des équipes)"
+   "lat": 48.526,
+   "lng": 7.92931,
+   "x": 0,
+   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G31",
-   "lat": 48.52749,
-   "lng": 7.9542,
-   "d": "Zone de recherche G31 (carte des équipes)"
+   "lat": 48.52459,
+   "lng": 7.94386,
+   "x": 0,
+   "d": "Zone de recherche G31, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G33",
-   "lat": 48.52264,
-   "lng": 7.89368,
-   "d": "Zone de recherche G33 (carte des équipes)"
+   "lat": 48.52057,
+   "lng": 7.8968,
+   "x": 0,
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G32",
-   "lat": 48.523,
-   "lng": 7.90806,
-   "d": "Zone de recherche G32 (carte des équipes)"
+   "lat": 48.52064,
+   "lng": 7.90813,
+   "x": 0,
+   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G36",
-   "lat": 48.5194,
-   "lng": 7.79761,
-   "d": "Zone de recherche G36 (carte des équipes)"
+   "lat": 48.51913,
+   "lng": 7.82133,
+   "x": 0,
+   "d": "Zone de recherche G36, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G33",
-   "lat": 48.51634,
-   "lng": 7.847,
-   "d": "Zone de recherche G33 (carte des équipes)"
+   "lat": 48.51463,
+   "lng": 7.86095,
+   "x": 0,
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G35",
-   "lat": 48.5167,
-   "lng": 7.8736,
-   "d": "Zone de recherche G35 (carte des équipes)"
+   "lat": 48.51443,
+   "lng": 7.88194,
+   "x": 0,
+   "d": "Zone de recherche G35, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G39",
-   "lat": 48.50951,
-   "lng": 7.86736,
-   "d": "Zone de recherche G39 (carte des équipes)"
+   "lat": 48.50659,
+   "lng": 7.87825,
+   "x": 0,
+   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "UMIS 1",
-   "lat": 48.50915,
-   "lng": 7.88445,
-   "d": "Zone de recherche UMIS 1 (carte des équipes)"
+   "lat": 48.50581,
+   "lng": 7.89184,
+   "x": 0,
+   "d": "Zone de recherche UMIS 1, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G17",
-   "lat": 48.50987,
-   "lng": 7.92434,
-   "d": "Zone de recherche G17 (carte des équipes)"
+   "lat": 48.50571,
+   "lng": 7.92329,
+   "x": 0,
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G17",
-   "lat": 48.49872,
-   "lng": 7.89992,
-   "d": "Zone de recherche G17 (carte des équipes)"
+   "lat": 48.49389,
+   "lng": 7.9059,
+   "x": 0,
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G17",
-   "lat": 48.49872,
-   "lng": 7.91837,
-   "d": "Zone de recherche G17 (carte des équipes)"
+   "lat": 48.49347,
+   "lng": 7.9205,
+   "x": 0,
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G21",
-   "lat": 48.50142,
-   "lng": 7.81851,
-   "d": "Zone de recherche G21 (carte des équipes)"
+   "lat": 48.49871,
+   "lng": 7.84099,
+   "x": 0,
+   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G21",
-   "lat": 48.49368,
-   "lng": 7.84836,
-   "d": "Zone de recherche G21 (carte des équipes)"
+   "lat": 48.48946,
+   "lng": 7.86596,
+   "x": 0,
+   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G55",
-   "lat": 48.50321,
-   "lng": 7.75881,
-   "d": "Zone de recherche G55 (carte des équipes)"
+   "lat": 48.50204,
+   "lng": 7.79342,
+   "x": 0,
+   "d": "Zone de recherche G55, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G51",
-   "lat": 48.50501,
-   "lng": 7.78405,
-   "d": "Zone de recherche G51 (carte des équipes)"
+   "lat": 48.50347,
+   "lng": 7.81309,
+   "x": 0,
+   "d": "Zone de recherche G51, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G52",
-   "lat": 48.50501,
-   "lng": 7.79897,
-   "d": "Zone de recherche G52 (carte des équipes)"
+   "lat": 48.50314,
+   "lng": 7.8249,
+   "x": 0,
+   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G54",
-   "lat": 48.49242,
-   "lng": 7.73086,
-   "d": "Zone de recherche G54 (carte des équipes)"
+   "lat": 48.4907,
+   "lng": 7.77317,
+   "x": 0,
+   "d": "Zone de recherche G54, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G5",
-   "lat": 48.49332,
-   "lng": 7.75881,
-   "d": "Zone de recherche G5 (carte des équipes)"
+   "lat": 48.49107,
+   "lng": 7.79514,
+   "x": 0,
+   "d": "Zone de recherche G5, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G52",
-   "lat": 48.49458,
-   "lng": 7.76641,
-   "d": "Zone de recherche G52 (carte des équipes)"
+   "lat": 48.4923,
+   "lng": 7.80094,
+   "x": 0,
+   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G6",
-   "lat": 48.49458,
-   "lng": 7.7987,
-   "d": "Zone de recherche G6 (carte des équipes)"
+   "lat": 48.49157,
+   "lng": 7.8265,
+   "x": 0,
+   "d": "Zone de recherche G6, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G53",
-   "lat": 48.48667,
-   "lng": 7.79409,
-   "d": "Zone de recherche G53 (carte des équipes)"
+   "lat": 48.4829,
+   "lng": 7.82422,
+   "x": 0,
+   "d": "Zone de recherche G53, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G47",
-   "lat": 48.48613,
-   "lng": 7.8489,
-   "d": "Zone de recherche G47 (carte des équipes)"
+   "lat": 48.48107,
+   "lng": 7.8677,
+   "x": 0,
+   "d": "Zone de recherche G47, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G60",
-   "lat": 48.48343,
-   "lng": 7.85976,
-   "d": "Zone de recherche G60 (carte des équipes)"
+   "lat": 48.47783,
+   "lng": 7.87676,
+   "x": 0,
+   "d": "Zone de recherche G60, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G45",
-   "lat": 48.48109,
-   "lng": 7.86953,
-   "d": "Zone de recherche G45 (carte des équipes)"
+   "lat": 48.47502,
+   "lng": 7.8849,
+   "x": 0,
+   "d": "Zone de recherche G45, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G46",
-   "lat": 48.47839,
-   "lng": 7.87604,
-   "d": "Zone de recherche G46 (carte des équipes)"
+   "lat": 48.47188,
+   "lng": 7.89052,
+   "x": 0,
+   "d": "Zone de recherche G46, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G43",
-   "lat": 48.47767,
-   "lng": 7.88364,
-   "d": "Zone de recherche G43 (carte des équipes)"
+   "lat": 48.47091,
+   "lng": 7.89666,
+   "x": 0,
+   "d": "Zone de recherche G43, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G49",
-   "lat": 48.48523,
-   "lng": 7.89124,
-   "d": "Zone de recherche G49 (carte des équipes)"
+   "lat": 48.47912,
+   "lng": 7.90136,
+   "x": 0,
+   "d": "Zone de recherche G49, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G39",
-   "lat": 48.47588,
-   "lng": 7.89395,
-   "d": "Zone de recherche G39 (carte des équipes)"
+   "lat": 48.46868,
+   "lng": 7.90513,
+   "x": 0,
+   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "G38",
-   "lat": 48.4703,
-   "lng": 7.90725,
-   "d": "Zone de recherche G38 (carte des équipes)"
+   "lat": 48.4622,
+   "lng": 7.91663,
+   "x": 0,
+   "d": "Zone de recherche G38, relevée sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 1",
-   "lat": 48.56922,
-   "lng": 7.78459,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.57469,
+   "lng": 7.80237,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 2",
-   "lat": 48.5694,
-   "lng": 7.80223,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.57449,
+   "lng": 7.81631,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 3",
-   "lat": 48.5658,
-   "lng": 7.79626,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.57064,
+   "lng": 7.8122,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 4",
-   "lat": 48.56203,
-   "lng": 7.82312,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.56585,
+   "lng": 7.83412,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 5",
-   "lat": 48.55753,
-   "lng": 7.85379,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.56017,
+   "lng": 7.85918,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 6",
-   "lat": 48.54728,
-   "lng": 7.77238,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.55062,
+   "lng": 7.79652,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 7",
-   "lat": 48.53649,
-   "lng": 7.75121,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.53913,
+   "lng": 7.78164,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 8",
-   "lat": 48.5239,
-   "lng": 7.7968,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.52414,
+   "lng": 7.81991,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 9",
-   "lat": 48.52354,
-   "lng": 7.83154,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.52296,
+   "lng": 7.84746,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 10",
-   "lat": 48.53595,
-   "lng": 7.91539,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.53484,
+   "lng": 7.91168,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "zone",
    "n": "Point 11",
-   "lat": 48.53289,
-   "lng": 7.96424,
-   "d": "Point de recherche sans nom (carte des équipes)"
+   "lat": 48.53035,
+   "lng": 7.95087,
+   "x": 0,
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "GSC STB Annexes Signalétique",
-   "lat": 48.57785,
-   "lng": 7.74063,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.58526,
+   "lng": 7.76608,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "COMBIDOG Démolition",
-   "lat": 48.57156,
-   "lng": 7.69829,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.57922,
+   "lng": 7.73367,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "CIRSEA · Ici Domestique et Vétérinaire",
-   "lat": 48.56347,
-   "lng": 7.70725,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.57004,
+   "lng": 7.74216,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Rue Emmanuel Levinas",
-   "lat": 48.56113,
-   "lng": 7.73981,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.56672,
+   "lng": 7.76834,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Cimetière Nord · CIRS",
-   "lat": 48.54134,
-   "lng": 7.75555,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.54442,
+   "lng": 7.78423,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Quartier Leclerc",
-   "lat": 48.53235,
-   "lng": 7.70236,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.53563,
+   "lng": 7.74369,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "CHU · Hôpitaux de Strasbourg",
-   "lat": 48.5257,
-   "lng": 7.66871,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.52901,
+   "lng": 7.71821,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Fort Foch",
-   "lat": 48.49872,
-   "lng": 7.70779,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.4982,
+   "lng": 7.75382,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Repère (nom illisible sur la capture)",
-   "lat": 48.57426,
-   "lng": 7.7257,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.5816,
+   "lng": 7.75489,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   },
   {
    "t": "repere",
    "n": "Repère (nom illisible sur la capture)",
-   "lat": 48.56922,
-   "lng": 7.75664,
-   "d": "Lieu marqué sur la carte des équipes"
+   "lat": 48.57532,
+   "lng": 7.78025,
+   "x": 0,
+   "d": "Lieu marqué sur la carte Google Earth des équipes."
   }
  ]
 }
