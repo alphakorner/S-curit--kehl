@@ -97,7 +97,8 @@
    "lat": 48.56951,
    "lng": 7.81709,
    "x": 0,
-   "d": "Zone de recherche G59, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G59, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -105,7 +106,8 @@
    "lat": 48.56967,
    "lng": 7.83951,
    "x": 0,
-   "d": "Zone de recherche G4, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G4, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -113,7 +115,8 @@
    "lat": 48.55392,
    "lng": 7.79921,
    "x": 0,
-   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -121,7 +124,8 @@
    "lat": 48.55281,
    "lng": 7.8105,
    "x": 0,
-   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -129,7 +133,8 @@
    "lat": 48.54737,
    "lng": 7.79211,
    "x": 0,
-   "d": "Zone de recherche G23, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G23, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -137,7 +142,8 @@
    "lat": 48.54734,
    "lng": 7.80708,
    "x": 0,
-   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -145,7 +151,8 @@
    "lat": 48.5435,
    "lng": 7.83762,
    "x": 0,
-   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G3, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -153,7 +160,8 @@
    "lat": 48.53698,
    "lng": 7.80827,
    "x": 0,
-   "d": "Zone de recherche G29, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G29, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -161,7 +169,8 @@
    "lat": 48.53554,
    "lng": 7.82411,
    "x": 0,
-   "d": "Zone de recherche G28, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G28, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -169,7 +178,8 @@
    "lat": 48.55182,
    "lng": 7.85941,
    "x": 0,
-   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -177,7 +187,8 @@
    "lat": 48.55211,
    "lng": 7.87006,
    "x": 0,
-   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -185,7 +196,8 @@
    "lat": 48.54591,
    "lng": 7.85777,
    "x": 0,
-   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -193,7 +205,8 @@
    "lat": 48.53726,
    "lng": 7.88265,
    "x": 0,
-   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -201,7 +214,8 @@
    "lat": 48.53882,
    "lng": 7.89737,
    "x": 0,
-   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G30, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -209,7 +223,8 @@
    "lat": 48.53228,
    "lng": 7.93197,
    "x": 0,
-   "d": "Zone de recherche G16, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G16, relevée sur la carte Google Earth des équipes.",
+   "ic": "champ"
   },
   {
    "t": "zone",
@@ -217,7 +232,8 @@
    "lat": 48.526,
    "lng": 7.92931,
    "x": 0,
-   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -225,7 +241,8 @@
    "lat": 48.52459,
    "lng": 7.94386,
    "x": 0,
-   "d": "Zone de recherche G31, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G31, relevée sur la carte Google Earth des équipes.",
+   "ic": "champ"
   },
   {
    "t": "zone",
@@ -233,7 +250,8 @@
    "lat": 48.52057,
    "lng": 7.8968,
    "x": 0,
-   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -241,7 +259,8 @@
    "lat": 48.52064,
    "lng": 7.90813,
    "x": 0,
-   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G32, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -249,7 +268,8 @@
    "lat": 48.51913,
    "lng": 7.82133,
    "x": 0,
-   "d": "Zone de recherche G36, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G36, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -257,7 +277,8 @@
    "lat": 48.51463,
    "lng": 7.86095,
    "x": 0,
-   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G33, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -265,7 +286,8 @@
    "lat": 48.51443,
    "lng": 7.88194,
    "x": 0,
-   "d": "Zone de recherche G35, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G35, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -273,7 +295,8 @@
    "lat": 48.50659,
    "lng": 7.87825,
    "x": 0,
-   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -281,7 +304,8 @@
    "lat": 48.50581,
    "lng": 7.89184,
    "x": 0,
-   "d": "Zone de recherche UMIS 1, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche UMIS 1, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -289,7 +313,8 @@
    "lat": 48.50571,
    "lng": 7.92329,
    "x": 0,
-   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -297,7 +322,8 @@
    "lat": 48.49389,
    "lng": 7.9059,
    "x": 0,
-   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes.",
+   "ic": "industrie"
   },
   {
    "t": "zone",
@@ -305,7 +331,8 @@
    "lat": 48.49347,
    "lng": 7.9205,
    "x": 0,
-   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G17, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -313,7 +340,8 @@
    "lat": 48.49871,
    "lng": 7.84099,
    "x": 0,
-   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -321,7 +349,8 @@
    "lat": 48.48946,
    "lng": 7.86596,
    "x": 0,
-   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G21, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -329,7 +358,8 @@
    "lat": 48.50204,
    "lng": 7.79342,
    "x": 0,
-   "d": "Zone de recherche G55, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G55, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -337,7 +367,8 @@
    "lat": 48.50347,
    "lng": 7.81309,
    "x": 0,
-   "d": "Zone de recherche G51, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G51, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -345,7 +376,8 @@
    "lat": 48.50314,
    "lng": 7.8249,
    "x": 0,
-   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -353,7 +385,8 @@
    "lat": 48.4907,
    "lng": 7.77317,
    "x": 0,
-   "d": "Zone de recherche G54, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G54, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -361,7 +394,8 @@
    "lat": 48.49107,
    "lng": 7.79514,
    "x": 0,
-   "d": "Zone de recherche G5, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G5, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -369,7 +403,8 @@
    "lat": 48.4923,
    "lng": 7.80094,
    "x": 0,
-   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G52, relevée sur la carte Google Earth des équipes.",
+   "ic": "champ"
   },
   {
    "t": "zone",
@@ -377,7 +412,8 @@
    "lat": 48.49157,
    "lng": 7.8265,
    "x": 0,
-   "d": "Zone de recherche G6, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G6, relevée sur la carte Google Earth des équipes.",
+   "ic": "champ"
   },
   {
    "t": "zone",
@@ -385,7 +421,8 @@
    "lat": 48.4829,
    "lng": 7.82422,
    "x": 0,
-   "d": "Zone de recherche G53, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G53, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -393,7 +430,8 @@
    "lat": 48.48107,
    "lng": 7.8677,
    "x": 0,
-   "d": "Zone de recherche G47, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G47, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -401,7 +439,8 @@
    "lat": 48.47783,
    "lng": 7.87676,
    "x": 0,
-   "d": "Zone de recherche G60, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G60, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -409,7 +448,8 @@
    "lat": 48.47502,
    "lng": 7.8849,
    "x": 0,
-   "d": "Zone de recherche G45, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G45, relevée sur la carte Google Earth des équipes.",
+   "ic": "champ"
   },
   {
    "t": "zone",
@@ -417,7 +457,8 @@
    "lat": 48.47188,
    "lng": 7.89052,
    "x": 0,
-   "d": "Zone de recherche G46, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G46, relevée sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -425,7 +466,8 @@
    "lat": 48.47091,
    "lng": 7.89666,
    "x": 0,
-   "d": "Zone de recherche G43, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G43, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -433,7 +475,8 @@
    "lat": 48.47912,
    "lng": 7.90136,
    "x": 0,
-   "d": "Zone de recherche G49, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G49, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -441,7 +484,8 @@
    "lat": 48.46868,
    "lng": 7.90513,
    "x": 0,
-   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G39, relevée sur la carte Google Earth des équipes.",
+   "ic": "foret"
   },
   {
    "t": "zone",
@@ -449,7 +493,8 @@
    "lat": 48.4622,
    "lng": 7.91663,
    "x": 0,
-   "d": "Zone de recherche G38, relevée sur la carte Google Earth des équipes."
+   "d": "Zone de recherche G38, relevée sur la carte Google Earth des équipes.",
+   "ic": "habitat"
   },
   {
    "t": "zone",
@@ -457,7 +502,8 @@
    "lat": 48.57469,
    "lng": 7.80237,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -465,7 +511,8 @@
    "lat": 48.57449,
    "lng": 7.81631,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -473,7 +520,8 @@
    "lat": 48.57064,
    "lng": 7.8122,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -481,7 +529,8 @@
    "lat": 48.56585,
    "lng": 7.83412,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -489,7 +538,8 @@
    "lat": 48.56017,
    "lng": 7.85918,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -497,7 +547,8 @@
    "lat": 48.55062,
    "lng": 7.79652,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -505,7 +556,8 @@
    "lat": 48.53913,
    "lng": 7.78164,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -513,7 +565,8 @@
    "lat": 48.52414,
    "lng": 7.81991,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -521,7 +574,8 @@
    "lat": 48.52296,
    "lng": 7.84746,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -529,7 +583,8 @@
    "lat": 48.53484,
    "lng": 7.91168,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "zone",
@@ -537,7 +592,8 @@
    "lat": 48.53035,
    "lng": 7.95087,
    "x": 0,
-   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes."
+   "d": "Point de recherche sans nom, relevé sur la carte Google Earth des équipes.",
+   "ic": "eau"
   },
   {
    "t": "repere",

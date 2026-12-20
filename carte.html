@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Carte des recherches en direct · Luka Gaugein disparu à Kehl | Retrouvons Luka</title>
+<meta name="description" content="Carte plein écran des recherches pour retrouver Luka Gaugein (21 ans), disparu à Kehl la nuit du 11 au 12 décembre 2026 : dernière trace, zones de recherche, zones fouillées, battues et repères, mise à jour en direct.">
+<link rel="canonical" href="https://alphakorner.github.io/S-curit--kehl/carte.html">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:title" content="Carte des recherches · Luka Gaugein">
+<meta property="og:description" content="Zones de recherche, dernière trace et zones fouillées, en direct.">
+<meta property="og:image" content="https://alphakorner.github.io/S-curit--kehl/og-luka.jpg">
+<meta property="og:url" content="https://alphakorner.github.io/S-curit--kehl/carte.html">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--bg:#0b0c10;--glass:rgba(18,19,25,.82);--line:rgba(255,255,255,.1);--tx:#f5f5f7;--mu:#8b8d9a;--red:#e5293a;--sh:0 10px 30px -10px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35);--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 var(--font);overflow:hidden;overscroll-behavior:none}
+#map{position:fixed;inset:0;background:#0b0c10}
+.leaflet-container{font:inherit;background:#0b0c10}
+.leaflet-control-zoom{display:none}
+.leaflet-control-attribution{background:rgba(10,11,14,.6)!important;color:#9aa0aa!important;font-size:10px;border-radius:8px 0 0 0;backdrop-filter:blur(6px)}
+.leaflet-control-attribution a{color:#cfd3da!important}
+.gl{background:var(--glass);border:1px solid transparent;background:linear-gradient(180deg,rgba(26,27,35,.88),rgba(14,15,20,.86)) padding-box,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)) border-box;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--sh)}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:20px;height:20px;flex:none}
+/* barre du haut */
+.top{position:fixed;z-index:1000;left:12px;right:12px;top:calc(12px + var(--sat));display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.top>*{pointer-events:auto}
+.rb{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;border:0;flex:none;color:var(--tx);text-decoration:none;transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+.rb:active{transform:scale(.94)}
+.srch{flex:1;min-width:0;position:relative}
+.srch form{display:flex;align-items:center;gap:10px;height:48px;border-radius:16px;padding:0 14px}
+.srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:500 15px var(--font)}
+.srch input::placeholder{color:#9a9caa}
+.sug{position:absolute;left:0;right:0;top:56px;border-radius:16px;overflow:hidden;display:none;max-height:50vh;overflow-y:auto}
+.sug.on{display:block}
+.sug button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--line)}
+.sug button:last-child{border-bottom:0}
+.sug button:hover,.sug button:focus{background:rgba(255,255,255,.06);outline:0}
+.sug b{display:block;font-weight:600;font-size:14px}.sug small{color:var(--mu);font-size:12.5px}
+.brand{position:fixed;z-index:999;left:50%;top:calc(70px + var(--sat));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+/* menu calques */
+.lay{position:fixed;z-index:1001;right:12px;top:calc(68px + var(--sat));border-radius:18px;padding:8px;display:none;min-width:200px}
+.lay.on{display:block;animation:pop .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.lay button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:none;border-radius:12px;text-align:left;font-weight:500}
+.lay button.on{background:rgba(255,255,255,.08)}
+.lay button i{width:26px;height:26px;border-radius:8px;background-size:cover;border:1px solid var(--line)}
+/* boutons flottants */
+.fabs{position:fixed;z-index:1000;right:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
+.rb.on{color:#3b9bff}
+.sig{display:flex;align-items:center;gap:8px;height:50px;padding:0 18px 0 14px;border-radius:999px;border:0;background:linear-gradient(180deg,#ff4d5a,#d91f30);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px -8px rgba(229,41,58,.8);transition:transform .15s}
+.sig:active{transform:scale(.96)}
+/* bottom sheet */
+.sheet{position:fixed;z-index:1002;left:0;right:0;bottom:0;height:92vh;height:92dvh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(calc(100% - 132px - var(--sab)));transition:transform .38s cubic-bezier(.2,.8,.2,1);touch-action:none;will-change:transform}
+.sheet.drag{transition:none}
+.grab{padding:10px 0 4px;display:grid;place-items:center;cursor:grab;flex:none}
+.grab:before{content:"";width:40px;height:5px;border-radius:5px;background:rgba(255,255,255,.28)}
+.sh-h{padding:4px 18px 12px;flex:none}
+.sh-h h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sh-h p{margin:2px 0 0;color:var(--mu);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 14px;scrollbar-width:none;flex:none;touch-action:pan-x}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:7px;white-space:nowrap;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip em{font-style:normal;color:var(--mu);font-weight:500}
+.chip.off{opacity:.45}
+.sh-b{flex:1;overflow-y:auto;padding:0 18px calc(24px + var(--sab));touch-action:pan-y;overscroll-behavior:contain}
+.sec{margin:6px 0 18px}
+.sec h2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff7a82;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);margin-bottom:8px}
+.row .sw{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:14px;font-weight:600}
+.row small{display:block;color:var(--mu);font-size:12.5px;line-height:1.35}
+.tg{position:relative;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);border:0;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.tg[aria-checked=true]{background:#22c55e}
+.tg[aria-checked=true]:after{transform:translateX(18px)}
+.cnt{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums;min-width:22px;text-align:right}
+.gl2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gl2 div{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);font-size:13px}
+.gp{width:26px;height:26px;border-radius:50%;background:#ffd400;border:2px solid #fff;display:grid;place-items:center;flex:none;color:#fff}
+.gp svg{width:14px;height:14px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.note{font-size:12.5px;color:var(--mu);line-height:1.5}
+.note a{color:#cfd3da}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calls a{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;text-decoration:none;color:var(--tx);background:rgba(229,41,58,.12);border:1px solid rgba(229,41,58,.3)}
+.calls a b{font-size:15px}.calls a small{color:#d6a3a8;font-size:12px}
+@media(min-width:900px){
+.sheet{left:12px;right:auto;top:calc(72px + var(--sat));bottom:12px;width:380px;height:auto;border-radius:22px;transform:none!important}
+.grab{display:none}.sh-h{padding-top:16px}
+.top{right:auto;width:380px}
+.brand{left:auto;right:76px;top:calc(12px + var(--sat));transform:none;height:48px;border-radius:16px;padding:0 14px}
+.fabs{bottom:24px!important}
+}
+/* marqueurs */
+.pin{position:relative;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.5)}
+.pin.g{width:26px;height:26px;background:#ffd400;display:grid;place-items:center;color:#fff}
+.pin.g svg{width:14px;height:14px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+.z13 .pin.g{width:16px;height:16px}.z13 .pin.g svg{display:none}
+.pin.last{width:24px;height:24px;background:#ff3b47;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 18px 6px rgba(255,59,71,.75)}
+.pin.last:before,.pin.last:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #ff3b47;animation:ring 2s ease-out infinite}
+.pin.last:after{animation-delay:1s}
+@keyframes ring{to{transform:scale(2.6);opacity:0}}
+.pin.piste{width:30px;height:30px;background:#ff2bd6;display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 18px 6px rgba(255,43,214,.6)}
+.tag{position:absolute;left:50%;top:0;transform:translate(-50%,-135%);font:700 10.5px var(--font);color:#111;background:#ffd400;border-radius:6px;padding:2px 5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.tag.done{background:#fff;outline:2px solid #facc15}
+.z11 .tag{display:none}
+.leaflet-popup-content-wrapper{background:rgba(18,19,25,.96);color:var(--tx);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line)}
+.leaflet-popup-tip{background:rgba(18,19,25,.96)}
+.leaflet-popup-content{margin:14px 16px;font-size:13.5px;line-height:1.45}
+.leaflet-container a.leaflet-popup-close-button{color:#aaa}
+.pb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pb a,.pb button{font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff!important;text-decoration:none}
+.pb .go{background:#2563eb;border-color:#2563eb}
+/* mode signalement */
+.cross{position:fixed;z-index:999;left:50%;top:50%;width:44px;height:44px;margin:-44px 0 0 -22px;display:none;pointer-events:none}
+.cross.on{display:block}
+.cross svg{width:44px;height:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.rep{position:fixed;z-index:1003;left:12px;right:12px;bottom:calc(12px + var(--sab));border-radius:22px;padding:16px;display:none;max-width:480px;margin:0 auto}
+.rep.on{display:block;animation:pop .2s}
+.rep h3{margin:0 0 4px;font-size:16px}.rep p{margin:0 0 10px;color:var(--mu);font-size:13px}
+.rep code{font-size:13px;color:#fff}
+.rep label{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#c9cbd3;margin:8px 0 12px}
+.rep .bt{display:flex;gap:8px}
+.rep .bt a,.rep .bt button{flex:1;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:grid;place-items:center;font-weight:700;text-decoration:none;color:#fff}
+.rep .bt .pri{background:linear-gradient(180deg,#ff4d5a,#d91f30);border:0}
+.rep .bt .off{opacity:.4;pointer-events:none}
+.toast{position:fixed;z-index:1004;left:50%;top:calc(130px + var(--sat));transform:translateX(-50%);padding:10px 14px;border-radius:12px;font-size:13px;display:none}
+.toast.on{display:block;animation:pop .2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="z13">
+<div id="map" role="application" aria-label="Carte des recherches"></div>
+
+<div class="top">
+ <a class="rb gl" href="./#carte" id="back" aria-label="Retour au site"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M19 12H5"/></svg></a>
+ <div class="srch">
+  <form class="gl" id="sf" role="search" autocomplete="off"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#9a9caa" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Rechercher une adresse, un lieu, des GPS…" aria-label="Rechercher une adresse"></form>
+  <div class="sug gl" id="sug" role="listbox"></div>
+ </div>
+ <button class="rb gl" id="layB" type="button" aria-label="Fond de carte" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></button>
+</div>
+<div class="brand gl" id="upd"><span class="dot"></span><span id="updT">Chargement des points…</span></div>
+<div class="lay gl" id="lay" role="menu">
+ <button type="button" data-l="sat" class="on"><i style="background:linear-gradient(135deg,#2f4a2a,#5a6b45)"></i>Satellite</button>
+ <button type="button" data-l="dark"><i style="background:linear-gradient(135deg,#1b1d24,#3a3d48)"></i>Plan sombre</button>
+ <button type="button" data-l="plan"><i style="background:linear-gradient(135deg,#f2efe9,#c9d8b6)"></i>Plan clair</button>
+</div>
+
+<div class="fabs" id="fabs">
+ <button class="rb gl" id="fit" type="button" aria-label="Voir toutes les zones"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+ <button class="rb gl" id="me" type="button" aria-label="Ma position"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 22 2l-9 19-2-8z"/></svg></button>
+ <button class="sig" id="sig" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Signaler ici</button>
+</div>
+
+<div class="cross" id="cross"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="#e5293a" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></div>
+<div class="rep gl" id="rep" role="dialog" aria-label="Signaler un lieu">
+ <h3>Signaler ce lieu</h3>
+ <p>Déplacez la carte pour placer l'épingle exactement à l'endroit concerné.</p>
+ <div><code id="repC">—</code></div>
+ <label><input type="checkbox" id="repOk"> Je certifie que mon information est sincère. En cas d'urgence j'appelle le 17 (FR) ou le 110 (DE).</label>
+ <div class="bt"><button type="button" id="repX">Annuler</button><a id="repGo" class="pri off" href="#">Envoyer par mail</a></div>
+</div>
+<div class="toast gl" id="toast"></div>
+
+<section class="sheet gl" id="sheet" aria-label="Légende et calques">
+ <div class="grab" id="grab" aria-hidden="true"></div>
+ <div class="sh-h" id="shh"><h1>Carte des recherches · Luka Gaugein</h1><p id="shSub">Disparu à Kehl dans la nuit du 11 au 12 décembre 2026</p></div>
+ <div class="chips" id="chips"></div>
+ <div class="sh-b" id="shb">
+  <div class="sec"><h2>Calques</h2><div id="rows"></div></div>
+  <div class="sec"><h2>Pictogrammes des zones jaunes</h2>
+   <div class="gl2" id="gl2"></div>
+   <p class="note" style="margin-top:10px">Le pictogramme indique le type de terrain autour du point (eau, forêt, champ, habitations…), calculé à partir des données cartographiques ouvertes OpenStreetMap / Overture Maps. Il sert à préparer l'équipement, pas à remplacer les consignes du coordinateur.</p>
+  </div>
+  <div class="sec"><h2>Une info ? Appelez</h2>
+   <div class="calls"><a href="tel:+33390231305"><b>03 90 23 13 05</b><small>Police nationale</small></a><a href="tel:17"><b>17</b><small>Urgence France</small></a><a href="tel:+49781212820"><b>0781 21-2820</b><small>Polizei Offenburg</small></a><a href="tel:+33659864109"><b>06 59 86 41 09</b><small>Famille</small></a></div>
+  </div>
+  <div class="sec"><h2>Précision</h2>
+   <p class="note">Points « vérifiés » : adresses officielles géolocalisées. Zones G et repères : relevés sur la carte des équipes, précision d'environ ±500 m. Zones fouillées : signalements de bénévoles à confirmer avec le coordinateur des recherches. Les points se mettent à jour automatiquement toutes les 30 secondes.</p>
+   <p class="note"><a href="./">← Retour au site Retrouvons Luka</a></p>
+  </div>
+ </div>
+</section>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){"use strict";
+var $=function(s){return document.getElementById(s)};
+var TYPES={last:["Dernière trace","#ff3b47","Gold Club, Königsberger Straße 16 : dernier lieu où Luka a été vu (vers 4h45 le 12/12)."],piste:["Trace des chiens","#ff2bd6","Dernière trace olfactive détectée par les chiens de recherche."],officiel:["Enquête","#ff8a3d","Lieux cités par la police et les sources officielles."],zone:["Zones G (à fouiller)","#ffd400","Secteurs de recherche des équipes. Le pictogramme blanc indique le terrain."],fouille:["Zones déjà fouillées","#facc15","Zones signalées comme fouillées par les bénévoles."],rayon:["Rayon de 150 m","#fde047","Cercle de 150 m autour de chaque zone G : là où les cercles se touchent, le secteur est couvert."],battue:["Battues","#3b9bff","Points de rassemblement des battues citoyennes."],repere:["Repères","#c26bff","Lieux de repère relevés sur la carte des équipes."],secours:["Secours","#22c55e","Hôpitaux, secours et points utiles."]};
+var IC={eau:["Bord de l'eau","M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"],foret:["Forêt, bois","M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0ZM7 16v6M13 19v3M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"],champ:["Champs, prés","M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"],habitat:["Habitations","M3 10.2 12 3l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],industrie:["Zone industrielle","M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM17 18h1M12 18h1M7 18h1"],parking:["Parking","M9 17V7h4a3 3 0 0 1 0 6H9M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],autre:["Autre terrain","M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M12 7v6"]};
+function svg(k){var d=(IC[k]||IC.autre)[1];return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* légende pictogrammes */
+$("gl2").innerHTML=Object.keys(IC).map(function(k){return '<div><span class="gp">'+svg(k)+"</span>"+IC[k][0]+"</div>"}).join("");
+/* carte */
+var BASE={sat:L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:19,attribution:"Imagerie © Esri"}),L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19})]),
+dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:20,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}),
+plan:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"})};
+var map=L.map("map",{zoomControl:false,attributionControl:true,tap:false,zoomSnap:.25,wheelPxPerZoomLevel:90}).setView([48.545,7.85],12);
+var cur=localStorage.getItem("lk_base")||"sat";if(!BASE[cur])cur="sat";BASE[cur].addTo(map);
+document.querySelectorAll("#lay button").forEach(function(b){b.classList.toggle("on",b.dataset.l===cur);b.onclick=function(){map.removeLayer(BASE[cur]);cur=b.dataset.l;BASE[cur].addTo(map);try{localStorage.setItem("lk_base",cur)}catch(e){}document.querySelectorAll("#lay button").forEach(function(x){x.classList.toggle("on",x===b)});lay(false)}});
+function lay(on){$("lay").classList.toggle("on",on);$("layB").setAttribute("aria-expanded",on)}
+$("layB").onclick=function(e){e.stopPropagation();lay(!$("lay").classList.contains("on"))};map.on("click",function(){lay(false);$("sug").classList.remove("on")});
+function zc(){var z=map.getZoom();document.body.classList.toggle("z13",z<13.5);document.body.classList.toggle("z11",z<11.5)}map.on("zoomend",zc);
+map.createPane("rayons").style.zIndex=350;
+var groups={},hidden={},sig="",bounds=null,FOUILLE={};try{hidden=JSON.parse(localStorage.getItem("lk_hid"))||{}}catch(e){}
+Object.keys(TYPES).forEach(function(k){groups[k]=L.layerGroup();if(!hidden[k])groups[k].addTo(map)});
+function setHidden(k,h){hidden[k]=h;h?map.removeLayer(groups[k]):groups[k].addTo(map);try{localStorage.setItem("lk_hid",JSON.stringify(hidden))}catch(e){}ui()}
+function icon(p){if(p.t==="piste")return L.divIcon({className:"",html:'<div class="pin piste">🐕</div>',iconSize:[30,30],iconAnchor:[15,15]});
+if(p.t==="last")return L.divIcon({className:"",html:'<div class="pin last"></div>',iconSize:[24,24],iconAnchor:[12,12]});
+var c=TYPES[p.t]?TYPES[p.t][1]:"#fff";if(p.t==="zone"){var done=FOUILLE[p.n],lab=/^G\d|UMIS/.test(p.n)?'<span class="tag'+(done?" done":"")+'">'+(done?"✓ ":"")+esc(p.n)+"</span>":"";return L.divIcon({className:"",html:'<div class="pin g" title="'+esc((IC[p.ic]||IC.autre)[0])+'">'+svg(p.ic)+lab+"</div>",iconSize:[26,26],iconAnchor:[13,13]})}
+return L.divIcon({className:"",html:'<div class="pin" style="background:'+c+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
+function popB(p){var ll=(+p.lat).toFixed(6)+","+(+p.lng).toFixed(6),msg="📍 "+p.n+" (recherche Luka Gaugein) : https://www.google.com/maps?q="+ll;return '<div class="pb"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'" target="_blank" rel="noopener">Itinéraire</a><a href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-cp="'+ll+'">Copier GPS</button></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cp]");if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.cp).then(function(){b.textContent="Copié ✓"})});
+function add(p){var g=groups[p.t]||groups.zone,col=TYPES[p.t]?TYPES[p.t][1]:"#fff",m=p.r?L.circle([p.lat,p.lng],{radius:p.r,color:col,weight:2,dashArray:"6 6",fillOpacity:.08}):L.marker([p.lat,p.lng],{icon:icon(p),zIndexOffset:p.t==="last"||p.t==="piste"?1000:p.t==="officiel"?500:0,title:p.n,riseOnHover:true});
+var pr=p.x===1?'<span style="color:#4ade80">✔ position vérifiée</span>':p.x===0&&!p.r&&p.t!=="officiel"?'<span style="color:#fbbf24">≈ position approximative (±500 m)</span>':p.r?'<span style="color:#fbbf24">zone indicative</span>':'<span style="color:#fbbf24">secteur approximatif</span>';
+var ter=p.t==="zone"&&p.ic?'<br><span style="color:#cfd3da">Terrain : '+esc((IC[p.ic]||IC.autre)[0])+"</span>":"";
+m.bindPopup("<b>"+esc(p.n)+"</b><br>"+esc(p.d||"")+ter+"<br>"+pr+"<br><small>"+(+p.lat).toFixed(5)+", "+(+p.lng).toFixed(5)+"</small>"+(p.tel?'<br><a href="tel:'+esc(p.tel)+'" style="color:#4ade80;font-weight:700">📞 '+esc(p.telh||p.tel)+"</a>":"")+popB(p),{maxWidth:300});g.addLayer(m)}
+function ui(){var ch="",rw="";Object.keys(TYPES).forEach(function(k){var n=groups[k].getLayers().length;if(!n)return;var T=TYPES[k],on=!hidden[k];
+ch+='<button type="button" class="chip'+(on?"":" off")+'" data-k="'+k+'"><i style="background:'+T[1]+'"></i>'+T[0]+" <em>"+n+"</em></button>";
+var sw=k==="zone"?'<span class="sw" style="background:'+T[1]+';color:#fff">'+svg("autre")+"</span>":k==="piste"?'<span class="sw" style="background:'+T[1]+'">🐕</span>':k==="rayon"?'<span class="sw" style="background:rgba(253,224,71,.3);border-color:#facc15"></span>':k==="fouille"?'<span class="sw" style="background:rgba(250,204,21,.55);border-radius:8px;border-color:#facc15"></span>':'<span class="sw" style="background:'+T[1]+'"></span>';
+rw+='<div class="row">'+sw+'<div class="tx"><b>'+T[0]+"</b><small>"+T[2]+'</small></div><span class="cnt">'+n+'</span><button type="button" class="tg" role="switch" aria-checked="'+on+'" aria-label="Afficher '+esc(T[0])+'" data-k="'+k+'"></button></div>'});
+$("chips").innerHTML=ch;$("rows").innerHTML=rw;document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){setHidden(b.dataset.k,!hidden[b.dataset.k])}})}
+function load(first){fetch("points.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var s=JSON.stringify([d.points,d.zones]);if(s!==sig){sig=s;Object.keys(groups).forEach(function(k){groups[k].clearLayers()});FOUILLE={};(d.zones||[]).forEach(function(z){if(z.gz)FOUILLE[z.gz]=1});var ll=[];
+d.points.forEach(function(p){if(p.t==="zone"&&!p.r)L.circle([p.lat,p.lng],{pane:"rayons",radius:150,color:"#facc15",opacity:.45,weight:1,fillColor:"#fde047",fillOpacity:.17,interactive:false}).addTo(groups.rayon)});
+(d.zones||[]).forEach(function(z){L.polygon(z.poly,{color:"#facc15",weight:1.5,fillColor:"#facc15",fillOpacity:.38}).bindPopup("<b>✔ "+esc(z.n)+"</b><br>"+esc(z.g||"")+(z.date?" · "+esc(z.date):"")+"<br><small>"+esc(z.src||"")+"</small>").addTo(groups.fouille);z.poly.forEach(function(c){ll.push(c)})});
+d.points.forEach(function(p){add(p);ll.push([p.lat,p.lng])});bounds=L.latLngBounds(ll);if(first&&!readHash())map.fitBounds(bounds,{paddingTopLeft:pad()[0],paddingBottomRight:pad()[1]});ui();zc()}
+$("updT").textContent="En direct · mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}).catch(function(){$("updT").textContent="Points indisponibles, nouvel essai dans 30 s"})}
+function pad(){return innerWidth>=900?[[410,80],[80,40]]:[[30,130],[30,160]]}
+L.polyline([[48.57695,7.818545],[48.57607,7.81628],[48.57545,7.81599]],{color:"#ff3b47",weight:3,dashArray:"6 6",opacity:.9}).addTo(map).bindTooltip("Trajet indiqué : Gold Club → Geiger-Kreuzung → tram Hochschule/Läger");
+load(true);setInterval(function(){if(!document.hidden)load(false)},30000);
+/* lien partageable : #map=zoom/lat/lng */
+function readHash(){var m=location.hash.match(/^#map=([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)/);if(!m)return false;map.setView([+m[2],+m[3]],+m[1]);return true}
+map.on("moveend",function(){var c=map.getCenter();history.replaceState(null,"","#map="+map.getZoom()+"/"+c.lat.toFixed(5)+"/"+c.lng.toFixed(5))});
+$("fit").onclick=function(){if(bounds)map.flyToBounds(bounds,{paddingTopLeft:pad()[0],paddingBottomRight:pad()[1],duration:.8})};
+/* ma position */
+var me=null,acc=null,fol=false,firstFix=true;$("me").onclick=function(){fol=!fol;this.classList.toggle("on",fol);if(fol){firstFix=true;map.locate({watch:true,enableHighAccuracy:true})}else{map.stopLocate();if(me){map.removeLayer(me);map.removeLayer(acc);me=null}}};
+map.on("locationfound",function(e){if(!me){acc=L.circle(e.latlng,{radius:e.accuracy,color:"#3b9bff",weight:1,fillOpacity:.12,interactive:false}).addTo(map);me=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#3b9bff",fillOpacity:1}).addTo(map)}else{me.setLatLng(e.latlng);acc.setLatLng(e.latlng).setRadius(e.accuracy)}me.bindPopup("Vous êtes ici · "+e.latlng.lat.toFixed(6)+", "+e.latlng.lng.toFixed(6)+" (±"+Math.round(e.accuracy)+" m)");if(firstFix){map.flyTo(e.latlng,16,{duration:.8});firstFix=false}});
+map.on("locationerror",function(){toast("Position introuvable : activez la localisation.");fol=false;$("me").classList.remove("on")});
+function toast(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("on")},3500)}
+/* recherche (Photon : autocomplétion libre, biaisée sur Kehl / Strasbourg) */
+var hit=null,qt=0,ctl=null;function show(la,lo,label){if(hit)map.removeLayer(hit);hit=L.marker([la,lo]).addTo(map).bindPopup("<b>"+esc(label)+"</b>"+popB({lat:la,lng:lo,n:label})).openPopup();map.flyTo([la,lo],17,{duration:.8});$("sug").classList.remove("on");$("q").blur()}
+function coords(q){var m=q.match(/^\s*(-?\d+[.,]\d+)[,;\s]+(-?\d+[.,]\d+)\s*$/);return m?[+m[1].replace(",","."),+m[2].replace(",",".")]:null}
+$("q").addEventListener("input",function(){var q=this.value.trim();clearTimeout(qt);if(q.length<3||coords(q)){$("sug").classList.remove("on");return}qt=setTimeout(function(){if(ctl)ctl.abort();ctl=window.AbortController?new AbortController():null;fetch("https://photon.komoot.io/api/?lang=fr&limit=6&lat=48.57&lon=7.80&q="+encodeURIComponent(q),ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){var h="";(j.features||[]).forEach(function(f,i){var p=f.properties,c=f.geometry.coordinates,n=p.name||[p.street,p.housenumber].filter(Boolean).join(" "),sub=[p.housenumber&&p.name?p.street:null,p.postcode,p.city,p.country].filter(Boolean).join(", ");h+='<button type="button" role="option" data-la="'+c[1]+'" data-lo="'+c[0]+'" data-n="'+esc(n)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#9a9caa" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span><b>'+esc(n)+"</b><small>"+esc(sub)+"</small></span></button>"});var s=$("sug");s.innerHTML=h||'<button type="button" disabled><span><b>Aucun résultat</b><small>Essayez une autre orthographe ou des coordonnées GPS</small></span></button>';s.classList.add("on");s.querySelectorAll("[data-la]").forEach(function(b){b.onclick=function(){show(+b.dataset.la,+b.dataset.lo,b.dataset.n)}})}).catch(function(){})},280)});
+$("sf").onsubmit=function(e){e.preventDefault();var q=$("q").value.trim(),c=coords(q);if(c)return show(c[0],c[1],"Coordonnées "+c[0]+", "+c[1]);var f=$("sug").querySelector("[data-la]");if(f)f.click()};
+/* signaler ici */
+var repOn=false;function rep(on){repOn=on;$("rep").classList.toggle("on",on);$("cross").classList.toggle("on",on);$("fabs").style.visibility=on?"hidden":"";$("sheet").style.visibility=on?"hidden":"";if(on){snap(0);upC()}}
+function upC(){var c=map.getCenter(),ll=c.lat.toFixed(6)+", "+c.lng.toFixed(6);$("repC").textContent="📍 "+ll;var body="Bonjour,\n\nJe signale un lieu en lien avec la disparition de Luka Gaugein.\n\nPosition GPS : "+ll+"\nhttps://www.google.com/maps?q="+c.lat.toFixed(6)+","+c.lng.toFixed(6)+"\n\nCe que j'ai vu ou trouvé :\nDate et heure :\nMes coordonnées :\n\nJe certifie que cette information est sincère.";$("repGo").href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Signalement d'un lieu · Recherche Luka Gaugein")+"&body="+encodeURIComponent(body)}
+map.on("move",function(){if(repOn)upC()});
+$("sig").onclick=function(){rep(true)};$("repX").onclick=function(){rep(false)};$("repOk").onchange=function(){$("repGo").classList.toggle("off",!this.checked)};
+/* bottom sheet (mobile) : 3 positions */
+var sh=$("sheet"),S=[0,0,0],cs=0,y0=0,t0=0,start=0,drag=false;
+function stops(){var H=sh.offsetHeight,sab=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sab"))||0;S=[H-132-sab,H-Math.round(innerHeight*.5),0];return S}
+function snap(i){if(innerWidth>=900){sh.style.transform="";return}cs=i;stops();sh.style.transform="translateY("+S[i]+"px)";$("fabs").style.bottom=(i===0?150:i===1?Math.round(innerHeight*.5)+16:-200)+"px"}
+function curY(){var m=getComputedStyle(sh).transform;if(!m||m==="none")return 0;var v=m.match(/matrix.*\((.+)\)/)[1].split(", ");return +v[5]||0}
+function down(e){if(innerWidth>=900)return;var inB=e.target.closest("#shb");if(inB&&(cs!==0&&($("shb").scrollTop>0||cs===2)))return;if(e.target.closest("button,a,input"))return;drag=true;y0=e.clientY;start=curY();t0=performance.now();sh.classList.add("drag");try{sh.setPointerCapture(e.pointerId)}catch(x){}}
+function move(e){if(!drag)return;var y=Math.max(0,Math.min(S[0]+40,start+(e.clientY-y0)));sh.style.transform="translateY("+y+"px)"}
+function up(e){if(!drag)return;drag=false;sh.classList.remove("drag");var y=curY(),v=(e.clientY-y0)/Math.max(1,performance.now()-t0),i;if(Math.abs(e.clientY-y0)<6){snap(cs===0?1:cs===1?2:0);return}if(v>.5)i=Math.max(0,cs-1);else if(v<-.5)i=Math.min(2,cs+1);else{var b=0,bd=1e9;S.forEach(function(s,k){if(Math.abs(s-y)<bd){bd=Math.abs(s-y);b=k}});i=b}snap(i)}
+sh.addEventListener("pointerdown",down);sh.addEventListener("pointermove",move);sh.addEventListener("pointerup",up);sh.addEventListener("pointercancel",up);
+addEventListener("resize",function(){snap(cs)});snap(0);
+map.on("dragstart",function(){if(cs===2)snap(1)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(repOn)rep(false);else{lay(false);$("sug").classList.remove("on")}}});
+})();
+</script>
+</body>
+</html>
