@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-20T19:15:00+01:00",
- "note": "Points officiels vérifiés. Zones G et repères : relevés sur une photo de la carte des équipes, précision ±500 m.",
+ "maj": "2026-12-20T19:40:00+01:00",
+ "note": "",
  "points": [
   {
    "t": "last",
@@ -658,6 +658,69 @@
    "d": "8 rue Jean Mermoz, Strasbourg · source OpenStreetMap/Overture",
    "tel": "+33369738780",
    "telh": "03 69 73 87 80"
+  }
+ ],
+ "zones": [
+  {
+   "n": "Zone G46 · fouillée",
+   "g": "Groupe 39",
+   "date": "",
+   "src": "Signalement d'un bénévole du groupe 39, reçu le 20/12/2026 (à confirmer avec le coordinateur des recherches).",
+   "poly": [
+    [
+     48.478758,
+     7.88801
+    ],
+    [
+     48.477793,
+     7.897545
+    ],
+    [
+     48.475889,
+     7.896913
+    ],
+    [
+     48.476099,
+     7.89461
+    ],
+    [
+     48.475886,
+     7.894186
+    ],
+    [
+     48.476559,
+     7.892409
+    ],
+    [
+     48.476327,
+     7.892093
+    ],
+    [
+     48.468452,
+     7.893365
+    ],
+    [
+     48.468323,
+     7.890026
+    ],
+    [
+     48.474311,
+     7.886758
+    ],
+    [
+     48.475731,
+     7.884539
+    ],
+    [
+     48.478009,
+     7.886447
+    ],
+    [
+     48.478011,
+     7.887703
+    ]
+   ],
+   "gz": "G46"
   }
  ]
 }
