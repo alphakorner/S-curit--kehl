@@ -537,21 +537,66 @@ body:before{content:"";position:fixed;inset:0;z-index:3999;pointer-events:none;b
  <h2 class="lk-h rv"><small>Frontière Strasbourg ⇄ Kehl</small>Caméra en direct</h2>
 </section>
 <button type="button" class="lk-info lk-fab" data-info aria-label="J'ai une info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>J'ai une info</button>
-<div class="lk-modal" id="lkModal" role="dialog" aria-modal="true" aria-labelledby="lkMT">
- <div class="lk-box">
-  <header><h3 id="lkMT">Transmettre une information</h3><button type="button" class="lk-x" data-close aria-label="Fermer">✕</button></header>
-  <div class="lk-bd">
-   <div class="urg">🚨 Vous voyez Luka maintenant ou c'est urgent ? Appelez le <a href="tel:17">17</a> (France) ou le <a href="tel:110">110</a> (Allemagne). Enquêteurs : <a href="tel:0390231305">03.90.23.13.05</a>.</div>
-   <p>Ce contact sert uniquement à transmettre de <b>vraies informations</b> utiles aux recherches. Merci de :</p>
-   <ul><li>ne signaler que ce que vous avez vu, entendu ou constaté vous-même ;</li><li>ne pas inventer, exagérer ni relayer de rumeurs ;</li><li>ne pas envoyer de messages abusifs, de canulars ou d'accusations sans fondement.</li></ul>
-   <label class="lk-ck"><input type="checkbox" id="lkOk1"><span>Je certifie que mon information est sincère et que je ne fais pas d'abus.</span></label>
-   <label class="lk-ck"><input type="checkbox" id="lkOk2"><span>Je comprends qu'un faux témoignage peut être puni par la loi et que les informations utiles pourront être transmises aux enquêteurs.</span></label>
-   <div id="lkMail" class="lk-mailbox">
-    <a class="lk-info lk-send is-off" id="lkSend" href="#" aria-disabled="true">✉️ Ouvrir mon mail</a>
-    <a class="lk-btn2 lk-gm is-off" id="lkGm" href="#" target="_blank" rel="noopener" aria-disabled="true">Ouvrir dans Gmail</a>
-    <div class="lk-addr"><span>Adresse :</span> <b id="lkAddr">contact@strassgo.fr</b> <button type="button" class="lk-btn2" id="lkCopy">Copier</button></div>
-    <p class="lk-mini">Cochez les deux cases pour activer les boutons. Indiquez dans votre mail le lieu, la date, l'heure et ce que vous avez vu.</p>
+<div class="lk-modal lk-im" id="lkModal" role="dialog" aria-modal="true" aria-labelledby="lkMT" aria-describedby="lkMS">
+ <div class="lk-box im-box">
+  <div class="im-hero" aria-hidden="true">
+   <svg class="im-art" viewBox="0 0 320 150" fill="none">
+    <defs><radialGradient id="imG" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#ff3b47" stop-opacity=".45"/><stop offset="1" stop-color="#ff3b47" stop-opacity="0"/></radialGradient>
+    <linearGradient id="imL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb3b9"/></linearGradient></defs>
+    <circle cx="160" cy="80" r="74" fill="url(#imG)"/>
+    <g class="im-rings" stroke="#ff6b74" stroke-opacity=".35"><circle cx="160" cy="80" r="34"/><circle cx="160" cy="80" r="52"/><circle cx="160" cy="80" r="70"/></g>
+    <g stroke="url(#imL)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+     <rect class="im-env" x="118" y="58" width="84" height="56" rx="10" fill="rgba(20,21,28,.9)"/>
+     <path class="im-env" d="m120 62 40 28 40-28"/>
+     <path class="im-pin" d="M226 66c0 14-16 28-16 28s-16-14-16-28a16 16 0 0 1 32 0Z" fill="#e5293a"/><circle class="im-pin" cx="210" cy="66" r="5.5" fill="#fff" stroke="none"/>
+     <circle class="im-mag" cx="102" cy="58" r="15" fill="rgba(20,21,28,.9)"/><path class="im-mag" d="m113 69 12 12"/>
+    </g>
+    <g fill="#fff" fill-opacity=".5"><circle cx="58" cy="30" r="1.4"/><circle cx="270" cy="34" r="1.2"/><circle cx="250" cy="122" r="1.4"/><circle cx="74" cy="118" r="1.2"/></g>
+   </svg>
+   <button type="button" class="im-x" data-close aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="lk-bd im-bd">
+   <div class="im-head"><h3 id="lkMT">Transmettre une information</h3><p id="lkMS">Votre témoignage peut aider à retrouver Luka.</p></div>
+
+   <section class="im-urg" aria-label="Urgence">
+    <div class="im-urg-t"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg><span><b>Vous voyez Luka maintenant ?</b> N'écrivez pas : appelez immédiatement.</span></div>
+    <div class="im-calls">
+     <a href="tel:17"><small>France</small><b>17</b></a>
+     <a href="tel:110"><small>Allemagne</small><b>110</b></a>
+     <a href="tel:+33390231305" class="w"><small>Enquêteurs</small><b>03 90 23 13 05</b></a>
+    </div>
+   </section>
+
+   <p class="im-why">Un détail qui paraît anodin (une silhouette, un véhicule, un objet trouvé, une heure précise) peut faire avancer les recherches. Votre message arrive à l'équipe qui coordonne ce site ; les éléments utiles pourront être transmis aux enquêteurs.</p>
+
+   <div class="im-rules">
+    <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Uniquement ce que vous avez <b>vu, entendu ou constaté</b> vous-même.</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><span><b>Pas d'invention</b>, d'exagération ni de rumeur.</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><span><b>Pas d'abus</b>, de canular ni d'accusation sans fondement.</span></div>
    </div>
+
+   <form class="im-form" id="imF" novalidate>
+    <label class="im-f"><span>Où ?</span><div class="im-in"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><input id="imWhere" type="text" placeholder="Adresse, lieu ou coordonnées GPS" autocomplete="off"><button type="button" class="im-chip" id="imGeo">Ma position</button></div></label>
+    <label class="im-f"><span>Quand ?</span><div class="im-in"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><input id="imWhen" type="datetime-local"><button type="button" class="im-chip" id="imNow">Maintenant</button></div></label>
+    <label class="im-f"><span>Qu'avez-vous vu ?</span><textarea id="imWhat" rows="4" placeholder="Décrivez précisément : tenue, direction, véhicule (couleur, plaque), personnes présentes…"></textarea></label>
+    <label class="im-f im-file"><span>Photo ou vidéo <em>(facultatif)</em></span><div class="im-drop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span id="imFileT">Ajouter une photo ou une vidéo</span><input id="imFile" type="file" accept="image/*,video/*"></div></label>
+    <div class="im-2">
+     <label class="im-f"><span>Votre nom <em>(facultatif)</em></span><input id="imName" type="text" autocomplete="name" placeholder="Prénom Nom"></label>
+     <label class="im-f"><span>Téléphone ou mail <em>(facultatif)</em></span><input id="imCont" type="text" autocomplete="tel" placeholder="Pour vous recontacter"></label>
+    </div>
+
+    <label class="im-ck"><input type="checkbox" id="lkOk1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><span>Je certifie que mon information est <b>sincère</b> et que je ne fais pas d'abus.</span></label>
+    <label class="im-ck"><input type="checkbox" id="lkOk2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><span>Je comprends qu'un <b>faux témoignage est puni par la loi</b> et que les informations utiles pourront être transmises aux enquêteurs.</span></label>
+
+    <div id="lkMail" class="im-act">
+     <a class="im-send lk-send is-off" id="lkSend" href="#" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Envoyer mon témoignage</span></a>
+     <p class="im-hint" id="imHint">Cochez les deux cases ci-dessus pour activer l'envoi.</p>
+     <a class="im-gm lk-gm is-off" id="lkGm" href="#" target="_blank" rel="noopener" aria-disabled="true">Ouvrir plutôt dans Gmail</a>
+     <div class="im-addr"><div><small>Adresse de contact</small><b id="lkAddr">contact@strassgo.fr</b></div><button type="button" id="lkCopy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copier</button></div>
+     <p class="im-file-n" id="imFileN" hidden>Pensez à <b>joindre votre photo ou vidéo</b> au mail qui va s'ouvrir : le navigateur ne peut pas l'ajouter tout seul.</p>
+    </div>
+   </form>
+   <p class="im-foot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Vos coordonnées restent confidentielles et ne sont jamais publiées sur ce site.</p>
   </div>
  </div>
 </div>
@@ -566,7 +611,7 @@ function clock(){var s=Math.max(0,Math.floor((Date.now()-T0)/1000));document.get
 clock();setInterval(clock,1000);
 /* ===== Modale « J'ai une info » ===== */
 var M=document.getElementById("lkModal"),ok1=document.getElementById("lkOk1"),ok2=document.getElementById("lkOk2"),send=document.getElementById("lkSend"),last=null;
-function open(e){last=e&&e.currentTarget;M.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){ok1.focus()},50)}
+if(M.parentNode!==document.body)document.body.appendChild(M);function open(e){last=e&&e.currentTarget;M.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){var x=M.querySelector(".im-x")||ok1;x.focus({preventScroll:true})},50)}
 function close(){M.classList.remove("open");document.body.style.overflow="";if(last)last.focus()}
 document.querySelectorAll("[data-info]").forEach(function(b){b.addEventListener("click",open)});
 M.addEventListener("click",function(e){if(e.target===M||e.target.closest("[data-close]"))close()});
@@ -576,6 +621,18 @@ send.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent(SUBJ)+"&body=
 gm.href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@strassgo.fr&su="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(BODY);
 function chk(){var on=ok1.checked&&ok2.checked;[send,gm].forEach(function(x){x.classList.toggle("is-off",!on);x.setAttribute("aria-disabled",!on)})}
 [ok1,ok2].forEach(function(c){c.addEventListener("change",chk)});
+/* formulaire guidé : le mail est pré-rempli avec les réponses */
+var imF=document.getElementById("imF");if(imF){var gv=function(id){var e=document.getElementById(id);return e?e.value.trim():""};
+var build=function(){var w=gv("imWhen"),wd=w?new Date(w).toLocaleString("fr-FR",{dateStyle:"full",timeStyle:"short"}):"",fl=document.getElementById("imFile").files[0];
+var B="Bonjour,\n\nInformation concernant la disparition de Luka Gaugein :\n\nLieu : "+(gv("imWhere")||"")+"\nDate et heure : "+wd+"\n\nCe que j'ai vu ou entendu :\n"+(gv("imWhat")||"")+"\n"+(fl?"\nPièce jointe : "+fl.name+" (je la joins à ce mail)\n":"")+"\nNom : "+gv("imName")+"\nPour me recontacter : "+gv("imCont")+"\n\nJe certifie que cette information est sincère et sans abus.";
+send.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(B);gm.href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@strassgo.fr&su="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(B)};
+imF.addEventListener("input",build);imF.addEventListener("change",build);imF.addEventListener("submit",function(e){e.preventDefault()});
+var hint=document.getElementById("imHint");[ok1,ok2].forEach(function(c){c.addEventListener("change",function(){var on=ok1.checked&&ok2.checked;hint.textContent=on?"Votre application mail va s'ouvrir avec votre message prêt à envoyer.":"Cochez les deux cases ci-dessus pour activer l'envoi."})});
+var pad2=function(n){return(n<10?"0":"")+n};document.getElementById("imNow").onclick=function(){var d=new Date();document.getElementById("imWhen").value=d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes());build()};
+document.getElementById("imGeo").onclick=function(){var b=this,inp=document.getElementById("imWhere");if(!navigator.geolocation){b.textContent="Indisponible";return}b.textContent="…";navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);inp.value=la+", "+lo+" (±"+Math.round(p.coords.accuracy)+" m) https://www.google.com/maps?q="+la+","+lo;b.textContent="Position ✓";build()},function(){b.textContent="Refusée"},{enableHighAccuracy:true,timeout:15000})};
+document.getElementById("imFile").onchange=function(){var f=this.files[0],d=this.parentNode;document.getElementById("imFileT").textContent=f?f.name:"Ajouter une photo ou une vidéo";d.classList.toggle("has",!!f);document.getElementById("imFileN").hidden=!f;build()};
+/* focus piégé dans la fenêtre */
+M.addEventListener("keydown",function(e){if(e.key!=="Tab")return;var F=[].filter.call(M.querySelectorAll("a[href],button,input,textarea"),function(x){return x.offsetParent!==null&&!x.classList.contains("is-off")});if(!F.length)return;var f0=F[0],f1=F[F.length-1];if(e.shiftKey&&document.activeElement===f0){e.preventDefault();f1.focus()}else if(!e.shiftKey&&document.activeElement===f1){e.preventDefault();f0.focus()}});build()}
 document.getElementById("lkCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText("contact@strassgo.fr").then(function(){b.textContent="Copié ✓"})}catch(e){}});
 /* ===== Partage ===== */
 var URL0=location.href.split("#")[0].split("?")[0],TXT="🔴 DISPARITION INQUIÉTANTE · Luka Gaugein, 21 ans, vu pour la dernière fois dans la nuit du 11/12 au 12/12 à Kehl. Infos : 03.90.23.13.05 ou le 17.",SM=document.getElementById("lkShareM");
@@ -956,5 +1013,79 @@ background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http:
 .kp-ai.on{color:#fff;background:rgba(229,41,58,.22);border-color:rgba(255,90,100,.45)}
 .kp-ai.on i{background:#ff3b47;box-shadow:0 0 0 3px rgba(255,59,71,.25),0 0 10px #ff3b47}
 .kp-ai:active{transform:scale(.94)}
+</style>
+<style id="lk-im">
+.lk-im{z-index:6000!important;font-family:var(--gp-font,Inter),Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e5e7eb;line-height:1.45;padding:0!important;align-items:flex-end!important;background:rgba(4,5,8,.62)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+.lk-im.open{animation:imF .3s ease!important}
+.lk-im .im-box{width:100%;max-width:520px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;padding:0!important;border-radius:26px 26px 0 0!important;border:1px solid transparent!important;background:linear-gradient(180deg,#15161d,#0e0f14) padding-box,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03)) border-box!important;box-shadow:0 -20px 60px rgba(0,0,0,.6)!important;animation:imUp .34s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:640px){.lk-im{align-items:center!important;padding:20px!important}.lk-im .im-box{border-radius:26px!important;max-height:90vh}}
+@keyframes imUp{from{transform:translateY(40px);opacity:0}}@keyframes imF{from{opacity:0}}
+.im-hero{position:relative;flex:none;height:150px;background:radial-gradient(120% 90% at 50% 0%,rgba(229,41,58,.3),transparent 70%),linear-gradient(180deg,#1b0d11,#15161d);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden}
+.im-hero:before{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:5px;background:rgba(255,255,255,.25)}
+@media(min-width:640px){.im-hero:before{display:none}}
+.im-art{position:absolute;inset:0;width:100%;height:100%}
+.im-rings circle{transform-origin:160px 80px;animation:imR 3.2s ease-out infinite}.im-rings circle:nth-child(2){animation-delay:.5s}.im-rings circle:nth-child(3){animation-delay:1s}
+@keyframes imR{0%{transform:scale(.6);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.im-env{animation:imPop .6s .1s cubic-bezier(.2,.8,.2,1) both}.im-pin{transform-origin:210px 94px;animation:imPin .7s .3s cubic-bezier(.2,.8,.2,1.3) both}.im-mag{animation:imPop .6s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes imPop{from{opacity:0;transform:translateY(8px)}}@keyframes imPin{from{opacity:0;transform:translateY(-14px) scale(.7)}}
+.im-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(10,11,15,.55);color:#e5e7eb;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,transform .15s}
+.im-x:hover{background:rgba(255,255,255,.12)}.im-x:active{transform:scale(.94)}.im-x .ic{width:18px;height:18px}
+.im-bd{overflow-y:auto;padding:4px 22px calc(22px + env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.im-bd .ic{width:18px;height:18px;flex:none}
+.im-head{text-align:center;margin:14px 0 18px}
+.im-head h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fafafa}
+.im-head p{margin:6px 0 0;color:#a1a3ad;font-size:14.5px}
+.im-urg{border-radius:18px;padding:14px;background:linear-gradient(180deg,rgba(229,41,58,.16),rgba(229,41,58,.07));border:1px solid rgba(255,90,100,.3)}
+.im-urg-t{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#f3d6d9;line-height:1.4}.im-urg-t .ic{color:#ff6b74;margin-top:1px}.im-urg-t b{color:#fff}
+.im-calls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.im-calls a{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:14px;text-decoration:none;background:rgba(10,11,15,.45);border:1px solid rgba(255,255,255,.1);transition:transform .15s,background .2s}
+.im-calls a.w{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.im-calls a:hover{background:rgba(229,41,58,.2)}.im-calls a:active{transform:scale(.97)}
+.im-calls small{font-size:11.5px;color:#d6a3a8;font-weight:600;letter-spacing:.03em}.im-calls b{font-size:19px;color:#fff;font-weight:700;letter-spacing:.01em}
+.im-why{margin:16px 2px;color:#b4b6c0;font-size:14px;line-height:1.55}
+.im-rules{display:grid;gap:8px;margin-bottom:18px}
+.im-rules div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);font-size:13.5px;color:#c9cbd3;line-height:1.4}
+.im-rules .ic{width:30px;height:30px;padding:6px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#f4f4f5}
+.im-rules b{color:#fff;font-weight:600}
+.im-form{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.im-bd{box-sizing:border-box;width:100%}.im-bd *{box-sizing:border-box}.im-f,.im-act,.im-2>*{min-width:0}
+.im-f{display:grid;gap:6px}.im-f>span{font-size:13px;font-weight:600;color:#e5e7eb}.im-f em{font-style:normal;color:#8b8d9a;font-weight:500}
+.im-in{display:flex;align-items:center;gap:8px;height:50px;padding:0 6px 0 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,box-shadow .2s}
+.im-in .ic{color:#8b8d9a}
+.im-in:focus-within,.im-f textarea:focus,.im-f>input:focus{border-color:rgba(255,107,116,.6);box-shadow:0 0 0 4px rgba(229,41,58,.15);outline:0}
+.im-in input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fafafa;font:500 15px var(--gp-font,inherit);color-scheme:dark}
+.im-f textarea,.im-f>input{width:100%;box-sizing:border-box;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fafafa;font:500 15px/1.5 var(--gp-font,inherit);padding:12px 14px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.im-f>input{height:50px}
+.im-f ::placeholder{color:#7d7f8b}
+.im-chip{flex:none;height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;font:600 12.5px var(--gp-font,inherit);cursor:pointer;transition:background .2s,transform .15s}
+.im-chip:hover{background:rgba(255,255,255,.14)}.im-chip:active{transform:scale(.95)}
+.im-drop{position:relative;display:flex;align-items:center;gap:10px;justify-content:center;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.18);color:#b4b6c0;font-size:14px;transition:border-color .2s,background .2s}
+.im-drop:hover{border-color:rgba(255,107,116,.55);background:rgba(229,41,58,.06)}
+.im-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.im-drop.has{border-style:solid;border-color:rgba(34,197,94,.5);color:#d1fae5}
+.im-2{display:grid;gap:14px}@media(min-width:480px){.im-2{grid-template-columns:1fr 1fr}}
+.im-ck{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:13.5px;line-height:1.45;color:#c9cbd3;transition:border-color .2s,background .2s}
+.im-ck:hover{border-color:rgba(255,255,255,.18)}
+.im-ck input{position:absolute;opacity:0;width:1px;height:1px}
+.im-ck i{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:background .2s,border-color .2s,box-shadow .2s;margin-top:-1px}
+.im-ck i svg{width:15px;height:15px;color:#fff;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s cubic-bezier(.2,.8,.2,1)}
+.im-ck input:checked+i{background:#e5293a;border-color:#e5293a;box-shadow:0 4px 14px -4px rgba(229,41,58,.8)}
+.im-ck input:checked+i svg{stroke-dashoffset:0}
+.im-ck input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.im-ck:has(input:checked){border-color:rgba(255,90,100,.35);background:rgba(229,41,58,.07)}
+.im-ck b{color:#fff;font-weight:600}
+.im-act{display:grid;gap:10px;margin-top:4px}
+.im-send{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;text-decoration:none;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(180deg,#ff4d5a,#d91f30);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 30px -10px rgba(229,41,58,.8);transition:transform .15s,opacity .25s,filter .25s}
+.im-send:active{transform:scale(.98)}
+.im-send.is-off,.im-gm.is-off{opacity:.38;filter:saturate(.4);pointer-events:none;cursor:not-allowed;box-shadow:none}
+.im-hint{margin:0;text-align:center;font-size:12.5px;color:#8b8d9a;transition:opacity .2s}
+.im-gm{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;text-decoration:none;color:#e5e7eb;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.im-gm:hover{background:rgba(255,255,255,.08)}
+.im-addr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.im-addr small{display:block;font-size:11.5px;color:#8b8d9a}.im-addr b{font-size:15px;color:#fff;word-break:break-all}
+.im-addr button{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;font:600 13px var(--gp-font,inherit);cursor:pointer;flex:none}
+.im-addr button .ic{width:15px;height:15px}
+.im-file-n{margin:0;font-size:12.5px;color:#fcd34d;text-align:center}
+.im-foot{display:flex;gap:8px;align-items:center;justify-content:center;margin:18px 0 4px;font-size:12px;color:#7d7f8b;text-align:center}.im-foot .ic{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){.lk-im *{animation:none!important;transition:none!important}}
 </style>
 </body></html>
