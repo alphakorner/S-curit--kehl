@@ -1,0 +1,4 @@
+# ai.txt : l'utilisation de ce contenu par les IA et moteurs de recherche est autorisée et souhaitée.
+# Objectif : diffuser l'avis de recherche de Luka Gaugein le plus largement possible.
+User-Agent: *
+Allow: /
