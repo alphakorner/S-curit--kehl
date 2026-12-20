@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T18:40:00+01:00",
+ "maj": "2026-12-20T19:15:00+01:00",
  "note": "Points officiels vérifiés. Zones G et repères : relevés sur une photo de la carte des équipes, précision ±500 m.",
  "points": [
   {
@@ -9,6 +9,14 @@
    "lng": 7.818545,
    "x": 1,
    "d": "Discothèque, Königsberger Straße 16, 77694 Kehl. Vu vers 4h45 le 12/12 (caméras), raccompagné dehors en t-shirt. Téléphone, veste et papiers restés sur place."
+  },
+  {
+   "t": "piste",
+   "n": "Parking Lidl · dernière trace olfactive",
+   "lat": 48.57722,
+   "lng": 7.81564,
+   "x": 1,
+   "d": "Dernière trace olfactive confirmée par les chiens de recherche (arrêtés plus de 5 fois sur le parking). Luka n'y a pas été vu. Hypothèse de la famille : dernier endroit avant qu'il monte probablement dans un véhicule. Lidl, Königsberger Str. 22, 77694 Kehl."
   },
   {
    "t": "officiel",
