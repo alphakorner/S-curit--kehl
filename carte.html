@@ -282,7 +282,7 @@ var RF=[],ZF=[],PF=[],ll=new maplibregl.LngLatBounds();
 d.points.forEach(function(p){if(p.t==="zone"&&!p.r){RF.push({type:"Feature",geometry:{type:"Polygon",coordinates:[circ(p.lng,p.lat,150)]}});groups.rayon++}});
 (d.zones||[]).forEach(function(z){var ring=z.poly.map(function(c){ll.extend([c[1],c[0]]);return[c[1],c[0]]});if(ring.length&&(ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1]))ring.push(ring[0]);ZF.push({type:"Feature",properties:{h:"<b>✔ "+esc(z.n)+"</b><br>"+esc(z.g||"")+(z.date?" · "+esc(z.date):"")+"<br><small>"+esc(z.src||"")+"</small>"},geometry:{type:"Polygon",coordinates:[ring]}});groups.fouille++});
 d.points.forEach(function(p){ll.extend([p.lng,p.lat]);var k=TYPES[p.t]?p.t:"zone";groups[k]++;if(p.r){PF.push({type:"Feature",properties:{c:TYPES[k][1]},geometry:{type:"Polygon",coordinates:[circ(p.lng,p.lat,p.r,64)]}})}
-var el=document.createElement("div");el.className="mk";el.innerHTML=pinHTML(p);el.style.zIndex=p.t==="last"||p.t==="piste"?3:p.t==="officiel"?2:1;var m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]).setPopup(new maplibregl.Popup({offset:16,maxWidth:"300px"}).setHTML(popHTML(p))).addTo(map);MK.push({m:m,el:el,k:k})});
+var el=document.createElement("div");el.className="mk";el.dataset.n=p.n||"";el.dataset.k=k;el.innerHTML=pinHTML(p);el.style.zIndex=p.t==="last"||p.t==="piste"?3:p.t==="officiel"?2:1;var m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]).setPopup(new maplibregl.Popup({offset:16,maxWidth:"300px"}).setHTML(popHTML(p))).addTo(map);MK.push({m:m,el:el,k:k})});
 map.getSource("rayons").setData(FC(RF));map.getSource("fz").setData(FC(ZF));map.getSource("pr").setData(FC(PF));bounds=ll;
 Object.keys(TYPES).forEach(vis);ui();zc();
 if(first){first=false;if(!readHash()){map.fitBounds(bounds,{padding:pad(),duration:0});setTimeout(function(){map.easeTo({pitch:50,bearing:-12,duration:1800})},500)}}}
@@ -407,5 +407,6 @@ try{
 @keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
 @media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
 </style>
+<script src="config.js"></script><script src="track.js"></script>
 </body>
 </html>
