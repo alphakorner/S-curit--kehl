@@ -14,7 +14,7 @@
 <style>
 :root{--tx:#f5f5f7;--mu:#8b8d9a;--line:rgba(255,255,255,.09);--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(90% 50% at 50% -10%,rgba(229,41,58,.22),transparent 60%),#0b0c10;color:var(--tx);font:15px/1.5 var(--font);min-height:100vh}
+body{margin:0;background:radial-gradient(90% 50% at 50% -10%,rgba(255,31,61,.22),transparent 60%),#0b0c10;color:var(--tx);font:15px/1.5 var(--font);min-height:100vh}
 a{color:inherit}
 .w{max-width:1040px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 60px}
 .top{display:flex;align-items:center;gap:12px}
@@ -37,7 +37,7 @@ select{height:42px;border-radius:14px;padding:0 36px 0 14px;font:600 13.5px var(
 .grid{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
 .art{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;text-decoration:none;border:1px solid transparent;background:linear-gradient(180deg,rgba(22,23,30,.85),rgba(12,13,17,.8)) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 65%) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -24px rgba(0,0,0,.9);transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:in .5s cubic-bezier(.2,.8,.2,1) both}
-.art:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px -22px rgba(0,0,0,.95),0 10px 40px -18px rgba(255,59,71,.3)}
+.art:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px -22px rgba(0,0,0,.95),0 10px 40px -18px rgba(255,45,77,.3)}
 .art:active{transform:scale(.99)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .art-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -52,7 +52,7 @@ select{height:42px;border-radius:14px;padding:0 36px 0 14px;font:600 13.5px var(
 .note{margin-top:30px;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;color:var(--mu)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cta a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.05)}
-.cta a.r{background:linear-gradient(180deg,#ff4d5a,#d91f30);border:0}
+.cta a.r{background:linear-gradient(180deg,#ff3d5e,#e8082c);border:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -75,5 +75,14 @@ function up(){var c=0;g.querySelectorAll(".art").forEach(function(a){var ok=(L==
 document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){L=b.dataset.f;document.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x===b)});up()}});
 document.getElementById("med").onchange=function(){M=this.value;up()};up()})();
 </script>
+<style id="lk-neon">
+:root{--brand-red:#ff1f3d;--brand-red-hi:#ff3d5e;--brand-red-lo:#e8082c;--brand-glow:rgba(255,31,61,.45)}
+.lk-info,.nv-info,.im-send,.wz-next,.lk-call:not(.lk-cam),.kp-cta,.pri{background:linear-gradient(180deg,var(--brand-red-hi),var(--brand-red-lo))!important;text-shadow:0 1px 1px rgba(120,0,20,.35);box-shadow:0 0 24px var(--brand-glow),0 10px 26px -10px rgba(255,31,61,.8),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:filter .2s,box-shadow .2s,transform .15s}
+.lk-info:hover,.nv-info:hover,.im-send:hover,.wz-next:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 0 34px rgba(255,31,61,.6),0 12px 30px -10px rgba(255,31,61,.9),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.wz-next:disabled,.im-send.is-off{box-shadow:none!important}
+.lk-live i,.lk-cam i,.lv{background:var(--brand-red)!important;animation:lkNeon 1.6s ease-in-out infinite!important}
+@keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
+@media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
+</style>
 </body>
 </html>
