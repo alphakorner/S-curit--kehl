@@ -1,5 +1,5 @@
 /* Hors ligne : garde le site, l'avis et les points en cache pour le terrain. */
-var C="luka-hub-v30",CORE=["./","index.html","points.json","luka.jpg","avis-officiel.jpg","hero-pont.jpg","hero-pont-m.jpg","tatouage.jpg","vendor/leaflet/leaflet.js","vendor/leaflet/leaflet.css","vendor/qr/qrcode.js"];
+var C="luka-hub-v31",CORE=["./","index.html","points.json","luka.jpg","avis-officiel.jpg","hero-pont.jpg","hero-pont-m.jpg","tatouage.jpg","vendor/leaflet/leaflet.js","vendor/leaflet/leaflet.css","vendor/qr/qrcode.js"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET")return;

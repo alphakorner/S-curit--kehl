@@ -471,7 +471,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3999;pointer-events:none;b
    <div class="ab-map" id="abMap" role="img" aria-label="Carte : Oberhausen-Rheinhausen et Kehl, environ 91 km à vol d'oiseau"></div>
    <div class="ab-stats"><div><b>≈ 91 km</b><small>à vol d'oiseau</small></div><div><b>≈ 38 h</b><small>d'écart</small></div><div><b>Rhin</b><small>même rive allemande</small></div></div>
    <div class="ab-who">
-    <div class="ab-p"><span class="ab-av" aria-hidden="true">A</span><div><small class="ab-d">Disparu le 10 déc. 2026</small><h3>Abel David Cote Velásquez</h3><p>23 ans · Oberhausen-Rheinhausen, près de Philippsburg (Bade-Wurtemberg)</p></div></div>
+    <div class="ab-p"><figure class="ab-ph"><img src="img/abel-david.jpg" alt="Abel David Cote Velásquez, 23 ans, disparu le 10 décembre 2026" width="264" height="308" loading="lazy"><figcaption>Photo de l'affiche citoyenne · à confirmer</figcaption></figure><div><small class="ab-d">Disparu le 10 déc. 2026</small><h3>Abel David Cote Velásquez</h3><p>23 ans · Oberhausen-Rheinhausen, près de Philippsburg (Bade-Wurtemberg)</p></div></div>
     <ul class="ab-f">
      <li><b>Signalement</b> environ 1,70 m, mince. Parle espagnol, un peu anglais, pas allemand.</li>
      <li><b>Tenue possible</b> longue veste à capuche noire ou bleu foncé, pantalon de travail noir, chaussures de sécurité noires.</li>
@@ -1233,7 +1233,8 @@ addEventListener("scroll",function(){if(m.classList.contains("open"))set(false)}
 .ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ab-stats div{text-align:center;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
 .ab-stats b{display:block;font-size:18px;color:#fff;letter-spacing:-.01em}.ab-stats small{font-size:11.5px;color:#8b8d9a}
-.ab-p{display:flex;gap:12px;align-items:center}
+.ab-p{display:flex;gap:14px;align-items:flex-start}
+.ab-ph{flex:none;margin:0;width:96px;text-align:center}.ab-ph img{display:block;width:96px;height:112px;object-fit:cover;border-radius:14px;border:2px solid #3b82f6;box-shadow:0 10px 24px -10px rgba(59,130,246,.9)}.ab-ph figcaption{margin-top:5px;font-size:9.5px;line-height:1.25;color:#7d7f8b}
 .ab-av{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 22px Inter,sans-serif;color:#fff;background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 10px 24px -10px rgba(59,130,246,.9)}
 .ab-d{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
 .ab-p h3{margin:2px 0 2px;font-size:19px;color:#fff;letter-spacing:-.01em}.ab-p p{margin:0;font-size:13px;color:#a1a3ad}
