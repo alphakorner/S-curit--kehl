@@ -123,7 +123,7 @@ td code{font-size:12px;color:#c9cbd3}
  <a href="#cameras" data-r="cameras"><span>📹</span>Caméras<em id="nC"></em></a>
  <a href="#map" data-r="map"><span>🗺️</span>Carte<em id="nM"></em></a>
  <a href="#wizard" data-r="wizard"><span>📝</span>Témoignages<em id="nW"></em></a>
- <a href="#subs" data-r="subs"><span>📧</span>Abonnés<em id="nS"></em></a>
+ <a href="#subs" data-r="subs"><span>📧</span>Abonnés e-mails<em id="nS"></em></a>
  <a href="#acq" data-r="acq"><span>🎯</span>Acquisition</a>
  <a href="#events" data-r="events"><span>📊</span>Événements<em id="nE"></em></a>
  <a href="#settings" data-r="settings"><span>⚙️</span>Paramètres</a>
@@ -314,9 +314,10 @@ var pend=null;function soon(){clearTimeout(pend);pend=setTimeout(function(){buil
 function live(){liveN();if(rt)return;rt=sb.channel("live").on("postgres_changes",{event:"INSERT",schema:"public",table:"visits"},function(p){recent[KEY(p.new)]=Date.now();RAW.v.unshift(p.new);liveN();soon()})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"events"},function(p){recent[KEY(p.new)]=Date.now();RAW.e.unshift(p.new);liveN();if(/engaged|wizard_send|subscribe/.test(p.new.type))soon()}).subscribe();
  setInterval(liveN,15000);setInterval(load,300000)}
-window.ADM={sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
+window.ADM={KEY:KEY,raw:function(){return RAW},sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
 if(!READY){fbarUI();route()}
 })();
 </script>
 <script src="admin-inbox.js"></script>
+<script src="admin-subs.js"></script>
 </body></html>

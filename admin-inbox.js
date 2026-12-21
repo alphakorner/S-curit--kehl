@@ -2,7 +2,7 @@
 (function(){"use strict";
 var A=window.ADM;if(!A||!A.ready||!A.sb)return;
 var sb=A.sb,esc=A.esc,$=A.$,BUCKET="testimony-media";
-A.TT.inbox="Messagerie";
+A.TT.inbox="Messagerie";A.tm=function(){return T};
 var T=[],OK=null,ST={f:"all",sort:"new",q:"",sel:null},sound=localStorage.getItem("adm_snd")!=="0",URLS={},mini=null,started=false;
 
 /* ---------- données ---------- */
@@ -34,6 +34,7 @@ function ding(){if(!sound)return;try{var c=new(window.AudioContext||window.webki
 var tw=null;function toast(m,err,click){if(!tw){tw=document.createElement("div");tw.className="ib-toasts";tw.setAttribute("aria-live","polite");document.body.appendChild(tw)}
  var t=document.createElement(click?"button":"div");t.type="button";t.className="ib-toast"+(err?" err":"");t.innerHTML=(click?"<b>✉️</b> ":"")+esc(m);if(click)t.onclick=function(){click();t.remove()};tw.appendChild(t);requestAnimationFrame(function(){t.classList.add("in")});setTimeout(function(){t.classList.remove("in");setTimeout(function(){t.remove()},300)},click?9000:3200)}
 
+A.toast=toast;A.copy=copy;A.gmail=gmail;A.hue=hue;A.ini=ini;
 /* ---------- liste ---------- */
 var FL=[["all","Tous"],["new","Non lus"],["contact","Avec contact"],["pos","Avec position"],["media","Avec média"],["flagged","Signalés"],["archived","Archivés"]];
 function pass(x){var f=ST.f;if(f!=="archived"&&x.status==="archived")return false;if(f==="archived")return x.status==="archived";if(f==="new"&&x.status!=="new")return false;if(f==="contact"&&!hasC(x))return false;if(f==="pos"&&!hasPos(x))return false;if(f==="media"&&!x.media_path)return false;if(f==="flagged"&&x.status!=="flagged")return false;

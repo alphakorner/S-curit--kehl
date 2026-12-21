@@ -1373,7 +1373,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var up=document.getEl
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.className="sb-msg err";msg.textContent="Vérifiez votre adresse e-mail.";m.focus();return}
 if(!up&&!rc){msg.className="sb-msg err";msg.textContent="Cochez au moins une des deux cases.";return}
 go.disabled=true;go.textContent="…";(window.LK?LK.sub(v,rc,up,"accueil"):Promise.resolve("err")).then(function(r){go.disabled=false;go.textContent="M'inscrire";
-if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value="";window.LK&&LK.ev("subscribe",up&&rc?"both":up?"updates":"recontact")}
+if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value=""}
 else if(r==="mail"){msg.className="sb-msg ok";msg.textContent="Votre messagerie s'ouvre : envoyez le message pour confirmer."}
 else{msg.className="sb-msg err";msg.textContent="L'envoi n'a pas marché. Réessayez dans un instant."}})})}
 var gm=document.getElementById("lkGq"),gt=document.getElementById("lkGt"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
