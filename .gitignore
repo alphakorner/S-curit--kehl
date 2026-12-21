@@ -1,0 +1,6 @@
+# Ne jamais versionner de clés secrètes
+.env
+.env.*
+*.secret
+secret*.txt
+supabase/.temp/

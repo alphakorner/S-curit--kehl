@@ -1,6 +1,6 @@
-/* Connexion à la base (à remplir quand les clés seront prêtes). Laisser vide = rien n'est envoyé. */
+/* Connexion à la base. Seule la clé PUBLIQUE (publishable) va ici, jamais la clé secrète. */
 window.LK_CFG={
-  SUPABASE_URL:"",        /* ex. https://xxxx.supabase.co */
-  SUPABASE_ANON_KEY:"",   /* clé publique « anon » (jamais la clé service_role) */
-  ADMIN_EMAIL:""          /* e-mail du compte admin créé dans Authentication > Users */
+  SUPABASE_URL:"https://uyedgjbdlknusprqgqma.supabase.co",
+  SUPABASE_ANON_KEY:"sb_publishable_mjj5eLBN7c-jhPqSL1VJ4Q_zvA-BfDL",
+  ADMIN_EMAIL:"admin@strassgo.fr"
 };

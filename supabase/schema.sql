@@ -1,6 +1,6 @@
 -- Hub de recherche Luka : schéma de la base.
 -- À exécuter une fois dans Supabase > SQL Editor > New query > Run.
--- Ensuite, remplacer l'e-mail admin à la fin du fichier par le vôtre (ou l'exécuter à part).
+-- Puis créer le compte admin dans Authentication > Users (admin@strassgo.fr, « Auto Confirm User » coché).
 
 create extension if not exists pgcrypto;
 
@@ -130,4 +130,4 @@ do $$ begin
 end $$;
 
 -- ===== À FAIRE UNE FOIS : votre e-mail admin (le même que le compte créé dans Authentication > Users) =====
--- insert into public.admins (email) values ('votre-email@exemple.fr') on conflict do nothing;
+insert into public.admins (email) values ('admin@strassgo.fr') on conflict do nothing;
