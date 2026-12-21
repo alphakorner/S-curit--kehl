@@ -17,7 +17,7 @@ var LK=window.LK={on:ON,sid:SID,
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
   return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){return ok?"ok":"err"})},
- geo:function(lat,lon,acc){post("geo_points",{lat:Math.round(lat*1000)/1000,lon:Math.round(lon*1000)/1000,accuracy:Math.max(Math.round(acc||0),100),session_id:SID,page:PAGE})},
+ geo:function(lat,lon,acc){post("geo_points",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  optout:function(v){try{v?localStorage.setItem("lk_noan","1"):localStorage.removeItem("lk_noan")}catch(e){}NOAN=!!v}};
 if(!NOAN)post("visits",{session_id:SID,page:PAGE,referrer:ref(),lang:(navigator.language||"").slice(0,12),user_agent:navigator.userAgent.slice(0,300),device:dev(),os:os(),browser:br(),ref_url:refu(),utm_source:utm("source"),utm_medium:utm("medium"),utm_campaign:utm("campaign"),utm_content:utm("content"),utm_term:utm("term"),screen:screen.width+"x"+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,40)});
 

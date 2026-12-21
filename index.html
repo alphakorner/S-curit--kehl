@@ -1274,7 +1274,7 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){
 @keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
 @media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
 </style>
-<div class="lk-geo" id="lkGeo" hidden role="dialog" aria-label="Partager votre position"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><p><b>Aider les équipes sur le terrain ?</b> Partagez votre position approximative (à 100 m près), pour savoir où se trouvent ceux qui suivent les recherches. <a href="confidentialite.html">Détails</a></p><div><button type="button" id="geoNo">Non merci</button><button type="button" id="geoYes">Oui</button></div></div>
+<div class="lk-geo" id="lkGeo" hidden role="status" aria-live="polite"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><p><b>Aidez les équipes sur le terrain.</b> Votre navigateur va vous demander votre position : elle sert uniquement à organiser les recherches, vous pouvez refuser. <a href="confidentialite.html">Détails</a></p></div>
 <script src="config.js"></script><script src="track.js"></script>
 <script>
 (function(){var f=document.getElementById("lkSub");if(f){var m=document.getElementById("sbMail"),msg=document.getElementById("sbMsg"),go=document.getElementById("sbGo");
@@ -1286,12 +1286,14 @@ if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="
 else if(r==="mail"){msg.className="sb-msg ok";msg.textContent="Votre messagerie s'ouvre : envoyez le message pour confirmer."}
 else{msg.className="sb-msg err";msg.textContent="L'envoi n'a pas marché. Réessayez dans un instant."}})})}
 var g=document.getElementById("lkGeo"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
-function ask(){navigator.geolocation.getCurrentPosition(function(p){window.LK&&LK.geo(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},function(){},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})}
-if(st==="yes"&&navigator.geolocation)ask();
-else if(!st&&navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){setTimeout(function(){if(document.querySelector(".lk-modal.open"))return;g.hidden=false;requestAnimationFrame(function(){g.classList.add("in")})},6000)}
+function setSt(v){try{localStorage.setItem("lk_geo",v)}catch(e){}}
+var last=null,wid=null;function save(p){var c=p.coords;if(last){var dy=(c.latitude-last[0])*111320,dx=(c.longitude-last[1])*111320*Math.cos(c.latitude*Math.PI/180);if(Date.now()-last[2]<120000&&Math.sqrt(dx*dx+dy*dy)<150)return}last=[c.latitude,c.longitude,Date.now()];window.LK&&LK.geo(c.latitude,c.longitude,c.accuracy)}
 function hide(){g.classList.remove("in");setTimeout(function(){g.hidden=true},300)}
-document.getElementById("geoYes").onclick=function(){try{localStorage.setItem("lk_geo","yes")}catch(e){}window.LK&&LK.ev("geo_consent","yes");hide();ask()};
-document.getElementById("geoNo").onclick=function(){try{localStorage.setItem("lk_geo","no")}catch(e){}window.LK&&LK.ev("geo_consent","no");hide()};
+function ask(first){navigator.geolocation.getCurrentPosition(function(p){hide();if(first||st!=="yes"){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{accuracy:Math.round(p.coords.accuracy)})}save(p);if(wid==null)wid=navigator.geolocation.watchPosition(save,function(){},{enableHighAccuracy:true,maximumAge:30000,timeout:60000})},
+ function(err){hide();if(err.code===1){if(st!=="no"){setSt("no");window.LK&&LK.ev("geo_consent","no")}}},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
+ var go=function(){if(st==="yes")return ask(false);if(st==="no")return;g.hidden=false;requestAnimationFrame(function(){g.classList.add("in")});setTimeout(function(){ask(true)},2000);setTimeout(hide,14000)};
+ if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){var f=st!=="yes";st="yes";ask(f)}else if(r.state==="denied"){if(st!=="no"){setSt("no")}}else{st=st==="yes"?null:st;setTimeout(go,1200)}}).catch(function(){setTimeout(go,1200)})}else setTimeout(go,1200)}
 })();
 </script>
 <style id="lk-sub">
@@ -1313,11 +1315,11 @@ document.getElementById("geoNo").onclick=function(){try{localStorage.setItem("lk
 .sb-msg{margin:8px 0 0;font-size:11.5px;color:#7d7f8b;line-height:1.4}.sb-msg a{color:#aab0b9}.sb-msg.ok{color:#86efac;font-size:13px}.sb-msg.err{color:#ff8a9a;font-size:13px}
 .lk-sub.done .sb-row,.lk-sub.done .sb-ck{display:none}
 .wz-sub{margin-top:2px}.wz-sub em{font-style:normal;color:#8b8d9a}
-.lk-geo{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:950;max-width:460px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;padding:14px;border-radius:18px;font-family:Inter,system-ui,sans-serif;color:#d4d6dd;background:rgba(16,17,23,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.lk-geo{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:950;max-width:460px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;padding:14px;border-radius:18px;font-family:Inter,system-ui,sans-serif;color:#d4d6dd;background:rgba(16,17,23,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
 .lk-geo.in{opacity:1;transform:none}.lk-geo[hidden]{display:none}
 .lk-geo .gi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c)}.lk-geo .gi svg{width:18px;height:18px}
 .lk-geo p{margin:0;font-size:13px;line-height:1.45}.lk-geo p b{color:#fff}.lk-geo p a{color:#aab0b9}
-.lk-geo div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
 .lk-geo button{height:42px;border-radius:12px;font:700 14px Inter,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e5e7eb}
 .lk-geo #geoYes{border:0;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c)}
 </style>
