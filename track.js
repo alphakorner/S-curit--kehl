@@ -27,11 +27,14 @@ var LK=window.LK={on:ON,sid:SID,cid:CID,
   return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){if(ok)LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return ok?"ok":"err"})},
  geo:function(lat,lon,acc){if(NOAN)return;LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  /* témoignage : fichier joint dans le stockage privé, puis le message dans la table testimonies */
- testify:function(row,file,onp){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
+ testify:function(row,file,onp,extra){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
   if(file){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=(CID||"anon")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
    onp&&onp("file");up=fetch(U+"/storage/v1/object/testimony-media/"+path,{method:"POST",headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file}).then(function(r){return r.ok?{p:path,t:file.type||"",n:file.name.slice(0,120)}:null}).catch(function(){return null})}
   return up.then(function(m){onp&&onp("text");var R={};for(var k in row)R[k]=row[k];R.session_id=SID;R.client_id=CID;R.page=PAGE;R.user_agent=navigator.userAgent.slice(0,300);if(m){R.media_path=m.p;R.media_type=m.t;R.media_name=m.n}
-   return send("testimonies",R).then(function(r){return r.ok?(file&&!m?"ok-nofile":"ok"):"err"})}).catch(function(){return"err"})},
+   var X={};for(var k2 in R)X[k2]=R[k2];if(extra)for(var k3 in extra)X[k3]=extra[k3];
+   var fin=function(r){return r.ok?(file&&!m?"ok-nofile":"ok"):"err"};
+   /* si la base n'a pas encore les colonnes v6, on renvoie sans elles et on garde les infos en bas du message */
+   return send("testimonies",X).then(function(r){if(r.ok||r.status!==400||!extra)return fin(r);var e=extra,ft=["","— Infos d'envoi —"];if(e.reason)ft.push("Motif : "+e.reason);if(e.sender_lat!=null)ft.push("Position de l'expéditeur : "+e.sender_lat+", "+e.sender_lon+" (±"+e.sender_acc+" m)");else ft.push("Position de l'expéditeur : non captée ("+(e.geo_status||"?")+")");if(e.battery!=null)ft.push("Batterie : "+e.battery+" %"+(e.charging?" (en charge)":""));R.content=(R.content||"")+"\n"+ft.join("\n");return send("testimonies",R).then(fin)})}).catch(function(){return"err"})},
  optout:function(v){try{v?localStorage.setItem("lk_noan","1"):localStorage.removeItem("lk_noan")}catch(e){}NOAN=!!v}};
 /* infos techniques non identifiantes (réseau, matériel, préférences d'affichage) */
 function hw(){var n=navigator.connection||{},m=function(q){try{return matchMedia(q).matches}catch(e){return null}};
