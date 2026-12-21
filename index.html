@@ -671,6 +671,34 @@ html,body{overflow-x:hidden}
 .lk-geo button{height:42px;border-radius:12px;font:700 14px Inter,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e5e7eb}
 .lk-geo #geoYes{border:0;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c)}
 </style>
+<style id="lk-gq">
+.lk-gq{position:fixed;inset:0;z-index:1200;display:grid;place-items:end center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(3,3,4,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .28s}
+.lk-gq.in{opacity:1}.lk-gq[hidden]{display:none}html.lk-gq-open{overflow:hidden}
+@media(min-width:640px){.lk-gq{place-items:center}}
+.gm-card{position:relative;text-align:left;width:100%;max-width:440px;box-sizing:border-box;padding:26px 22px 18px;border-radius:24px;background:linear-gradient(180deg,#15161c,#0c0d11);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,31,61,.12),0 0 60px rgba(255,31,61,.12);color:#c9cdd4;transform:translateY(24px) scale(.98);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.lk-gq.in .gm-card{transform:none}
+.gm-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c);box-shadow:0 0 0 6px rgba(255,31,61,.14),0 10px 30px rgba(255,31,61,.45);margin-bottom:16px;animation:gmP 2.2s ease-in-out infinite}
+.gm-ic svg{width:26px;height:26px}
+@keyframes gmP{50%{box-shadow:0 0 0 12px rgba(255,31,61,.06),0 10px 30px rgba(255,31,61,.55)}}
+.gm-card h2{margin:0 0 10px;font:800 22px/1.2 "Space Grotesk",Inter,sans-serif;color:#fff;letter-spacing:-.01em;text-wrap:balance}
+.gm-card h2 em{font-style:normal;color:#FF1F3D;text-shadow:0 0 18px rgba(255,31,61,.5)}
+.gm-card p{margin:0 0 12px;font-size:14px;line-height:1.55}.gm-card p b{color:#fff}
+.gm-card ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+.gm-card li{position:relative;padding-left:26px;font-size:13.5px;line-height:1.45;color:#e5e7eb}
+.gm-card li::before{content:"";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:rgba(52,211,153,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.gm-n{font-size:12.5px!important;color:#9aa0aa;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.gm-yes,.gm-no{display:block;width:100%;height:52px;border-radius:16px;font:700 16px Inter,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.gm-yes{margin-top:6px;border:0;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c);box-shadow:0 0 0 1px rgba(255,31,61,.5),0 10px 30px rgba(255,31,61,.45),0 0 24px rgba(255,31,61,.35)}
+.gm-yes:hover{box-shadow:0 0 0 1px rgba(255,31,61,.7),0 12px 36px rgba(255,31,61,.6),0 0 34px rgba(255,31,61,.5)}
+.gm-yes:active,.gm-no:active{transform:scale(.98)}
+.gm-no{margin-top:8px;height:44px;border:0;background:none;color:#9aa0aa;font-weight:600;font-size:14px}
+.gm-no:hover{color:#fff}
+.gm-yes:focus-visible,.gm-no:focus-visible,.gm-l:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gm-card:focus{outline:none}.gm-yes,.gm-no{text-align:center}.gm-l{display:block;text-align:center;margin-top:4px;font-size:12px;color:#6b7280}
+.lk-gt{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));z-index:1210;max-width:min(440px,calc(100% - 24px));box-sizing:border-box;padding:12px 16px;border-radius:14px;background:rgba(18,19,24,.94);border:1px solid rgba(255,255,255,.12);color:#fff;font:600 14px/1.4 Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translate(-50%,-12px);opacity:0;transition:opacity .25s,transform .3s}
+.lk-gt.ok{border-color:rgba(52,211,153,.4)}.lk-gt.in{opacity:1;transform:translate(-50%,0)}.lk-gt[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.lk-gq,.gm-card,.lk-gt{transition:none}.gm-ic{animation:none}}
+</style>
 </head>
 <body class="lk-in-hero"><div id="lkSplash" aria-hidden="true"><div class="rg"></div><b>Retrouvons <span>Luka</span></b><small>Hub de recherche · Strasbourg ⇄ Kehl</small></div><script>document.documentElement.classList.add("js");(function(){var d=false;function go(){if(d)return;d=true;var s=document.getElementById("lkSplash");s.classList.add("out");document.body.classList.add("lk-ready");setTimeout(function(){s.remove()},600)}var im=new Image();im.onload=im.onerror=function(){setTimeout(go,250)};im.src=matchMedia("(max-width:760px)").matches?"hero-pont-m.jpg":"hero-pont.jpg";setTimeout(go,2200)})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
@@ -1311,7 +1339,17 @@ m.fitBounds([A,K],{paddingTopLeft:[30,40],paddingBottomRight:[150,30]})}
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{rootMargin:"300px"});io.observe(el)}else go()})();
 </script>
 
-<div class="lk-geo" id="lkGeo" hidden role="status" aria-live="polite"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><p><b>Aidez les équipes sur le terrain.</b> Votre navigateur va vous demander votre position : elle sert uniquement à organiser les recherches, vous pouvez refuser. <a href="confidentialite.html">Détails</a></p></div>
+<div class="lk-gq" id="lkGq" hidden role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="gm-card" tabindex="-1">
+<span class="gm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+<h2 id="gmT">Votre position peut aider à retrouver <em>Luka</em></h2>
+<p>Luka a disparu dans la nuit du 11 au 12 décembre à Kehl. Si vous êtes à Kehl, à Strasbourg ou dans la vallée du Rhin, votre position devient un <b>point de vérification</b> sur la carte des recherches : elle aide les organisateurs à savoir où des gens passent et où chercher.</p>
+<ul><li>Sans votre nom, sans compte</li><li>Utilisée uniquement pour les recherches, et donnée aux enquêteurs seulement s'ils la demandent</li><li>Supprimée à la fin des recherches</li></ul>
+<p class="gm-n">Après votre clic, votre téléphone vous demande l'autorisation : appuyez sur <b>« Autoriser »</b>.</p>
+<button type="button" class="gm-yes" id="gmYes">J'aide la recherche</button>
+<button type="button" class="gm-no" id="gmNo">Non merci, je continue</button>
+<a class="gm-l" href="confidentialite.html">Comment mes données sont utilisées</a>
+</div></div>
+<div class="lk-gt" id="lkGt" hidden role="status" aria-live="polite"></div>
 <script src="config.js"></script><script src="track.js"></script>
 <script>
 (function(){var f=document.getElementById("lkSub");if(f){var m=document.getElementById("sbMail"),msg=document.getElementById("sbMsg"),go=document.getElementById("sbGo");
@@ -1322,15 +1360,21 @@ go.disabled=true;go.textContent="…";(window.LK?LK.sub(v,rc,up,"accueil"):Promi
 if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value="";window.LK&&LK.ev("subscribe",up&&rc?"both":up?"updates":"recontact")}
 else if(r==="mail"){msg.className="sb-msg ok";msg.textContent="Votre messagerie s'ouvre : envoyez le message pour confirmer."}
 else{msg.className="sb-msg err";msg.textContent="L'envoi n'a pas marché. Réessayez dans un instant."}})})}
-var g=document.getElementById("lkGeo"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
+var gm=document.getElementById("lkGq"),gt=document.getElementById("lkGt"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
 function setSt(v){try{localStorage.setItem("lk_geo",v)}catch(e){}}
+function toast(t,ok){gt.textContent=t;gt.className="lk-gt"+(ok?" ok":"");gt.hidden=false;requestAnimationFrame(function(){gt.classList.add("in")});clearTimeout(gt._t);gt._t=setTimeout(function(){gt.classList.remove("in");setTimeout(function(){gt.hidden=true},300)},5000)}
 var last=null,wid=null;function save(p){var c=p.coords;if(last){var dy=(c.latitude-last[0])*111320,dx=(c.longitude-last[1])*111320*Math.cos(c.latitude*Math.PI/180);if(Date.now()-last[2]<120000&&Math.sqrt(dx*dx+dy*dy)<150)return}last=[c.latitude,c.longitude,Date.now()];window.LK&&LK.geo(c.latitude,c.longitude,c.accuracy)}
-function hide(){g.classList.remove("in");setTimeout(function(){g.hidden=true},300)}
-function ask(first){navigator.geolocation.getCurrentPosition(function(p){hide();if(first||st!=="yes"){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{accuracy:Math.round(p.coords.accuracy)})}save(p);if(wid==null)wid=navigator.geolocation.watchPosition(save,function(){},{enableHighAccuracy:true,maximumAge:30000,timeout:60000})},
- function(err){hide();if(err.code===1){if(st!=="no"){setSt("no");window.LK&&LK.ev("geo_consent","no")}}},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+function ask(first){navigator.geolocation.getCurrentPosition(function(p){if(first){toast("Merci 🙏 Votre position devient un point de vérification.",1)}if(first||st!=="yes"){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{accuracy:Math.round(p.coords.accuracy)})}st="yes";save(p);if(wid==null)wid=navigator.geolocation.watchPosition(save,function(){},{enableHighAccuracy:true,maximumAge:30000,timeout:60000})},
+ function(err){if(err.code===1){if(first)toast("Position refusée par le téléphone. Vous pouvez l'activer plus tard dans les réglages du site.");if(st!=="no"){setSt("no");window.LK&&LK.ev("geo_consent","no",{via:"navigateur"})}}else if(first)toast("Position introuvable pour l'instant. Merci quand même !")},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+var prevF=null;function close(){gm.classList.remove("in");document.documentElement.classList.remove("lk-gq-open");setTimeout(function(){gm.hidden=true},280);prevF&&prevF.focus&&prevF.focus()}
+function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=document.activeElement;gm.hidden=false;document.documentElement.classList.add("lk-gq-open");requestAnimationFrame(function(){gm.classList.add("in")});gm.querySelector(".gm-card").focus({preventScroll:true});window.LK&&LK.ev("geo_prompt_shown")}
+function mark(){try{sessionStorage.setItem("lk_gq","1")}catch(e){}}
+document.getElementById("gmYes").addEventListener("click",function(){mark();close();ask(true)});
+document.getElementById("gmNo").addEventListener("click",function(){mark();close();window.LK&&LK.ev("geo_consent","no",{via:"ecran"})});
+gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
- var go=function(){if(st==="yes")return ask(false);if(st==="no")return;g.hidden=false;requestAnimationFrame(function(){g.classList.add("in")});setTimeout(function(){ask(true)},2000);setTimeout(hide,14000)};
- if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){var f=st!=="yes";st="yes";ask(f)}else if(r.state==="denied"){if(st!=="no"){setSt("no")}}else{st=st==="yes"?null:st;setTimeout(go,1200)}}).catch(function(){setTimeout(go,1200)})}else setTimeout(go,1200)}
+ var later=function(){setTimeout(open,1600)};
+ if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){var f=st!=="yes";ask(false);if(f){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{via:"deja_autorise"})}}else if(r.state==="denied"){if(st!=="no")setSt("no")}else later()}).catch(later)}else later()}
 })();
 </script>
 
