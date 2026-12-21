@@ -21,11 +21,11 @@ function utm(k){try{return(new URLSearchParams(location.search).get("utm_"+k)||"
 function refu(){try{var r=document.referrer;if(!r||new URL(r).host===location.host)return"";return r.slice(0,500)}catch(e){return""}}
 function ref(){try{var r=document.referrer;if(!r)return"";var h=new URL(r).host;return h===location.host?"":h}catch(e){return""}}
 var LK=window.LK={on:ON,sid:SID,cid:CID,
- ev:function(type,target,meta,keep){if(NOAN)return;post("events",{type:String(type).slice(0,60),target:target==null?null:String(target).slice(0,200),meta:meta||{},session_id:SID,page:PAGE},keep)},
+ ev:function(type,target,meta,keep){if(NOAN)return;meta=meta||{};if(LK.pos&&!meta.pos&&Date.now()-LK.pos[3]<6e5)meta.pos=LK.pos.slice(0,3);post("events",{type:String(type).slice(0,60),target:target==null?null:String(target).slice(0,200),meta:meta||{},session_id:SID,page:PAGE},keep)},
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
   return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){if(ok)LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return ok?"ok":"err"})},
- geo:function(lat,lon,acc){post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
+ geo:function(lat,lon,acc){LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  /* témoignage : fichier joint dans le stockage privé, puis le message dans la table testimonies */
  testify:function(row,file,onp){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
   if(file){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=(CID||"anon")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;

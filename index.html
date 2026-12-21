@@ -700,6 +700,11 @@ html,body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.lk-gq,.gm-card,.lk-gt{transition:none}.gm-ic{animation:none}}
 </style>
 <style id="lk-tm">.im-err{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,31,61,.1);border:1px solid rgba(255,31,61,.35);color:#ffd1d8;font-size:13px;line-height:1.45}.im-err[hidden]{display:none}#lkSend[aria-busy=true]{opacity:.75;pointer-events:none}#lkSend[aria-busy=true] .ic{animation:tmP 1s ease-in-out infinite}@keyframes tmP{50%{transform:translateX(4px)}}</style>
+<style id="lk-iab">.lk-iab{text-align:left;flex-wrap:wrap;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:1100;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:12px 12px 12px 14px;border-radius:18px;background:rgba(16,17,22,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#c9cdd4;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.lk-iab.in{transform:none}.lk-iab[hidden]{display:none}
+.iab-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:18px}.iab-t{flex:1 1 calc(100% - 100px);min-width:0;display:grid;gap:2px;font-size:12.5px;line-height:1.4}.iab-t b{color:#fff;font-size:13.5px}
+.iab-go{order:3;flex:1 1 100%;height:42px;padding:0 12px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#ff3d5e,#e8082c);color:#fff;font:700 13px Inter,sans-serif;text-decoration:none;white-space:nowrap}.iab-go[hidden]{display:none}
+.iab-x{flex:none;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.07);color:#aab0b9;font-size:14px;cursor:pointer}.iab-x:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.lk-iab{transition:none}}</style>
 </head>
 <body class="lk-in-hero"><div id="lkSplash" aria-hidden="true"><div class="rg"></div><b>Retrouvons <span>Luka</span></b><small>Hub de recherche · Strasbourg ⇄ Kehl</small></div><script>document.documentElement.classList.add("js");(function(){var d=false;function go(){if(d)return;d=true;var s=document.getElementById("lkSplash");s.classList.add("out");document.body.classList.add("lk-ready");setTimeout(function(){s.remove()},600)}var im=new Image();im.onload=im.onerror=function(){setTimeout(go,250)};var mb=matchMedia("(max-width:760px)").matches;im.onerror=function(){im.onerror=function(){setTimeout(go,250)};im.src=mb?"hero-pont-m.jpg":"hero-pont.jpg"};im.src=mb?"hero-pont-m.webp":"hero-pont.webp";setTimeout(go,2200)})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
@@ -1366,6 +1371,17 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){
 <a class="gm-l" href="confidentialite.html">Comment mes données sont utilisées</a>
 </div></div>
 <div class="lk-gt" id="lkGt" hidden role="status" aria-live="polite"></div>
+<div class="lk-iab" id="lkIab" hidden role="region" aria-label="Conseil d'affichage"><span class="iab-ic" aria-hidden="true">✨</span><div class="iab-t"><b>Pour un rendu optimal du site, ouvrez-le dans votre navigateur.</b><span id="iabHow"></span></div><a class="iab-go" id="iabGo" href="#" hidden>Ouvrir</a><button type="button" class="iab-x" id="iabX" aria-label="Fermer">✕</button></div>
+<script>(function(){var u=navigator.userAgent,app=/Instagram/.test(u)?"Instagram":/musical_ly|TikTok|BytedanceWebview/i.test(u)?"TikTok":/Snapchat/i.test(u)?"Snapchat":/FBAN|FBAV|FB_IAB|FB4A|Messenger/.test(u)?"Facebook":/Twitter/i.test(u)?"X":/LinkedInApp/i.test(u)?"LinkedIn":/\bLine\//.test(u)?"LINE":null;
+if(!app)return;try{if(sessionStorage.getItem("lk_iab"))return}catch(e){}
+var b=document.getElementById("lkIab"),and=/Android/.test(u),ios=/iPhone|iPad|iPod/.test(u),how=document.getElementById("iabHow"),go=document.getElementById("iabGo");
+var dots=app==="TikTok"||app==="Snapchat"?"le bouton ⋯ ou ↗":"les trois points ⋯ en haut à droite";
+how.textContent="Appuyez sur "+dots+", puis « Ouvrir dans "+(ios?"Safari":"le navigateur")+" ».";
+if(and){how.textContent="Ou bien : ⋯ en haut à droite, puis « Ouvrir dans le navigateur ».";go.hidden=false;go.textContent="Ouvrir dans Chrome";go.href="intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end"}
+b.hidden=false;requestAnimationFrame(function(){b.classList.add("in")});
+function ev(t){window.LK&&LK.ev(t,app)}setTimeout(function(){ev("in_app_banner")},1500);
+document.getElementById("iabX").onclick=function(){b.classList.remove("in");setTimeout(function(){b.hidden=true},300);try{sessionStorage.setItem("lk_iab","1")}catch(e){}ev("in_app_banner_close")};
+go.onclick=function(){ev("in_app_open_browser")}})();</script>
 <script src="config.js"></script><script src="track.js"></script>
 <script>
 (function(){var f=document.getElementById("lkSub");if(f){var m=document.getElementById("sbMail"),msg=document.getElementById("sbMsg"),go=document.getElementById("sbGo");

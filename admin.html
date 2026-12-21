@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#030304;color:#f2f3f5}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#030304;color:#f2f3f5}.topback{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:20px;font-weight:700;text-decoration:none;margin-right:6px}.topback[hidden]{display:none}.topback:hover{background:rgba(255,31,61,.2);border-color:rgba(255,31,61,.5)}
+</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tableau de bord</title>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#07080b">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -118,7 +119,7 @@ td code{font-size:12px;color:#c9cbd3}
 <nav id="snav">
  <a href="#home" data-r="home"><span>🏠</span>Accueil</a>
  <a href="#inbox" data-r="inbox"><span>✉️</span>Messagerie<em id="nI" class="ib-badge"></em></a>
- <a href="#visits" data-r="visits"><span>👥</span>Visites<em id="nV"></em></a>
+ <a href="#visits" data-r="visits"><span>👥</span>Visiteurs<em id="nV"></em></a>
  <a href="#geo" data-r="geo"><span>📍</span>Points de vérification<em id="nG"></em></a>
  <a href="#cameras" data-r="cameras"><span>📹</span>Caméras<em id="nC"></em></a>
  <a href="#map" data-r="map"><span>🗺️</span>Carte<em id="nM"></em></a>
@@ -130,7 +131,7 @@ td code{font-size:12px;color:#c9cbd3}
 </nav></aside>
 <div class="scrim" id="scrim"></div>
 <div class="wrap">
-<header class="top"><button class="burger" id="bg" aria-label="Menu">☰</button><div class="crumb"><small id="bc">Tableau de bord</small><h1 id="ttl">Accueil</h1></div>
+<header class="top"><button class="burger" id="bg" aria-label="Menu">☰</button><a class="topback" id="topBack" href="#home" aria-label="Retour" hidden>←</a><div class="crumb"><small id="bc">Tableau de bord</small><h1 id="ttl">Accueil</h1></div>
 <span class="live" title="Visiteurs actifs sur les 5 dernières minutes"><i></i>LIVE · <span id="liveN">0</span><span class="hide-m">&nbsp;en ce moment</span></span>
 <button class="bt2 hide-m" id="rf">Actualiser</button><button class="bt2" id="lo">Sortir</button></header>
 <main>
@@ -306,7 +307,7 @@ function heat(){var H=[];for(var a=0;a<7;a++)H.push(new Array(24).fill(0));LIST.
 /* ===== routeur ===== */
 var TT={home:"Accueil",visits:"Visites",geo:"Points de vérification",cameras:"Caméras",map:"Carte",wizard:"Témoignages",subs:"Abonnés",acq:"Acquisition",events:"Événements",settings:"Paramètres"};
 function setT(t,c){$("ttl").textContent=t;$("bc").innerHTML='<a href="#home">Tableau de bord</a>'+(c?" › "+c:"")}
-function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);$("fbar").style.display=r==="settings"||h[1]?"none":"";R[r](h[1]?decodeURIComponent(h[1]):null);window.scrollTo(0,0)}
+function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";var tb=$("topBack");if(tb){tb.hidden=!h[1];tb.href="#"+h[0]}document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);$("fbar").style.display=r==="settings"||h[1]?"none":"";R[r](h[1]?decodeURIComponent(h[1]):null);window.scrollTo(0,0)}
 addEventListener("hashchange",route);
 /* ===== temps réel ===== */
 var rt=null,recent={};function liveN(){var c=Date.now()-5*60000,s={};RAW.v.concat(RAW.e).forEach(function(x){if(Date.parse(x.created_at)>=c&&x.session_id)s[KEY(x)]=1});Object.keys(recent).forEach(function(k){if(recent[k]>=c)s[k]=1});$("liveN").textContent=Object.keys(s).length}
@@ -320,4 +321,5 @@ if(!READY){fbarUI();route()}
 </script>
 <script src="admin-inbox.js"></script>
 <script src="admin-subs.js"></script>
+<script src="admin-clients.js"></script>
 </body></html>
