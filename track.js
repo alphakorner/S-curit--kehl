@@ -1,7 +1,7 @@
 /* Mesure d'audience interne + inscriptions. Rien n'est envoyé tant que config.js est vide. */
 (function(){"use strict";
 var C=window.LK_CFG||{},ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),NOAN=false;
-try{NOAN=localStorage.getItem("lk_noan")==="1"}catch(e){}
+try{NOAN=localStorage.getItem("lk_noan")==="1"||localStorage.getItem("lk_admin")==="1"}catch(e){} /* le navigateur de l'admin n'est jamais compté */
 function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:r&3|8).toString(16)})}
 /* identifiant client : un par navigateur, gardé 13 mois max (règle CNIL), partagé par toutes les pages et tous les onglets */
 var NOW=Date.now(),CID,SID,STO=13*30*864e5,IDLE=30*6e4;
@@ -25,7 +25,7 @@ var LK=window.LK={on:ON,sid:SID,cid:CID,
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
   return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){if(ok)LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return ok?"ok":"err"})},
- geo:function(lat,lon,acc){LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
+ geo:function(lat,lon,acc){if(NOAN)return;LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  /* témoignage : fichier joint dans le stockage privé, puis le message dans la table testimonies */
  testify:function(row,file,onp){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
   if(file){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=(CID||"anon")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;

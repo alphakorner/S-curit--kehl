@@ -686,7 +686,7 @@ html,body{overflow-x:hidden}
 .gm-card ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
 .gm-card li{position:relative;padding-left:26px;font-size:13.5px;line-height:1.45;color:#e5e7eb}
 .gm-card li::before{content:"";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:rgba(52,211,153,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
-.gm-n{font-size:12.5px!important;color:#9aa0aa;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.gm-ck{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:12.5px;line-height:1.45;color:#aab0b9;cursor:pointer}.gm-ck input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:#ff1f3d}.gm-n{font-size:12.5px!important;color:#9aa0aa;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
 .gm-yes,.gm-no{display:block;width:100%;height:52px;border-radius:16px;font:700 16px Inter,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
 .gm-yes{margin-top:6px;border:0;color:#fff;background:linear-gradient(180deg,#ff3d5e,#e8082c);box-shadow:0 0 0 1px rgba(255,31,61,.5),0 10px 30px rgba(255,31,61,.45),0 0 24px rgba(255,31,61,.35)}
 .gm-yes:hover{box-shadow:0 0 0 1px rgba(255,31,61,.7),0 12px 36px rgba(255,31,61,.6),0 0 34px rgba(255,31,61,.5)}
@@ -1366,6 +1366,7 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){
 <p>Luka a disparu dans la nuit du 11 au 12 décembre à Kehl. Si vous êtes à Kehl, à Strasbourg ou dans la vallée du Rhin, votre position devient un <b>point de vérification</b> sur la carte des recherches : elle aide les organisateurs à savoir où des gens passent et où chercher.</p>
 <ul><li>Sans votre nom, sans compte</li><li>Utilisée uniquement pour les recherches, et donnée aux enquêteurs seulement s'ils la demandent</li><li>Supprimée à la fin des recherches</li></ul>
 <p class="gm-n">Après votre clic, votre téléphone vous demande l'autorisation : appuyez sur <b>« Autoriser »</b>.</p>
+<label class="gm-ck"><input type="checkbox" id="gmTech"><span>J'accepte aussi de partager l'adresse IP, la ville approximative, l'opérateur internet et la batterie de mon appareil.</span></label>
 <button type="button" class="gm-yes" id="gmYes">J'aide la recherche</button>
 <button type="button" class="gm-no" id="gmNo">Non merci, je continue</button>
 <a class="gm-l" href="confidentialite.html">Comment mes données sont utilisées</a>
@@ -1401,7 +1402,10 @@ function ask(first){navigator.geolocation.getCurrentPosition(function(p){if(firs
 var prevF=null;function close(){gm.classList.remove("in");document.documentElement.classList.remove("lk-gq-open");setTimeout(function(){gm.hidden=true},280);prevF&&prevF.focus&&prevF.focus()}
 function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=document.activeElement;gm.hidden=false;document.documentElement.classList.add("lk-gq-open");requestAnimationFrame(function(){gm.classList.add("in")});gm.querySelector(".gm-card").focus({preventScroll:true});window.LK&&LK.ev("geo_prompt_shown")}
 function mark(){try{sessionStorage.setItem("lk_gq","1")}catch(e){}}
-document.getElementById("gmYes").addEventListener("click",function(){mark();close();ask(true)});
+function tech(){if(!window.LK)return;var out={};var bt=navigator.getBattery?navigator.getBattery().then(function(b){out.battery=Math.round(b.level*100);out.charging=b.charging}).catch(function(){}):Promise.resolve();
+ var ip=fetch("https://ipapi.co/json/").then(function(r){return r.json()}).then(function(j){if(j&&j.ip){out.ip=j.ip;out.city=j.city;out.region=j.region;out.isp=j.org;out.country=j.country_code;if(j.latitude!=null){out.lat=Math.round(j.latitude*100)/100;out.lon=Math.round(j.longitude*100)/100}}}).catch(function(){return fetch("https://api.ipify.org?format=json").then(function(r){return r.json()}).then(function(j){out.ip=j.ip}).catch(function(){})});
+ Promise.all([bt,ip]).then(function(){out.consent=true;LK.ev("device_consent","oui",out);try{localStorage.setItem("lk_tech","1")}catch(e){}})}
+document.getElementById("gmYes").addEventListener("click",function(){mark();close();ask(true);if(document.getElementById("gmTech").checked)tech()});
 document.getElementById("gmNo").addEventListener("click",function(){mark();close();window.LK&&LK.ev("geo_consent","no",{via:"ecran"})});
 gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
