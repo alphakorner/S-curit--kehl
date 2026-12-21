@@ -117,6 +117,7 @@ td code{font-size:12px;color:#c9cbd3}
 <aside id="side"><div class="brand"><i>L</i><div><b>Recherche Luka</b><small>Tableau de bord</small></div></div>
 <nav id="snav">
  <a href="#home" data-r="home"><span>🏠</span>Accueil</a>
+ <a href="#inbox" data-r="inbox"><span>✉️</span>Messagerie<em id="nI" class="ib-badge"></em></a>
  <a href="#visits" data-r="visits"><span>👥</span>Visites<em id="nV"></em></a>
  <a href="#geo" data-r="geo"><span>📍</span>Points de vérification<em id="nG"></em></a>
  <a href="#cameras" data-r="cameras"><span>📹</span>Caméras<em id="nC"></em></a>
@@ -313,7 +314,9 @@ var pend=null;function soon(){clearTimeout(pend);pend=setTimeout(function(){buil
 function live(){liveN();if(rt)return;rt=sb.channel("live").on("postgres_changes",{event:"INSERT",schema:"public",table:"visits"},function(p){recent[KEY(p.new)]=Date.now();RAW.v.unshift(p.new);liveN();soon()})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"events"},function(p){recent[KEY(p.new)]=Date.now();RAW.e.unshift(p.new);liveN();if(/engaged|wizard_send|subscribe/.test(p.new.type))soon()}).subscribe();
  setInterval(liveN,15000);setInterval(load,300000)}
+window.ADM={sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
 if(!READY){fbarUI();route()}
 })();
 </script>
+<script src="admin-inbox.js"></script>
 </body></html>
