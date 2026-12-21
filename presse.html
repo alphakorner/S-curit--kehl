@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#030304;color:#f2f3f5}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Revue de presse · Disparition de Luka Gaugein à Kehl | Retrouvons Luka</title>
 <meta name="description" content="Tous les articles de presse français et allemands sur la disparition de Luka Gaugein (21 ans) à Kehl, nuit du 11 au 12 décembre 2026 : franceinfo, France 3, Ouest-France, Badische Zeitung, Polizei BW…">
@@ -55,6 +55,15 @@ select{height:42px;border-radius:14px;padding:0 36px 0 14px;font:600 13.5px var(
 .cta a.r{background:linear-gradient(180deg,#ff3d5e,#e8082c);border:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="lk-neon">
+:root{--brand-red:#ff1f3d;--brand-red-hi:#ff3d5e;--brand-red-lo:#e8082c;--brand-glow:rgba(255,31,61,.45)}
+.lk-info,.nv-info,.im-send,.wz-next,.lk-call:not(.lk-cam),.kp-cta,.pri{background:linear-gradient(180deg,var(--brand-red-hi),var(--brand-red-lo))!important;text-shadow:0 1px 1px rgba(120,0,20,.35);box-shadow:0 0 24px var(--brand-glow),0 10px 26px -10px rgba(255,31,61,.8),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:filter .2s,box-shadow .2s,transform .15s}
+.lk-info:hover,.nv-info:hover,.im-send:hover,.wz-next:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 0 34px rgba(255,31,61,.6),0 12px 30px -10px rgba(255,31,61,.9),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.wz-next:disabled,.im-send.is-off{box-shadow:none!important}
+.lk-live i,.lk-cam i,.lv{background:var(--brand-red)!important;animation:lkNeon 1.6s ease-in-out infinite!important}
+@keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
+@media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="w">
@@ -75,15 +84,7 @@ function up(){var c=0;g.querySelectorAll(".art").forEach(function(a){var ok=(L==
 document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){L=b.dataset.f;document.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x===b)});up()}});
 document.getElementById("med").onchange=function(){M=this.value;up()};up()})();
 </script>
-<style id="lk-neon">
-:root{--brand-red:#ff1f3d;--brand-red-hi:#ff3d5e;--brand-red-lo:#e8082c;--brand-glow:rgba(255,31,61,.45)}
-.lk-info,.nv-info,.im-send,.wz-next,.lk-call:not(.lk-cam),.kp-cta,.pri{background:linear-gradient(180deg,var(--brand-red-hi),var(--brand-red-lo))!important;text-shadow:0 1px 1px rgba(120,0,20,.35);box-shadow:0 0 24px var(--brand-glow),0 10px 26px -10px rgba(255,31,61,.8),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:filter .2s,box-shadow .2s,transform .15s}
-.lk-info:hover,.nv-info:hover,.im-send:hover,.wz-next:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 0 34px rgba(255,31,61,.6),0 12px 30px -10px rgba(255,31,61,.9),inset 0 1px 0 rgba(255,255,255,.4)!important}
-.wz-next:disabled,.im-send.is-off{box-shadow:none!important}
-.lk-live i,.lk-cam i,.lv{background:var(--brand-red)!important;animation:lkNeon 1.6s ease-in-out infinite!important}
-@keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
-@media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
-</style>
+
 <script src="config.js"></script><script src="track.js"></script>
 </body>
 </html>

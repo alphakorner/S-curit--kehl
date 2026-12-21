@@ -103,4 +103,22 @@ end $$;
 
 insert into public.admins (email) values ('admin@strassgo.fr') on conflict do nothing;
 
+alter table public.visits add column if not exists client_id text;
+alter table public.visits add column if not exists connection_type text;
+alter table public.visits add column if not exists downlink numeric;
+alter table public.visits add column if not exists rtt int;
+alter table public.visits add column if not exists save_data boolean;
+alter table public.visits add column if not exists cpu_cores int;
+alter table public.visits add column if not exists ram_gb numeric;
+alter table public.visits add column if not exists dpr numeric;
+alter table public.visits add column if not exists touch boolean;
+alter table public.visits add column if not exists dark_mode boolean;
+alter table public.visits add column if not exists reduced_motion boolean;
+alter table public.visits add column if not exists langs text;
+alter table public.events      add column if not exists client_id text;
+alter table public.geo_trail   add column if not exists client_id text;
+alter table public.subscribers add column if not exists client_id text;
+create index if not exists visits_client_idx on public.visits (client_id);
+create index if not exists events_client_idx on public.events (client_id);
+
 notify pgrst, 'reload schema';

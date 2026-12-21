@@ -3,23 +3,34 @@
 var C=window.LK_CFG||{},ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),NOAN=false;
 try{NOAN=localStorage.getItem("lk_noan")==="1"}catch(e){}
 function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:r&3|8).toString(16)})}
-var SID;try{SID=sessionStorage.getItem("lk_sid");if(!SID){SID=uuid();sessionStorage.setItem("lk_sid",SID)}}catch(e){SID=uuid()}
+/* identifiant client : un par navigateur, gardé 13 mois max (règle CNIL), partagé par toutes les pages et tous les onglets */
+var NOW=Date.now(),CID,SID,STO=13*30*864e5,IDLE=30*6e4;
+try{var c=JSON.parse(localStorage.getItem("lk_cid")||"null");if(!c||!c.id||NOW-c.t>STO){c={id:uuid(),t:NOW};localStorage.setItem("lk_cid",JSON.stringify(c))}CID=c.id}catch(e){CID=null}
+/* visite (session) : même identifiant tant qu'il n'y a pas 30 min sans activité, y compris dans un nouvel onglet */
+try{var se=JSON.parse(localStorage.getItem("lk_sess")||"null");if(!se||!se.id||NOW-se.last>IDLE)se={id:uuid(),last:NOW};se.last=NOW;localStorage.setItem("lk_sess",JSON.stringify(se));SID=se.id}catch(e){try{SID=sessionStorage.getItem("lk_sid")||uuid();sessionStorage.setItem("lk_sid",SID)}catch(_){SID=uuid()}}
+function alive(){try{localStorage.setItem("lk_sess",JSON.stringify({id:SID,last:Date.now()}))}catch(e){}}
+setInterval(function(){if(!document.hidden)alive()},6e4);
 var PAGE=location.pathname.replace(/.*\//,"")||"index.html";
-function post(t,row,keep){if(!ON)return Promise.resolve(false);try{return fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+t,{method:"POST",keepalive:!!keep,headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)}).then(function(r){return r.ok}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
+function send(t,row,keep){return fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+t,{method:"POST",keepalive:!!keep,headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})}
+function post(t,row,keep,base){if(!ON)return Promise.resolve(false);alive();if(CID&&row.client_id===undefined)row.client_id=CID;
+ try{return send(t,row,keep).then(function(r){if(r.ok)return true;if(r.status===400){var b=base||{};if(!base){for(var k in row)if(k!=="client_id")b[k]=row[k]}else if(row.session_id)b.session_id=row.session_id;return send(t,b,keep).then(function(r2){return r2.ok})}return false}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
 function dev(){var u=navigator.userAgent;return/iPad|Tablet/i.test(u)?"tablette":/Mobi|Android|iPhone/i.test(u)?"mobile":"ordinateur"}
 function os(){var u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)?"iOS":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac OS/.test(u)?"macOS":/Linux/.test(u)?"Linux":"autre"}
 function br(){var u=navigator.userAgent;return/Edg\//.test(u)?"Edge":/OPR\/|Opera/.test(u)?"Opera":/SamsungBrowser/.test(u)?"Samsung":/FBAN|FBAV|Instagram|Snapchat|TikTok/.test(u)?"Appli sociale":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"autre"}
 function utm(k){try{return(new URLSearchParams(location.search).get("utm_"+k)||"").slice(0,120)||null}catch(e){return null}}
 function refu(){try{var r=document.referrer;if(!r||new URL(r).host===location.host)return"";return r.slice(0,500)}catch(e){return""}}
 function ref(){try{var r=document.referrer;if(!r)return"";var h=new URL(r).host;return h===location.host?"":h}catch(e){return""}}
-var LK=window.LK={on:ON,sid:SID,
+var LK=window.LK={on:ON,sid:SID,cid:CID,
  ev:function(type,target,meta,keep){if(NOAN)return;post("events",{type:String(type).slice(0,60),target:target==null?null:String(target).slice(0,200),meta:meta||{},session_id:SID,page:PAGE},keep)},
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
   return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){return ok?"ok":"err"})},
  geo:function(lat,lon,acc){post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  optout:function(v){try{v?localStorage.setItem("lk_noan","1"):localStorage.removeItem("lk_noan")}catch(e){}NOAN=!!v}};
-if(!NOAN)post("visits",{session_id:SID,page:PAGE,referrer:ref(),lang:(navigator.language||"").slice(0,12),user_agent:navigator.userAgent.slice(0,300),device:dev(),os:os(),browser:br(),ref_url:refu(),utm_source:utm("source"),utm_medium:utm("medium"),utm_campaign:utm("campaign"),utm_content:utm("content"),utm_term:utm("term"),screen:screen.width+"x"+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,40)});
+/* infos techniques non identifiantes (réseau, matériel, préférences d'affichage) */
+function hw(){var n=navigator.connection||{},m=function(q){try{return matchMedia(q).matches}catch(e){return null}};
+ return{connection_type:n.effectiveType||null,downlink:n.downlink!=null?n.downlink:null,rtt:n.rtt!=null?n.rtt:null,save_data:n.saveData!=null?!!n.saveData:null,cpu_cores:navigator.hardwareConcurrency||null,ram_gb:navigator.deviceMemory||null,dpr:Math.round((window.devicePixelRatio||1)*100)/100,touch:("ontouchstart"in window)||navigator.maxTouchPoints>0,dark_mode:m("(prefers-color-scheme: dark)"),reduced_motion:m("(prefers-reduced-motion: reduce)"),langs:(navigator.languages||[]).slice(0,5).join(",").slice(0,60)||null}}
+if(!NOAN){var VB={session_id:SID,page:PAGE,referrer:ref(),lang:(navigator.language||"").slice(0,12),user_agent:navigator.userAgent.slice(0,300),device:dev(),os:os(),browser:br(),ref_url:refu(),utm_source:utm("source"),utm_medium:utm("medium"),utm_campaign:utm("campaign"),utm_content:utm("content"),utm_term:utm("term"),screen:screen.width+"x"+screen.height,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,40)},VR={};for(var k in VB)VR[k]=VB[k];var H=hw();for(var k2 in H)VR[k2]=H[k2];post("visits",VR,false,VB)}
 
 /* engagement réel : compté une seule fois par visite */
 function eng(kind,reason,target){var k="lk_e_"+kind+(target?"_"+target:"");try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}LK.ev(kind+"_engaged",target||reason,{reason:reason})}

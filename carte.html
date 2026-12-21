@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#030304;color:#f2f3f5}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Carte des recherches en direct · Luka Gaugein disparu à Kehl | Retrouvons Luka</title>
 <meta name="description" content="Carte plein écran des recherches pour retrouver Luka Gaugein (21 ans), disparu à Kehl la nuit du 11 au 12 décembre 2026 : dernière trace, zones de recherche, zones fouillées, battues et repères, mise à jour en direct.">
@@ -160,6 +160,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ld .bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,#ff2d4d,#ff8a93);animation:bar 1.1s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="lk-neon">
+:root{--brand-red:#ff1f3d;--brand-red-hi:#ff3d5e;--brand-red-lo:#e8082c;--brand-glow:rgba(255,31,61,.45)}
+.lk-info,.nv-info,.im-send,.wz-next,.lk-call:not(.lk-cam),.kp-cta,.pri{background:linear-gradient(180deg,var(--brand-red-hi),var(--brand-red-lo))!important;text-shadow:0 1px 1px rgba(120,0,20,.35);box-shadow:0 0 24px var(--brand-glow),0 10px 26px -10px rgba(255,31,61,.8),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:filter .2s,box-shadow .2s,transform .15s}
+.lk-info:hover,.nv-info:hover,.im-send:hover,.wz-next:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 0 34px rgba(255,31,61,.6),0 12px 30px -10px rgba(255,31,61,.9),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.wz-next:disabled,.im-send.is-off{box-shadow:none!important}
+.lk-live i,.lk-cam i,.lv{background:var(--brand-red)!important;animation:lkNeon 1.6s ease-in-out infinite!important}
+@keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
+@media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
 </style>
 </head>
 <body class="z13">
@@ -398,15 +407,7 @@ try{
  window.__ldStop=()=>{run=false;cancelAnimationFrame(raf);sc.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose()});r.dispose()};
 }catch(e){/* WebGL indisponible : le spinner CSS reste affiché */}
 </script>
-<style id="lk-neon">
-:root{--brand-red:#ff1f3d;--brand-red-hi:#ff3d5e;--brand-red-lo:#e8082c;--brand-glow:rgba(255,31,61,.45)}
-.lk-info,.nv-info,.im-send,.wz-next,.lk-call:not(.lk-cam),.kp-cta,.pri{background:linear-gradient(180deg,var(--brand-red-hi),var(--brand-red-lo))!important;text-shadow:0 1px 1px rgba(120,0,20,.35);box-shadow:0 0 24px var(--brand-glow),0 10px 26px -10px rgba(255,31,61,.8),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:filter .2s,box-shadow .2s,transform .15s}
-.lk-info:hover,.nv-info:hover,.im-send:hover,.wz-next:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 0 34px rgba(255,31,61,.6),0 12px 30px -10px rgba(255,31,61,.9),inset 0 1px 0 rgba(255,255,255,.4)!important}
-.wz-next:disabled,.im-send.is-off{box-shadow:none!important}
-.lk-live i,.lk-cam i,.lv{background:var(--brand-red)!important;animation:lkNeon 1.6s ease-in-out infinite!important}
-@keyframes lkNeon{0%,100%{box-shadow:0 0 0 0 rgba(255,31,61,.7),0 0 8px var(--brand-red)}60%{box-shadow:0 0 0 7px rgba(255,31,61,0),0 0 14px var(--brand-red)}}
-@media(prefers-reduced-motion:reduce){.lk-live i,.lk-cam i,.lv{animation:none!important}}
-</style>
+
 <script src="config.js"></script><script src="track.js"></script>
 </body>
 </html>
