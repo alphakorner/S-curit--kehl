@@ -240,12 +240,12 @@ var map=new maplibregl.Map({container:"map",antialias:true,attributionControl:fa
 style:{version:8,sources:{
 sat:{type:"raster",tiles:[ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagerie © Esri, Maxar, Earthstar Geographics"},
 lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
-dark:{type:"raster",tiles:["a","b","c","d"].map(function(sd){return"https://"+sd+".basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"}),tileSize:256,maxzoom:20,attribution:"© OpenStreetMap © CARTO"},
+dark:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:"© OpenStreetMap"},
 plan:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:"© OpenStreetMap"}},
 layers:[{id:"bg",type:"background",paint:{"background-color":"#0b0c10"}},
 {id:"sat",type:"raster",source:"sat",paint:{"raster-saturation":.12,"raster-contrast":.08,"raster-fade-duration":200}},
 {id:"lbl",type:"raster",source:"lbl"},
-{id:"dark",type:"raster",source:"dark",layout:{visibility:"none"}},
+{id:"dark",type:"raster",source:"dark",layout:{visibility:"none"},paint:{"raster-brightness-min":1,"raster-brightness-max":0,"raster-saturation":-0.85,"raster-contrast":0.15,"raster-hue-rotate":180}},
 {id:"plan",type:"raster",source:"plan",layout:{visibility:"none"}}]}});
 map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-left");
 var BCOL={sat:1,dark:1,plan:1,g3d:1};var G={on:false};
