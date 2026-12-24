@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pointeur · ajouter des points</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+:root{--bg:#030304;--fg:#f2f3f5;--sub:#9297a0;--red:#ff1f3d;--line:rgba(255,255,255,.14)}
+*,*:before,*:after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#map{position:fixed;inset:0}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;display:flex;gap:8px;background:linear-gradient(180deg,rgba(8,9,12,.85),rgba(8,9,12,0))}
+.mode{flex:1;display:flex;gap:6px;background:rgba(10,12,16,.75);border:1px solid var(--line);border-radius:999px;padding:4px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mode button{flex:1;border:0;border-radius:999px;padding:9px 6px;font:700 13px/1 inherit;color:#cfd2d9;background:transparent;cursor:pointer}
+.mode button.on.y{background:#ffd400;color:#1a1500}
+.mode button.on.o{background:#ff8a3d;color:#1a0f00}
+.mode button.on.l{background:#38bdf8;color:#001824}
+.hint{position:fixed;left:12px;right:12px;top:66px;z-index:5;text-align:center;font-size:12px;color:var(--sub);pointer-events:none}
+.lbar{position:fixed;left:12px;right:12px;top:94px;z-index:5;display:flex;gap:8px}
+.lbar button{flex:1;border:0;border-radius:999px;padding:9px 6px;font:700 12.5px/1 inherit;color:#fff;background:rgba(56,189,248,.22);border:1px solid rgba(56,189,248,.5);cursor:pointer}
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:46vh;overflow:auto;background:rgba(8,9,12,.92);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:4px}
+.dot.y{background:#ffd400}.dot.o{background:#ff8a3d}
+.row .f{flex:1;min-width:0}
+.row b{font-size:13.5px}
+.row input,.row select{width:100%;margin-top:4px;background:#101216;border:1px solid var(--line);color:#fff;border-radius:8px;padding:6px 8px;font:13px inherit}
+.row .rm{border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:8px;width:30px;height:30px;flex:none;cursor:pointer}
+.empty{color:var(--sub);font-size:13px;padding:14px 2px;text-align:center}
+.actions{display:flex;gap:8px;margin-top:8px}
+.actions button{flex:1;border:0;border-radius:999px;padding:12px;font:700 13.5px/1 inherit;cursor:pointer}
+.actions .cp{background:var(--red);color:#fff}
+.actions .cl{background:rgba(255,255,255,.08);color:#fff}
+.count{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.toast{position:fixed;left:50%;bottom:calc(46vh + 14px);transform:translateX(-50%);background:#16a34a;color:#fff;font:700 13px/1 inherit;padding:9px 16px;border-radius:999px;z-index:9;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="top">
+  <div class="mode">
+    <button type="button" class="y on" id="mY">🟡 Point</button>
+    <button type="button" class="o" id="mO">🟠 Enquête</button>
+    <button type="button" class="l" id="mL">🔵 Ligne</button>
+  </div>
+</div>
+<p class="hint" id="hint">Touche la carte à l'endroit exact pour poser un point du type choisi ci-dessus.</p>
+<div class="lbar" id="lbar" hidden>
+  <button type="button" id="lUndo">↩ Annuler dernier point</button>
+  <button type="button" id="lDone">✓ Terminer cette ligne</button>
+</div>
+<div class="panel">
+  <div class="count" id="cnt">0 point ajouté</div>
+  <div id="list"><div class="empty">Touche la carte pour commencer.</div></div>
+  <div class="actions">
+    <button type="button" class="cl" id="clear">Tout effacer</button>
+    <button type="button" class="cp" id="copy">Copier le JSON</button>
+  </div>
+</div>
+<div class="toast" id="toast">Copié ✓</div>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script>
+(function(){
+var ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/";
+var map=new maplibregl.Map({container:"map",attributionControl:false,center:[7.83,48.555],zoom:13.2,style:{version:8,sources:{
+sat:{type:"raster",tiles:[ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Esri"},
+lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19}},
+layers:[{id:"bg",type:"background",paint:{"background-color":"#0b0c10"}},
+{id:"sat",type:"raster",source:"sat"},{id:"lbl",type:"raster",source:"lbl"}]}});
+map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-left");
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+
+var NEXT_G=114; // à la suite du G113 déjà présent dans points.json
+var mode="y",pts=[],lines=[],draft=[],draftMarkers=[];
+function $(s){return document.querySelector(s)}
+function setMode(m){
+  mode=m;
+  $("mY").classList.toggle("on",m==="y");$("mO").classList.toggle("on",m==="o");$("mL").classList.toggle("on",m==="l");
+  $("lbar").hidden=m!=="l";
+  $("hint").textContent=m==="l"?"Touche la carte pour poser chaque point de la ligne, dans l'ordre, en suivant la rive.":"Touche la carte à l'endroit exact pour poser un point du type choisi ci-dessus.";
+}
+$("mY").onclick=function(){setMode("y")};
+$("mO").onclick=function(){setMode("o")};
+$("mL").onclick=function(){setMode("l")};
+
+map.on("load",function(){
+  map.addSource("draft",{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:[]}}});
+  map.addLayer({id:"draft-line",type:"line",source:"draft",paint:{"line-color":"#38bdf8","line-width":3,"line-dasharray":[1,1.4]}});
+});
+function drawDraft(){
+  if(!map.getSource("draft"))return;
+  map.getSource("draft").setData({type:"Feature",geometry:{type:"LineString",coordinates:draft.map(function(p){return[p.lng,p.lat]})}});
+}
+function clearDraftMarkers(){draftMarkers.forEach(function(m){m.remove()});draftMarkers=[]}
+$("lUndo").onclick=function(){
+  if(!draft.length)return;
+  draft.pop();
+  var m=draftMarkers.pop();if(m)m.remove();
+  drawDraft();
+};
+$("lDone").onclick=function(){
+  if(draft.length<2){alert("Pose au moins 2 points avant de terminer la ligne.");return}
+  var name=prompt("Nom de cette ligne (ex: \"Rhin — rive gauche, 5 km nord du pont\")","");
+  lines.push({t:"line",n:name||("Ligne "+(lines.length+1)),path:draft.map(function(p){return[p.lat,p.lng]})});
+  draft=[];clearDraftMarkers();drawDraft();render();
+};
+
+function markerEl(type,label){
+  var el=document.createElement("div");
+  el.style.cssText="width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:700 10px/1 system-ui;color:#1a1500;background:"+(type==="y"?"#ffd400":"#ff8a3d");
+  el.textContent=type==="y"?label.replace("G",""):"!";
+  return el;
+}
+
+function render(){
+  var L=$("list");
+  var tot=pts.length+lines.length;
+  $("cnt").textContent=tot+(tot>1?" éléments ajoutés":" élément ajouté")+(lines.length?" (dont "+lines.length+(lines.length>1?" lignes":" ligne")+")":"");
+  if(!tot){L.innerHTML='<div class="empty">Touche la carte pour commencer.</div>';return}
+  var linesHtml=lines.map(function(ln,i){
+    return '<div class="row"><span class="dot" style="background:#38bdf8"></span><div class="f"><b>'+(ln.n)+'</b><br><span style="font-size:11px;color:#9297a0">'+ln.path.length+' points</span></div><button type="button" class="rm" data-rml="'+i+'">✕</button></div>';
+  }).join("");
+  var ptsHtml=pts.map(function(p,i){
+    return '<div class="row"><span class="dot '+p.type+'"></span><div class="f"><b>'+(p.type==="y"?p.n:(p.n||"Point orange "+(i+1)))+'</b><br><span style="font-size:11px;color:#9297a0">'+p.lat.toFixed(5)+", "+p.lng.toFixed(5)+'</span>'+
+      (p.type==="o"?'<input type="text" placeholder="Description (lieu cité, source…)" data-i="'+i+'" data-f="d" value="'+(p.d||"").replace(/"/g,"&quot;")+'">'+
+        '<input type="text" placeholder="Nom du lieu" data-i="'+i+'" data-f="n" value="'+(p.n||"").replace(/"/g,"&quot;")+'">'
+      :'<select data-i="'+i+'" data-f="ic"><option value="eau"'+(p.ic==="eau"?" selected":"")+'>Bord de l\'eau</option><option value="foret"'+(p.ic==="foret"?" selected":"")+'>Forêt, bois</option><option value="champ"'+(p.ic==="champ"?" selected":"")+'>Champs, prés</option><option value="habitat"'+(p.ic==="habitat"?" selected":"")+'>Habitations</option><option value="industrie"'+(p.ic==="industrie"?" selected":"")+'>Zone industrielle</option><option value="parking"'+(p.ic==="parking"?" selected":"")+'>Parking</option><option value="autre"'+(p.ic==="autre"?" selected":"")+'>Autre terrain</option></select>')+
+      '</div><button type="button" class="rm" data-rm="'+i+'">✕</button></div>';
+  }).join("");
+  L.innerHTML=linesHtml+ptsHtml;
+  L.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){var i=+b.dataset.rm;pts[i]._m.remove();pts.splice(i,1);render()}});
+  L.querySelectorAll("[data-rml]").forEach(function(b){b.onclick=function(){var i=+b.dataset.rml;lines.splice(i,1);render()}});
+  L.querySelectorAll("input,select").forEach(function(inp){inp.oninput=function(){pts[+inp.dataset.i][inp.dataset.f]=inp.value}});
+}
+
+map.on("click",function(e){
+  var lat=+e.lngLat.lat.toFixed(5),lng=+e.lngLat.lng.toFixed(5);
+  if(mode==="l"){
+    draft.push({lat:lat,lng:lng});
+    var dm=new maplibregl.Marker({color:"#38bdf8",scale:.6}).setLngLat([lng,lat]).addTo(map);
+    draftMarkers.push(dm);
+    drawDraft();
+    return;
+  }
+  var p;
+  if(mode==="y"){
+    var n="G"+(NEXT_G++);
+    p={type:"y",t:"zone",n:n,lat:lat,lng:lng,x:0,d:"Zone de recherche "+n+", relevée sur le terrain.",ic:"eau"};
+  } else {
+    p={type:"o",t:"officiel",n:"",lat:lat,lng:lng,x:0,d:""};
+  }
+  var el=markerEl(mode,p.n||"?");
+  var m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lng,lat]).addTo(map);
+  p._m=m;
+  pts.push(p);
+  render();
+});
+
+$("clear").onclick=function(){
+  var tot=pts.length+lines.length;if(!tot)return;
+  if(!confirm("Effacer les "+tot+" éléments ajoutés ?"))return;
+  pts.forEach(function(p){p._m.remove()});pts=[];NEXT_G=61;
+  lines=[];draft=[];clearDraftMarkers();drawDraft();
+  render();
+};
+$("copy").onclick=function(){
+  var out=pts.map(function(p){var o={t:p.t,n:p.n,lat:p.lat,lng:p.lng,x:p.x,d:p.d};if(p.t==="zone")o.ic=p.ic;return o});
+  lines.forEach(function(ln){out.push({t:"line",n:ln.n,path:ln.path})});
+  var txt=JSON.stringify(out,null,2);
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){
+    var t=$("toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)
+  }).catch(function(){
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+    var t=$("toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)
+  });
+};
+})();
+</script>
+</body>
+</html>
