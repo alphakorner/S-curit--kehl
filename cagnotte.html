@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Cagnotte pour Luka · Redirection sécurisée</title>
+<noscript><meta http-equiv="refresh" content="0;url=https://www.onparticipe.fr/c/hTDDyFNY"></noscript>
+<style>html,body{margin:0;height:100%;background:#050507;color:#fff;font-family:system-ui,sans-serif}canvas{position:fixed;inset:0}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 24px 12vh;box-sizing:border-box}
+h1{font-size:1.5rem;margin:0 0 8px}p{margin:4px 0;opacity:.75}a{color:#ffd400}
+.b{width:220px;height:4px;background:#ffffff22;border-radius:9px;margin:16px;overflow:hidden}.b i{display:block;height:100%;width:0;background:#ffd400;transition:width .3s linear}</style></head>
+<body><main><h1>💛 Cagnotte pour Luka</h1><p>Redirection sécurisée vers OnParticipe</p><p>Par sécurité, vérifiez que l’adresse affichée est bien <b>onparticipe.fr</b></p><div class="b"><i id="p"></i></div><p><a href="https://www.onparticipe.fr/c/hTDDyFNY">Continuer maintenant</a></p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var U="https://www.onparticipe.fr/c/hTDDyFNY",started=false;
+function go(){if(started)return;started=true;document.getElementById("p").style.width="100%";setTimeout(function(){location.replace(U)},300)}
+setTimeout(go,1500);
+try{
+var R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);C.position.z=55;
+var N=1800,a=new Float32Array(N*3);
+for(var i=0;i<N;i++){var t=Math.random()*Math.PI*2,k=.85+Math.random()*.2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);a[i*3]=x*k*.8;a[i*3+1]=y*k*.8+6;a[i*3+2]=(Math.random()-.5)*6}
+var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));
+var h=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd400,size:.45,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(h);
+(function loop(n){n=n||0;h.rotation.y=Math.sin(n/900)*.5;var z=1+Math.sin(n/160)*.05;h.scale.set(z,z,z);R.render(S,C);requestAnimationFrame(loop)})();
+requestAnimationFrame(go);
+}catch(e){go()}
+</script></body></html>

@@ -1,0 +1,25 @@
+name: Montant de la cagnotte
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: cagnotte
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 maj-cagnotte.py
+      - name: Publier si le montant a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet cagnotte.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cagnotte : nouveau montant" cagnotte.json
+          git pull --rebase && git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
