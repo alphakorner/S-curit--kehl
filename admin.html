@@ -148,6 +148,28 @@ td code{font-size:12px;color:#c9cbd3}
 <script src="vendor/chart/chart.umd.min.js"></script>
 <script src="vendor/maplibre/maplibre-gl.js"></script>
 <script>
+/* Cartes : appui long sur un point → Google Maps à la position exacte ; bouton « Ouvrir dans Maps » sur chaque carte */
+(function(){"use strict";
+var GM=window.GMURL=function(la,lo){return"https://www.google.com/maps/search/?api=1&query="+(+la).toFixed(6)+","+(+lo).toFixed(6)};
+function openGM(ll){var p=String(ll).split(",");try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}window.open(GM(p[0],p[1]),"_blank","noopener")}
+if(window.maplibregl){var S=maplibregl.Marker.prototype.setLngLat;maplibregl.Marker.prototype.setLngLat=function(){var r=S.apply(this,arguments);try{var p=this.getLngLat(),el=this.getElement();el.setAttribute("data-ll",p.lat+","+p.lng);if(!/Appui long/.test(el.title||""))el.title=(el.title?el.title+" · ":"")+"Appui long → Google Maps"}catch(e){}return r};
+ /* bouton sur chaque carte, centré sur le point principal */
+ window.mapBtn=function(map,la,lo){try{var c=map.getContainer(),a=c.querySelector(".gm-btn")||document.createElement("a");a.className="gm-btn";a.target="_blank";a.rel="noopener";a.href=GM(la,lo);a.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Ouvrir dans Maps';c.appendChild(a)}catch(e){}}}
+var T=null,el0=null,x0=0,y0=0,t0=0,fired=false;
+function clear(){clearTimeout(T);T=null;if(el0)el0.classList.remove("lp-on");el0=null}
+document.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest("[data-ll]");if(!el)return;clear();el0=el;x0=e.clientX;y0=e.clientY;t0=Date.now();fired=false;T=setTimeout(function(){if(el0)el0.classList.add("lp-on");try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},500)},true);
+document.addEventListener("pointermove",function(e){if(el0&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)clear()},true);
+document.addEventListener("pointerup",function(e){if(!el0)return;var el=el0,held=Date.now()-t0;clear();if(held>=500){fired=true;e.preventDefault();e.stopPropagation();openGM(el.getAttribute("data-ll"))}},true);
+document.addEventListener("pointercancel",clear,true);
+document.addEventListener("click",function(e){if(fired&&e.target.closest&&e.target.closest("[data-ll]")){fired=false;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest("[data-ll]"))e.preventDefault()},true);
+/* points dessinés en calque (carte Géoloc) */
+window.layerLP=function(map,layer){var t=0,ll=null;function dn(e){var f=e.features&&e.features[0];if(!f)return;t=Date.now();ll=f.geometry.coordinates[1]+","+f.geometry.coordinates[0]}
+ function up(){if(ll&&Date.now()-t>=500){fired=true;openGM(ll)}ll=null}
+ map.on("mousedown",layer,dn);map.on("touchstart",layer,dn);map.on("mouseup",up);map.on("touchend",up);map.on("dragstart",function(){ll=null})};
+var st=document.createElement("style");st.textContent="[data-ll]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}[data-ll].lp-on{transform-origin:center;filter:drop-shadow(0 0 10px #fff) brightness(1.3)}.gm-btn{position:absolute;top:8px;right:8px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(11,12,16,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff!important;font:600 12.5px/1 Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 20px rgba(0,0,0,.4)}.gm-btn:hover{background:#1f6feb}";document.head.appendChild(st)})();
+</script>
+<script>
 (function(){"use strict";
 var C=window.LK_CFG||{},READY=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&C.ADMIN_EMAIL),sb=null,$=function(id){return document.getElementById(id)},V=$("view");
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -304,7 +326,8 @@ function geoMap(G){if(gmap){gmap.remove();gmap=null}gmap=new maplibregl.Map({con
   gmap.addLayer({id:"cn",type:"symbol",source:"p",filter:["has","point_count"],layout:{"text-field":"{point_count_abbreviated}","text-size":12,"text-font":["Open Sans Semibold"]},paint:{"text-color":"#fff"}});
   gmap.addLayer({id:"pt",type:"circle",source:"p",filter:["!",["has","point_count"]],paint:{"circle-color":"#ff3d5e","circle-radius":6,"circle-stroke-color":"#fff","circle-stroke-width":1.5}});
   gmap.on("click","cl",function(e){var f=e.features[0];gmap.getSource("p").getClusterExpansionZoom(f.properties.cluster_id).then(function(z){gmap.easeTo({center:f.geometry.coordinates,zoom:z})})});
-  gmap.on("click","pt",function(e){var f=e.features[0];new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML("<b>"+esc(f.properties.t)+"</b><br>±"+f.properties.a+" m<br>"+(f.properties.k?'<a href="#visits/'+esc(f.properties.k)+'">Fiche client</a> · ':"")+'<a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+f.geometry.coordinates[1]+","+f.geometry.coordinates[0]+'">Google Maps</a>').addTo(gmap)});
+  window.layerLP&&layerLP(gmap,"pt");
+  gmap.on("click","pt",function(e){var f=e.features[0];new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML("<b>"+esc(f.properties.t)+"</b><br>±"+f.properties.a+" m<br>"+(f.properties.k?'<a href="#visits/'+esc(f.properties.k)+'">Fiche client</a> · ':"")+'<a target="_blank" rel="noopener" href="'+GMURL(f.geometry.coordinates[1],f.geometry.coordinates[0])+'">Ouvrir dans Maps</a>').addTo(gmap)});
   if(G.length){var b=new maplibregl.LngLatBounds();G.forEach(function(x){b.extend([x.lon,x.lat])});gmap.fitBounds(b,{padding:40,maxZoom:14,duration:0})}})}
 R.acq=function(){var N=LIST.length,F=LIST.map(function(o){return o.first}).filter(function(v){return v&&v.created_at});
  V.innerHTML='<div class="grid2" style="margin-top:0"><div class="card gl"><h3>Type de source</h3>'+bars(cnt(LIST,function(o){return SRC[o.src]}),N)+'</div><div class="card gl"><h3>Sites d\'origine</h3>'+bars(cnt(F.filter(function(v){return v.referrer}),"referrer"),N,12)+'</div><div class="card gl"><h3>Pays</h3>'+bars(cnt(LIST,"country"),N,12)+'</div><div class="card gl"><h3>Langues</h3>'+bars(cnt(LIST,function(o){return(o.lang||"").slice(0,2).toUpperCase()}),N)+'</div><div class="card gl"><h3>Appareils</h3>'+bars(cnt(LIST,function(o){return DEV[o.device]||o.device}),N)+'</div><div class="card gl"><h3>Systèmes</h3>'+bars(cnt(LIST,"os"),N)+'</div><div class="card gl"><h3>Navigateurs</h3>'+bars(cnt(LIST,"browser"),N)+'</div><div class="card gl"><h3>Campagnes (UTM)</h3>'+bars(cnt(F.filter(function(v){return v.utm_source}),function(v){return[v.utm_source,v.utm_medium,v.utm_campaign].filter(Boolean).join(" / ")}),N)+'</div><div class="card gl"><h3>Page d\'entrée</h3>'+bars(cnt(LIST,"landing"),N)+'</div><div class="card gl"><h3>Page de sortie</h3>'+bars(cnt(LIST,"exit"),N)+"</div></div>"
@@ -320,7 +343,13 @@ function heat(){var H=[];for(var a=0;a<7;a++)H.push(new Array(24).fill(0));LIST.
 /* ===== routeur ===== */
 var TT={home:"Accueil",visits:"Visites",geo:"Points de vérification",cameras:"Caméras",map:"Carte",wizard:"Témoignages",subs:"Abonnés",acq:"Acquisition",events:"Événements",settings:"Paramètres"};
 function setT(t,c){$("ttl").textContent=t;$("bc").innerHTML='<a href="#home">Tableau de bord</a>'+(c?" › "+c:"")}
-function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";var tb=$("topBack");if(tb){tb.hidden=!h[1];tb.href="#"+h[0]}document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);$("fbar").style.display=r==="settings"||h[1]?"none":"";var same=route.last===location.hash,y=window.scrollY;route.last=location.hash;R[r](h[1]?decodeURIComponent(h[1]):null);window.scrollTo(0,same?y:0)}
+function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";var tb=$("topBack");if(tb){tb.hidden=!h[1];tb.href="#"+h[0]}document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);$("fbar").style.display=r==="settings"||h[1]?"none":"";var same=route.last===location.hash,y=window.scrollY,an=null,at=0;
+ /* même page : on garde la carte visible en haut de l'écran exactement à la même place (pas de saut) */
+ if(same){var C=document.querySelectorAll("#view a[href^='#'],#view [data-id]");for(var i=0;i<C.length;i++){var b=C[i].getBoundingClientRect();if(b.bottom>70){an=C[i].getAttribute("href")||C[i].getAttribute("data-id");at=b.top;break}}}
+ var de=document.documentElement,oa=de.style.overflowAnchor;de.style.overflowAnchor="none";
+ route.last=location.hash;R[r](h[1]?decodeURIComponent(h[1]):null);
+ if(!same){window.scrollTo(0,0)}else{var el=null;if(an){try{el=document.querySelector('#view a[href="'+an.replace(/"/g,'\\"')+'"],#view [data-id="'+an.replace(/"/g,'\\"')+'"]')}catch(e){}}if(el)window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-at);else window.scrollTo(0,y)}
+ de.style.overflowAnchor=oa}
 addEventListener("hashchange",route);
 /* ===== temps réel ===== */
 var rt=null,recent={},hidT=null;
