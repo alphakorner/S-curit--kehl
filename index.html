@@ -822,6 +822,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .av .av-c{margin:10px 10px 0;border-radius:16px}
 .av .lk-camb{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px;text-align:center!important;margin:10px 10px 0!important;width:auto!important;max-width:none!important;padding:16px!important;border:0!important;border-radius:16px!important;text-decoration:none}
 .av .lk-camb span{flex:0 1 auto!important;text-align:center!important;margin:0!important}.av .lk-camb i{position:static!important;margin:0!important;flex:none}
+</style><style id="lk-fluide">
+/* Défilement fluide : le téléphone doit pouvoir dessiner la page plus vite que le doigt ne descend.
+   1. le contenu n'est jamais caché en attendant une animation ; 2. pas de grain ni de flou empilé sur mobile ; 3. rien ne tourne hors de l'écran. */
+.pz,.pz *,.pz::before,.pz::after,.pz *::before,.pz *::after{animation-play-state:paused!important}
+@media(hover:none),(max-width:820px){
+ .js .rv,.js .rv:not(.in),.js .rv:not(.in)>*{opacity:1!important;transform:none!important;transition:none!important}
+ body::before,body::after{display:none!important}
+ body{background:#050506!important}
+ .kp-card,.kp-view,.kp-box,.ak-note,.ak-foot,.sg-grid li,.sg-faq details,.lk-c,.lk-grp,.lk-map-card,.lk-tel2 .lk-grp,.lk-intro,.lk-sub,.lk-tile,.kp-opts,.kp-tag,.kp-ai,.kp-hud span,.kp-hud>span,.kp-fs,.kp-z,.kp-ctl button,.lk-nav,.lk-nav.lk-nav2,.nv-in,.leaflet-popup-content-wrapper{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .lk-intro,.lk-sub{background-color:rgba(12,13,17,.9)}
+}
 </style></head>
 <body class="lk-in-hero"><div id="lkSplash" aria-hidden="true"><div class="rg"></div><b>Retrouvons <span>Luka</span></b><small>Hub de recherche · Strasbourg ⇄ Kehl</small></div><script>document.documentElement.classList.add("js");(function(){var d=false;function go(){if(d)return;d=true;var s=document.getElementById("lkSplash");s.classList.add("out");document.body.classList.add("lk-ready");setTimeout(function(){s.remove()},600)}var im=new Image();im.onload=im.onerror=function(){setTimeout(go,250)};var mb=matchMedia("(max-width:760px)").matches;im.onerror=function(){im.onerror=function(){setTimeout(go,250)};im.src=mb?"hero-pont-m.jpg":"hero-pont.jpg"};im.src=mb?"hero-pont-m.webp":"hero-pont.webp";setTimeout(go,2200)})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kpsh"><feConvolveMatrix order="3" kernelMatrix="0 -.5 0 -.5 3 -.5 0 -.5 0" preserveAlpha="true"/></filter></svg>
@@ -1512,7 +1523,7 @@ $("#fs").onclick=function(){var d=document;if(d.fullscreenElement||d.webkitFulls
 ["fullscreenchange","webkitfullscreenchange"].forEach(function(n){document.addEventListener(n,function(){$("#fs").textContent=(document.fullscreenElement||document.webkitFullscreenElement)?"✕ Quitter":"⛶ Plein écran"})});
 function wx(){fetch("https://api.open-meteo.com/v1/forecast?latitude=48.573&longitude=7.815&current=temperature_2m,precipitation,wind_speed_10m,weather_code").then(function(r){return r.json()}).then(function(j){var c=j.current,w=c.weather_code,l=w==0?"Dégagé":w<4?"Nuageux":w<50?"Brouillard":w<70?"Pluie":w<80?"Neige":w<90?"Averses":"Orage";$("#wT").textContent=Math.round(c.temperature_2m)+"°C";$("#wD").textContent=l+" · vent "+Math.round(c.wind_speed_10m)+" km/h · pluie "+c.precipitation+" mm"}).catch(function(){$("#wD").textContent="Météo indisponible"})}
 wx();setInterval(wx,600000);
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0,rootMargin:"900px 0px"});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
 var wd={t:-1,n:0};setInterval(function(){if(vid.paused)vid.play().catch(function(){});if(hls&&hls.liveSyncPosition&&vid.currentTime<hls.liveSyncPosition-6)vid.currentTime=hls.liveSyncPosition;if(vid.currentTime===wd.t){if(++wd.n>=3){wd.n=0;msg("Reconnexion au flux…");if(hls){hls.destroy();hls=null}start()}}else{wd.t=vid.currentTime;wd.n=0}},1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)vid.play().catch(function(){})});
 /* ===== Luminosité auto jour/nuit + manuelle ===== */
 var LUM=ld("kp_lum",0),autoNight=null;function isNight(){var rad=Math.PI/180,LA=48.575,LO=7.81,d=Date.now(),J=d/864e5+2440587.5-2451545,n=Math.round(J-.0009+LO/360),M=(357.5291+.98560028*(n+.0009-LO/360))%360,C=1.9148*Math.sin(M*rad)+.02*Math.sin(2*M*rad),lam=(M+C+282.9372)%360,Jt=2451545+.0009-LO/360+n+.0053*Math.sin(M*rad)-.0069*Math.sin(2*lam*rad),dec=Math.asin(Math.sin(lam*rad)*Math.sin(23.44*rad)),w=Math.acos((Math.sin(-6*rad)-Math.sin(LA*rad)*Math.sin(dec))/(Math.cos(LA*rad)*Math.cos(dec)))/rad,sr=(Jt-w/360-2440587.5)*864e5,ss=(Jt+w/360-2440587.5)*864e5;return d<sr||d>ss}
@@ -1607,4 +1618,9 @@ if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
 .lk-map-card:not(.big) #lkTap>span{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff}
 .lk-map-card:not(.big) #lkTap b{font-size:1.15rem}
 .lk-map-card:not(.big) #lkTap em{font-style:normal;font-weight:800;width:100%;max-width:320px;padding:15px 0;border-radius:16px;background:#fff;color:#111;box-shadow:0 10px 30px #0008}
-</style></body></html>
+</style><script>
+/* met en pause les animations des blocs hors de l'écran */
+(function(){if(!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("pz",!e.isIntersecting)})},{rootMargin:"150px 0px"});
+document.querySelectorAll(".kp-card,.kp-stage,.kp-tag,.kp-pro,.lk-herobg,.gp-glow,.lk-stars,.lk-cta-big,.lk-alert,.lk-live,.lk-cam,.lk-camb,.lk-join-cta,.lk-dotlive,.cg,.lk-map-card,.gp-orbit-anim-rotor").forEach(function(e){io.observe(e)})})();
+</script>
+</body></html>
