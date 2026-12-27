@@ -363,12 +363,18 @@ function inU(lng,lat){return lng>=6&&lng<12&&lat>=48&&lat<56}
 function mgrs(lng,lat,d){if(!inU(lng,lat))return"";d=d||3;var u=utm(lng,lat),e=Math.floor(u[0]),n=Math.floor(u[1]),k=Math.pow(10,5-d);function z(v){return("0000"+Math.floor(v%100000/k)).slice(-d)}
 return"32U "+LC[8+Math.floor(e/100000)-1]+LR[(Math.floor(n/100000)+5)%20]+" "+z(e)+" "+z(n)}
 function unmgrs(q){var m=q.toUpperCase().replace(/\s+/g,"").match(/^(?:32U)?([J-R])([A-V])(\d{4,10})$/);if(!m||m[3].length%2)return null;var h=m[3].length/2,k=Math.pow(10,5-h),e=(LC.indexOf(m[1])-7)*100000+(+m[3].slice(0,h)+.5)*k,r=(LR.indexOf(m[2])-5+20)%20,n=r*100000+(+m[3].slice(h)+.5)*k;while(n<5300000)n+=2000000;return geo(e,n)}
-/* secteurs de 1 km : colonne A à partir de E 402 km, ligne 01 à partir de N 5388 km (repère fixe : un nom ne change jamais) */
-function rowName(r){return r>0?("0"+r).slice(-2):r===0?"00":"N"+-r}
-function secName(E,N){var c=Math.floor(E/1000)-402,r=5388-Math.floor(N/1000);return c<0||c>=LC.length||r<-9||r>99?"":LC[c]+"-"+rowName(r)}
+/* secteurs de 1 km : colonne A à partir de E 402 km, ligne 01 à partir de N 5388 km (repère fixe : un nom ne change jamais).
+   Toute la carte est numérotée par la même règle : A à Z, puis AA, AB… vers l'est ; O1, O2… vers l'ouest (à gauche de A) ; N1, N2… vers le nord ; 01, 02… vers le sud. */
+function inG(lng,lat){return lng>=-5&&lng<=15.5&&lat>=41&&lat<=56}
+function colName(c){return c<0?"O"+-c:c<24?LC[c]:c<600?LC[Math.floor(c/24)-1]+LC[c%24]:""}
+function colNo(t){return t[0]==="O"?-t.slice(1):t.length===1?LC.indexOf(t):(LC.indexOf(t[0])+1)*24+LC.indexOf(t[1])}
+function rowName(r){return r>99?""+r:r>0?("0"+r).slice(-2):r===0?"00":"N"+-r}
+function secName(E,N){var c=Math.floor(E/1000)-402,r=5388-Math.floor(N/1000);c=colName(c);return c?c+"-"+rowName(r):""}
 /* case de 100 m dans son secteur : 1 à 100, de gauche à droite puis de haut en bas, 1 au nord-ouest */
 function caseNo(E,N){return(9-Math.floor((N%1000)/100))*10+Math.floor((E%1000)/100)+1}
-function parseSec(q){var m=q.toUpperCase().trim().match(/^([A-HJ-NP-Z])[\s-]*(\d{1,2}|N\d)(?:[\s-]+(\d{1,3}))?$/);if(!m)return null;var c=LC.indexOf(m[1]),n=m[2][0]==="N"?-m[2][1]:+m[2],k=m[3]?+m[3]:0;if(k>100)return null;var E=(402+c)*1000,N=(5388-n)*1000;return geo(k?E+(k-1)%10*100+50:E+500,k?N+(9-Math.floor((k-1)/10))*100+50:N+500)}
+function parseSec(q){q=q.toUpperCase().trim();var m=q.match(/^([A-HJ-NP-Z]|O\d{1,3})[\s-]+(\d{1,3}|N\d{1,3})(?:[\s-]+(\d{1,3}))?$/)||q.match(/^([A-HJ-NP-Z])(\d{1,2}|N\d{1,3})(?:[\s-]+(\d{1,3}))?$/);
+if(!m){m=q.match(/^([A-HJ-NP-Z]{2})[\s-]*(\d{1,3}|N\d{1,3})(?:[\s-]+(\d{1,3}))?$/);if(m&&q.indexOf("-")<0&&unmgrs(q))m=null/* « MU 245 897 » reste un carré MGRS */}
+if(!m)return null;var c=colNo(m[1]),n=m[2][0]==="N"?-m[2].slice(1):+m[2],k=m[3]?+m[3]:0;if(k>100)return null;var E=(402+c)*1000,N=(5388-n)*1000;return geo(k?E+(k-1)%10*100+50:E+500,k?N+(9-Math.floor((k-1)/10))*100+50:N+500)}
 
 /* ============ CARTE ============ */
 if(!window.maplibregl)return;
@@ -426,7 +432,7 @@ function calc(){
  /* bilan général et par secteur de 1 km */
  var T=[0,0,0,0,0],S={};for(n=0;n<W*H;n++){if(!st[n])continue;T[st[n]]++;var s=secName(e0+(n%W+.5)*PAS,n0+(Math.floor(n/W)+.5)*PAS);(S[s]=S[s]||[0,0,0,0,0])[st[n]]++}
  GR={e0:e0,n0:n0,W:W,H:H,st:st,so:so,zi:zi,bl:bl,BL:BL,T:T,S:S,polys:polys}}
-function cellAt(lng,lat){if(!GR||!inU(lng,lat))return null;var u=utm(lng,lat),i=Math.floor((u[0]-GR.e0)/PAS),j=Math.floor((u[1]-GR.n0)/PAS);var sn=secName(u[0],u[1]),no=caseNo(u[0],u[1]);if(i<0||j<0||i>=GR.W||j>=GR.H)return sn?{c:-1,st:0,so:0,zi:-1,bl:-1,sec:sn,no:no,E:Math.floor(u[0]/PAS)*PAS,N:Math.floor(u[1]/PAS)*PAS}:null;var c=j*GR.W+i;return{c:c,i:i,j:j,st:GR.st[c],so:GR.so[c],zi:GR.zi[c],bl:GR.bl[c],sec:sn,no:no,E:GR.e0+i*PAS,N:GR.n0+j*PAS}}
+function cellAt(lng,lat){if(!GR||!inG(lng,lat))return null;var u=utm(lng,lat),i=Math.floor((u[0]-GR.e0)/PAS),j=Math.floor((u[1]-GR.n0)/PAS);var sn=secName(u[0],u[1]),no=caseNo(u[0],u[1]);if(i<0||j<0||i>=GR.W||j>=GR.H)return sn?{c:-1,st:0,so:0,zi:-1,bl:-1,sec:sn,no:no,E:Math.floor(u[0]/PAS)*PAS,N:Math.floor(u[1]/PAS)*PAS}:null;var c=j*GR.W+i;return{c:c,i:i,j:j,st:GR.st[c],so:GR.so[c],zi:GR.zi[c],bl:GR.bl[c],sec:sn,no:no,E:GR.e0+i*PAS,N:GR.n0+j*PAS}}
 function key(c){var s=GR.st[c];return s===4?0:MODE==="source"&&s>1?+SRC[GR.so[c]][1]:s}
 function gp(i,j){return geo(GR.e0+i*PAS,GR.n0+j*PAS)}
 /* cases contiguës fusionnées en bandes, traits du quadrillage sans doublon : léger sur téléphone */
@@ -436,23 +442,28 @@ function cells(){var W=GR.W,H=GR.H,F=[],K={},i,j;function line(k,b,a,c){var id=k
  for(j=1;j<H;j++){var p=0,s=0;for(i=0;i<=W;i++){var e=i<W?edge(key(j*W+i),key((j-1)*W+i)):0;if(e!==p){if(p)line(Math.floor(p/10),p%10,gp(s,j),gp(i,j));p=e;s=i}}}
  for(i=1;i<W;i++){p=0;s=0;for(j=0;j<=H;j++){e=j<H?edge(key(j*W+i),key(j*W+i-1)):0;if(e!==p){if(p)line(Math.floor(p/10),p%10,gp(i,s),gp(i,j));p=e;s=j}}}
  var L=Object.keys(K).map(function(id){var a=id.split("|");return{type:"Feature",properties:{k:+a[0],b:+a[1]},geometry:{type:"MultiLineString",coordinates:K[id]}}});return[F,L]}
-/* noms des secteurs partout : colonnes A à Z, lignes N4 à 30, dans chaque carré de 1 km */
-function secGrid(){var L=[],c,n,a=5358000,b=5393000,e=(402+LC.length)*1000;for(c=0;c<=LC.length;c++)L.push([geo((402+c)*1000,a),geo((402+c)*1000,5375000),geo((402+c)*1000,b)]);for(n=a;n<=b;n+=1000)L.push([geo(402000,n),geo(414000,n),geo(e,n)]);
+/* zone visible en mètres, avec ses 4 coins (la grille penche un peu loin de Kehl) */
+function vue(pas,m){var b=map.getBounds(),C=[[b.getWest(),b.getSouth()],[b.getEast(),b.getSouth()],[b.getWest(),b.getNorth()],[b.getEast(),b.getNorth()]].map(function(c){return utm(Math.max(-5,Math.min(15.5,c[0])),Math.max(41,Math.min(56,c[1])))}),X=C.map(function(c){return c[0]}),Y=C.map(function(c){return c[1]});
+ return[Math.floor(Math.min.apply(0,X)/pas)-m,Math.ceil(Math.max.apply(0,X)/pas)+m,Math.floor(Math.min.apply(0,Y)/pas)-m,Math.ceil(Math.max.apply(0,Y)/pas)+m]}
+/* traits des carrés de 1 km, partout, pour la partie affichée */
+function secGrid(v){var L=[],c,n,t,l;for(c=v[0];c<=v[1];c++){l=[];for(t=0;t<=4;t++)l.push(geo(c*1000,(v[2]+(v[3]-v[2])*t/4)*1000));L.push(l)}for(n=v[2];n<=v[3];n++){l=[];for(t=0;t<=4;t++)l.push(geo((v[0]+(v[1]-v[0])*t/4)*1000,n*1000));L.push(l)}
  return{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:L}}}
 /* étiquettes des secteurs visibles seulement */
-var SK="";function secLabels(){if(!READY)return;var z=map.getZoom(),P=[];if(z>=10.9&&z<15.8){var b=map.getBounds(),a=utm(b.getWest(),b.getSouth()),d=utm(b.getEast(),b.getNorth()),e0=Math.max(402,Math.floor(a[0]/1000)-1),e1=Math.min(401+LC.length,Math.floor(d[0]/1000)+1),n0=Math.max(5358,Math.floor(a[1]/1000)-1),n1=Math.min(5392,Math.floor(d[1]/1000)+1),k=[e0,e1,n0,n1].join();if(k===SK)return;SK=k;
- for(var e=e0;e<=e1;e++)for(var n=n0;n<=n1;n++)P.push({type:"Feature",properties:{img:label(secName(e*1000+500,n*1000+500),"sec")},geometry:{type:"Point",coordinates:geo(e*1000+500,n*1000+720)}})}else SK="";map.getSource("secl").setData(FC(P))}
+var SK="",SG="";function secLabels(){if(!READY)return;var z=map.getZoom(),P=[],v=vue(1000,2),k=v.join();
+ if(z<9.3){if(SG){SG="";map.getSource("sec").setData(FC([]))}}else if(k!==SG){SG=k;map.getSource("sec").setData(FC([secGrid(v)]))}
+ if(z>=10.9&&z<15.8){if(k===SK)return;SK=k;for(var e=v[0];e<v[1];e++)for(var n=v[2];n<v[3];n++){var t=secName(e*1000+500,n*1000+500),g=geo(e*1000+500,n*1000+720);if(t&&inG(g[0],g[1]))P.push({type:"Feature",properties:{img:label(t,"sec")},geometry:{type:"Point",coordinates:g}})}}else{if(!SK)return;SK=""}VK.sec=P;map.getSource("secl").setData(FC(P));menage()}
+/* les étiquettes sont dessinées au fur et à mesure ; les anciennes, loin de l'écran, sont retirées de la mémoire (elles reviennent identiques si on y retourne) */
+var mt=0;function menage(){clearTimeout(mt);mt=setTimeout(function(){var a=Object.keys(IMG).filter(function(id){return/^L(sec|num)/.test(id)});if(a.length<1800)return;var now=Date.now(),VUS={};VK.sec.concat(VK.num).forEach(function(f){VUS[f.properties.img]=1});a.forEach(function(id){if(now-IMG[id]>2e4&&!VUS[id]){delete IMG[id];if(map.hasImage(id))map.removeImage(id)}})},1500)}
 /* numéros des cases de 100 m, calculés seulement pour ce qui est à l'écran */
-function caseLabels(){if(!READY)return;var z=map.getZoom(),F=[],L=[];if(z>=14.3&&!hidden.grille){var b=map.getBounds(),a=utm(b.getWest(),b.getSouth()),d=utm(b.getEast(),b.getNorth()),e0=Math.floor(a[0]/100)-1,e1=Math.ceil(d[0]/100)+1,n0=Math.floor(a[1]/100)-1,n1=Math.ceil(d[1]/100)+1,full=z>=15.7;if((e1-e0)*(n1-n0)<4000){
+function caseLabels(){if(!READY)return;var z=map.getZoom(),F=[],L=[];if(z>=14.3&&!hidden.grille){var v=vue(100,1),e0=v[0],e1=v[1],n0=v[2],n1=v[3],full=z>=15.7;if((e1-e0)*(n1-n0)<4000){
  for(var e=e0;e<=e1;e++){L.push([geo(e*100,n0*100),geo(e*100,n1*100)]);for(var n=n0;n<n1;n++){if(e===e1)continue;var E=e*100+50,N=n*100+50,s=secName(E,N);if(!s)continue;var k=caseNo(E,N);F.push({type:"Feature",properties:{img:label(full?s+"-"+k:""+k,"num")},geometry:{type:"Point",coordinates:geo(E,N+(full?34:26))}})}}
  for(n=n0;n<=n1;n++)L.push([geo(e0*100,n*100),geo(e1*100,n*100)])}}
- map.getSource("num").setData(FC(F));map.getSource("numl").setData(FC([{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:L}}]))}
-var SECOK=false;
+ VK.num=F;map.getSource("num").setData(FC(F));menage();map.getSource("numl").setData(FC([{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:L}}]))}
 function done(p){if(FOU[p.n])return true;var c=cellAt(p.lng,p.lat);return!!c&&c.st>=3}
-function drawGrid(){if(!READY||!GR)return;var c=cells(),s=SECOK?null:secGrid();map.getSource("cells").setData(FC(c[0]));map.getSource("lines").setData(FC(c[1]));if(s){SECOK=true;map.getSource("sec").setData(FC([s]))}
+function drawGrid(){if(!READY||!GR)return;var c=cells();map.getSource("cells").setData(FC(c[0]));map.getSource("lines").setData(FC(c[1]));
  map.getSource("glab").setData(FC(PTS.filter(function(p){return p.t==="zone"}).map(function(p,i){var ok=done(p);return{type:"Feature",properties:{img:label(p.n,ok?"ok":"av"),o:ok?0:1,x:p.lng,y:p.lat},geometry:{type:"Point",coordinates:[p.lng,p.lat]}}})))}
 /* étiquettes dessinées en image (aucune police à télécharger, collisions gérées par la carte) */
-var IMG={};function label(t,k){var id="L"+k+t;if(IMG[id])return id;IMG[id]=1;var r=k==="num"?2:Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||2))),c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true}),P=k==="sec"||k==="num",fs=k==="sec"?14:10.5,f=P?"700 "+fs*r+"px system-ui,-apple-system,Roboto,sans-serif":"700 "+11.5*r+"px system-ui,-apple-system,Roboto,sans-serif";x.font=f;var g=P||k==="ok"?0:15,w=Math.ceil(x.measureText(t).width/r)+g+(P?6:12),h=k==="sec"?20:P?15:20;c.width=w*r;c.height=h*r;x.scale(r,r);x.font=f.replace(/[\d.]+px/,function(m){return parseFloat(m)/r+"px"});x.textBaseline="middle";
+var IMG={},VK={sec:[],num:[]};function label(t,k){var id="L"+k+t;if(IMG[id]){IMG[id]=Date.now();return id}IMG[id]=Date.now();var r=k==="num"?2:Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||2))),c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true}),P=k==="sec"||k==="num",fs=k==="sec"?14:10.5,f=P?"700 "+fs*r+"px system-ui,-apple-system,Roboto,sans-serif":"700 "+11.5*r+"px system-ui,-apple-system,Roboto,sans-serif";x.font=f;var g=P||k==="ok"?0:15,w=Math.ceil(x.measureText(t).width/r)+g+(P?6:12),h=k==="sec"?20:P?15:20;c.width=w*r;c.height=h*r;x.scale(r,r);x.font=f.replace(/[\d.]+px/,function(m){return parseFloat(m)/r+"px"});x.textBaseline="middle";
  if(P){x.lineJoin="round";x.lineWidth=3.2;x.strokeStyle="rgba(0,0,0,.72)";x.strokeText(t,3,h/2+.5);x.fillStyle=k==="sec"?"#fff":"rgba(255,255,255,.88)";x.fillText(t,3,h/2+.5)}
  else{x.fillStyle=k==="ok"?"rgba(13,74,38,.95)":"rgba(82,50,6,.95)";x.strokeStyle=k==="ok"?"#3ddc68":"#ffa51f";x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(.5,.5,w-1,h-1,4):x.rect(.5,.5,w-1,h-1);x.fill();x.stroke();if(k!=="ok"){x.beginPath();x.fillStyle="#ffa51f";x.arc(11,10,4.6,0,7);x.fill();x.strokeStyle="#10151d";x.lineWidth=1.6;x.beginPath();x.moveTo(11,7.4);x.lineTo(11,10.3);x.lineTo(12.9,11.4);x.stroke()}x.fillStyle="#fff";x.fillText(t,k==="ok"?6:19,10.6)}
  map.addImage(id,x.getImageData(0,0,c.width,c.height),{pixelRatio:r});return id}
@@ -675,7 +686,7 @@ $("bS").onclick=function(){srch(true)};$("bSx").onclick=function(){srch(false)};
 function show(la,lo,n){srch(false);closeP();if(hit)hit.remove();hit=new maplibregl.Marker({color:"#ffffff"}).setLngLat([lo,la]).addTo(map);var c=cellAt(lo,la);card('<div class="hh"><h2>'+esc(n)+"</h2></div>"+(c&&c.st?'<div class="st st'+STN[c.st][1]+'">'+STN[c.st][0]+"</div>":"")+dl([c&&c.sec?["Secteur",c.sec+" · case "+c.no]:null,["Carré MGRS",mgrs(lo,la,4)],["GPS",la.toFixed(5)+", "+lo.toFixed(5)]])+btns(la,lo,n));foc([lo,la],16)}
 function coords(q){var m=q.match(/^\s*(-?\d+[.,]\d+)[,;\s]+(-?\d+[.,]\d+)\s*$/);if(m)return[+m[1].replace(",","."),+m[2].replace(",",".")];var g=parseSec(q)||unmgrs(q);return g?[g[1],g[0]]:null}
 $("q").addEventListener("input",function(){var q=this.value.trim();clearTimeout(qt);if(q.length<3||coords(q)){$("sug").classList.remove("on");return}qt=setTimeout(function(){if(ctl)ctl.abort();ctl=window.AbortController?new AbortController():null;fetch("https://photon.komoot.io/api/?lang=fr&limit=6&lat=48.57&lon=7.80&q="+encodeURIComponent(q),ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){var h="";(j.features||[]).forEach(function(f){var p=f.properties,c=f.geometry.coordinates,n=p.name||[p.housenumber,p.street].filter(Boolean).join(" "),s=[p.housenumber&&p.name?p.street:null,p.postcode,p.city,p.country].filter(Boolean).join(", ");h+='<button type="button" role="option" data-la="'+c[1]+'" data-lo="'+c[0]+'" data-n="'+esc(n)+'"><b>'+esc(n)+"</b><small>"+esc(s)+"</small></button>"});var s=$("sug");s.innerHTML=h||'<button type="button" disabled><b>Aucun résultat</b><small>Essayez une autre orthographe ou des coordonnées GPS.</small></button>';s.classList.add("on");s.querySelectorAll("[data-la]").forEach(function(b){b.onclick=function(){show(+b.dataset.la,+b.dataset.lo,b.dataset.n)}})}).catch(function(){})},280)});
-$("sf").onsubmit=function(e){e.preventDefault();var q=$("q").value.trim(),sc=parseSec(q);if(sc){srch(false);go(sc[0],sc[1],/\d[\s-]+\d/.test(q)?15.9:14.4);return}var c=coords(q);if(c)return show(c[0],c[1],q);var f=$("sug").querySelector("[data-la]");if(f)f.click()};
+$("sf").onsubmit=function(e){e.preventDefault();var q=$("q").value.trim(),sc=parseSec(q);if(sc){srch(false);go(sc[0],sc[1],/^(O\d+[\s-]+|[A-NP-Z]{1,2}[\s-]*)N?\d+[\s-]+\d+$/i.test(q)?15.9:14.4);return}var c=coords(q);if(c)return show(c[0],c[1],q);var f=$("sug").querySelector("[data-la]");if(f)f.click()};
 
 /* signalement */
 /* Le point rouge reste au milieu de la partie visible, la carte glisse dessous. On peut aussi toucher la carte, ou tirer le point. */
