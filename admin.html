@@ -225,13 +225,13 @@ function ms(x){return x._t||(x._t=Date.parse(x.created_at))}
 /* oublie ce qui est plus vieux que le début du détail (tout reste dans la base) */
 function prune(t){var c=CA[t],m=from(t);if(!c||!m||Date.parse(c.min)>=m)return;var iso=new Date(m).toISOString();if(Date.parse(c.max)<m)delete CA[t];else{c.rows=c.rows.filter(function(x){return ms(x)>=m});c.min=iso}
  kvDo(function(o){o.delete(IDBKeyRange.bound("r|"+t+"|","r|"+t+"|"+iso));if(CA[t])o.put({max:c.max,min:c.min,done:c.done},"m|"+t);else o.delete("m|"+t)})}
-var caReady=Promise.all(TBL.map(function(t){return kvGet("m|"+t).then(function(m){return m?kvChunks(t).then(function(L){var R=[];for(var i=L.length-1;i>=0;i--)for(var j=0;j<L[i].length;j++)R.push(L[i][j]);if(t==="events")R=R.filter(function(x){return KEEP.indexOf(x.type)>-1});CA[t]={rows:R,max:m.max,min:m.min,done:m.done};prune(t)}):null})}));
+var caReady=Promise.all(TBL.map(function(t){return kvGet("m|"+t).then(function(m){return m?kvChunks(t).then(function(L){var R=[];for(var i=L.length-1;i>=0;i--)for(var j=0;j<L[i].length;j++)R.push(L[i][j]);if(t==="events")R=R.filter(function(x){return LOADT.indexOf(x.type)>-1});CA[t]={rows:R,max:m.max,min:m.min,done:m.done};prune(t)}):null})}));
 /* range une page reçue (triée du plus récent au plus ancien) en tête ou en queue, sans doublon, et n'enregistre que cette page */
 function put(t,L,head){var c=CA[t],near=head?c.rows.slice(0,200):c.rows.slice(-200),ids={};near.forEach(function(x){ids[x.id]=1});var N=L.filter(function(x){return!ids[x.id]});c.rows=head?N.concat(c.rows):c.rows.concat(N);
  return kvDo(function(o){if(N.length)o.put(N,"r|"+t+"|"+N[0].created_at+"|"+N[0].id);o.put({max:c.max,min:c.min,done:c.done},"m|"+t)}).then(function(){return N.length})}
-/* seules actions encore lues : accords (position, infos techniques), inscription et trois compteurs. Le reste de l'historique n'est plus chargé. */
-var KEEP=["camera_engaged","map_engaged","wizard_open","geo_consent","device_consent","subscribe"];
-function pageQ(t){var q=sb.from(t).select("*");return t==="events"?q.in("type",KEEP):q}
+/* KEEP : lignes gardées dans la base (fiche complète d'un visiteur, nettoyage). LOADT : seules lignes demandées en continu : accords et inscriptions. */
+var KEEP=["camera_engaged","map_engaged","wizard_open","geo_consent","device_consent","subscribe"],LOADT=["geo_consent","device_consent","subscribe"];
+function pageQ(t,all){var q=sb.from(t).select("*");return t==="events"?q.in("type",all?KEEP:LOADT):q}
 function fresh(t){prune(t);var c=CA[t],lo=from(t),iso=new Date(lo).toISOString();
  function up(){return pageQ(t).gte("created_at",c.max).order("created_at",{ascending:true}).limit(PG).then(function(r){if(r.error)throw r.error;var L=(r.data||[]).reverse(),full=L.length===PG;if(L.length)c.max=L[0].created_at;return put(t,L,true).then(function(n){return full&&n?up():null})})}
  function first(){return pageQ(t).gte("created_at",iso).order("created_at",{ascending:false}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],full=L.length===PG;c=CA[t]={rows:[],max:L.length?L[0].created_at:new Date(Date.now()-6e4).toISOString(),min:full?L[L.length-1].created_at:iso,done:!full&&!lo};return put(t,L,true)})}
@@ -274,21 +274,12 @@ function uniques(){if(uRun)return Promise.resolve();uRun=true;uErr="";var first=
    if(L.length<PG){U.done=true;return kvPut("uniq2",U)}
    if(n===1&&(!location.hash||location.hash==="#home"))route();uDraw();return(n%10?Promise.resolve():kvPut("uniq2",U)).then(function(){return wait(400)}).then(pg)})}
  return uReady.then(function(){uDraw();return pg()}).then(function(){uRun=false;if(first||location.hash===""||location.hash==="#home")route()},function(e){uRun=false;uErr=e.message||String(e);uDraw();return kvPut("uniq2",U)})}
-/* Même technique pour les actions : qui a regardé les caméras, utilisé la carte… chaque jour depuis le lancement.
-   Seules les lignes utiles sont lues (4 colonnes), avec une pause entre deux pages pour ménager la base. */
-var X={cur:null,done:false,k:{}},xRun=false,xErr="",XT={camera_engaged:"cam",map_engaged:"map",wizard_open:"wz"};
-var xReady=kvGet("act1").then(function(c){if(c&&c.k&&c.cur)X=c});
-function actions(){if(xRun||!U.done)return Promise.resolve();xRun=true;xErr="";var first=!X.done,n=0;
- function pg(){var q=sb.from("events").select("created_at,session_id,client_id,type").in("type",Object.keys(XT)).order("created_at",{ascending:true}).limit(PG);if(X.cur)q=q.gt("created_at",X.cur);
-  return q.then(function(r){if(r.error)throw r.error;var L=r.data||[];L.forEach(function(x){var m=XT[x.type],k=x.client_id||x.session_id;if(!m||!k)return;var o=X.k[k]||(X.k[k]={}),a=o[m]||(o[m]=[]),d=dayOf(x.created_at);if(a[a.length-1]!==d)a.push(d)});
-   if(L.length)X.cur=L[L.length-1].created_at;n++;if(L.length<PG){X.done=true;return L.length?kvPut("act1",X):null}xDraw();return(n%10?Promise.resolve():kvPut("act1",X)).then(function(){return wait(600)}).then(pg)})}
- return xReady.then(pg).then(function(){xRun=false;if(first&&atHome())route()},function(e){xRun=false;xErr=e.message||String(e);return kvPut("act1",X)})}
+/* l'ancien compteur caméras / carte / formulaire n'existe plus : on libère sa place sur l'appareil */
+kvDo(function(o){o.delete("act1")}).catch(function(){});
+/* phrase du haut : sans les caméras ni la carte, qui ne sont plus demandées */
+function sumFix(){var p=document.querySelector("#hSum .hs-main");if(p&&/ont regardé les caméras/.test(p.innerHTML))p.innerHTML=p.innerHTML.replace(/<b>[^<]*<\/b> ont regardé les caméras, <b>[^<]*<\/b> ont utilisé la carte, /,"")}
+new MutationObserver(sumFix).observe($("view"),{childList:true});
 function atHome(){return!location.hash||location.hash==="#home"}
-function xPct(){var ds=Object.keys(U.d).sort();if(!ds.length||!X.cur)return 1;var d=ds[0],t0=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)).getTime();return Math.max(1,Math.min(99,Math.round((Date.parse(X.cur)-t0)/(Date.now()-t0)*100)))}
-function xDraw(){document.querySelectorAll(".xsub").forEach(function(e){e.textContent=xErr?"comptage en pause, reprise auto":"comptage "+xPct()+" %"})}
-/* résumé par mesure : nombre de personnes sur la période + courbe des jours */
-var XM={};function xSum(range){var ky=range+"|"+X.cur+"|"+minDay(range)+"|"+selfIds().length;if(XM.k!==ky)XM={k:ky,v:XM.k&&XM.a===X.cur&&XM.r===range?XM.v:xSum0(range),a:X.cur,r:range};return XM.v}
-function xSum0(range){var min=minDay(range),SI=selfIds(),n={},d={};Object.keys(X.k).forEach(function(k){if(SI.indexOf(k)>-1)return;var o=X.k[k],eng={};for(var m in o){var a=o[m];if(a[a.length-1]>=min)n[m]=(n[m]||0)+1;var dm=d[m]||(d[m]={});for(var i=0;i<a.length;i++){dm[a[i]]=(dm[a[i]]||0)+1;if(m==="cam"||m==="map"||m==="wz")eng[a[i]]=1}}var de=d.eng||(d.eng={});for(var q in eng)de[q]=(de[q]||0)+1});return{n:n,d:d}}
 function gSum(range){var min=minDay(range),R=RAW.g,all={},d={};R.forEach(function(x){var k=KEY(x),y=dayOf(ms(x));if(y>=min)all[k]=1;(d[y]||(d[y]={}))[k]=1});var o={};for(var y in d)o[y]=Object.keys(d[y]).length;return{n:Object.keys(all).length,d:o}}
 /* le détail (caméras, carte, formulaire…) ne couvre-t-il que la fin de l'historique ? */
 function partial(){var m=["visits","events"].map(function(t){return CA[t]&&!CA[t].done?Date.parse(CA[t].min):0}).sort(function(a,b){return b-a})[0];if(!m)return 0;var need=ST.range===1?new Date().setHours(0,0,0,0):ST.range?Date.now()-ST.range*DAY:0;return m>need+6e4?m:0}
@@ -302,7 +293,7 @@ function load(){if(!READY||busy||hist)return;busy=true;selfMark();$("upd").textC
  caReady.then(function(){return sb.from("admins").select("email")}).then(function(r){if(r.error)throw r.error;var ok=!!(r.data||[]).length;$("wait").hidden=ok;if(!ok)$("wait").textContent="Connecté, mais ce compte n'est pas encore dans la liste des administrateurs (table admins) : rien n'est lisible.";
   return uReady.then(totals)}).then(subsAll).then(function(r){if(r.error)throw r.error;SUBS=r.data||[];if(!CA.visits||!CA.visits.rows.length){build();if(!location.hash||location.hash==="#home")route()}else show();
   return fresh("visits")}).then(function(){show();return fresh("events")}).then(function(){return fresh("geo_trail")})
- .then(function(){show();histUI();$("upd").textContent="À jour · "+new Date().toLocaleTimeString("fr-FR");live();busy=false;$("ld").setAttribute("hidden","");return uniques()}).then(function(){return xReady}).then(actions)
+ .then(function(){show();histUI();$("upd").textContent="À jour · "+new Date().toLocaleTimeString("fr-FR");live();busy=false;$("ld").setAttribute("hidden","");return uniques()})
  .catch(function(err){$("wait").hidden=false;$("wait").textContent="La base ne répond pas : "+(err.message||err)+". Nouvel essai automatique dans 5 minutes.";$("upd").textContent="Erreur";if(TBL.some(function(t){return CA[t]&&CA[t].rows.length}))show();every()})
  .then(function(){busy=false;$("ld").setAttribute("hidden","")})}
 var tick=false;function every(){if(tick)return;tick=true;setInterval(liveN,15000);setInterval(function(){if(!document.hidden)load()},300000)}
@@ -324,7 +315,7 @@ function finish(o){o.v.reverse();o.e.reverse();o.g.sort(function(a,b){return ms(
 /* fiche complète d'un visiteur : tout son historique, demandé à la base au moment où on l'ouvre (index client_id) */
 var FULL={};
 function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<12e4)return Promise.resolve(h.o);
- var q=function(t){return pageQ(t).eq("client_id",id).order("created_at",{ascending:false}).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]})};
+ var q=function(t){return pageQ(t,1).eq("client_id",id).order("created_at",{ascending:false}).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]})};
  return q("visits").then(function(v){return q("events").then(function(e){if(!v.length&&!e.length)return null;var o={sid:id,v:v,e:e,s:[],g:[],sids:{}};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
   o.s=RAW.s.filter(function(x){return x.client_id===id||o.sids[x.session_id]});o.g=RAW.g.filter(function(x){return x.client_id===id||o.sids[x.session_id]});finish(o);FULL[id]={t:Date.now(),o:o};return o})})}
 function mkSess(){var S={};CID={};RAW.v.forEach(function(x){if(x.client_id&&x.session_id)CID[x.session_id]=x.client_id});
@@ -374,19 +365,17 @@ R.home=function(){var HL=LIST.filter(function(o){return o.v.length||o.e.length})
   ud=null,TM=window.ADM&&ADM.tm?ADM.tm():[];
  if(U.done)ud=uDaily();
  /* chiffres complets depuis le lancement si aucun filtre n'est actif ; sinon détail chargé, avec sa date */
- var xs=noQ&&X.done?xSum(ST.range):null,gs=noQ&&CA.geo_trail&&CA.geo_trail.done?gSum(ST.range):null,UN=U.done?uCount(ST.range):0,cv=function(m){return D.map(function(d){return m&&m[d]||0})};
+ var gs=noQ&&CA.geo_trail&&CA.geo_trail.done?gSum(ST.range):null,UN=U.done?uCount(ST.range):0,cv=function(m){return D.map(function(d){return m&&m[d]||0})};
  var det=function(href,label,k){if(noQ&&k==="geo")return gs?tile(href,label,fmt(gs.n),UN?pcs(gs.n,UN):per,cv(gs.d)):tile(href,label,"…","chargement",0);
-  if(noQ)return xs?tile(href,label,fmt(xs.n[k]||0),UN?pcs(xs.n[k]||0,UN):per,cv(xs.d[k])):'<a class="tile gl" href="'+href+'"><h3>'+label+'</h3><b>…</b><small class="xsub">'+(U.done?"comptage "+xPct()+" %":"en attente")+"</small></a>";
   return EV?tile(href,label,fmt(c(k)),P?"depuis le "+W:pcs(c(k),N)+p(k),P?0:f(k)):tile(href,label,"…","chargement",0)};
- var eng=(xs?[["Ont utilisé la carte",xs.n.map||0],["Ont regardé les caméras",xs.n.cam||0],["Ont ouvert le formulaire",xs.n.wz||0]]:[["Ont utilisé la carte",c("map")],["Ont regardé les caméras",c("cam")],["Ont ouvert le formulaire",c("wz")]]).concat([["Se sont abonnés",xs?inP(RAW.s):c("sub")]]);
  V.innerHTML='<div class="tiles">'
  +(noQ?tile("#visits","Visites",vis==null?"…":fmt(vis),vis==null?"calcul en cours":per,U.done?D.map(function(d){return U.d[d]||0}):0)
   +(U.done?tile("#visits","Visiteurs uniques",fmt(uCount(ST.range)),per,D.map(function(d){return ud[d]||0})):'<a class="tile gl" href="#visits"><h3>Visiteurs uniques</h3><b>…</b><small id="uSub">comptage '+uPct()+' %</small><i class="pb"><u id="uBar" style="width:'+Math.max(3,uPct())+'%"></u></i></a>')
   :tile("#visits","Visiteurs",fmt(N),(P?"depuis le "+W:per)+p(),P?0:undefined))
  +tile("#subs","Abonnés",fmt(noQ?inP(RAW.s):c("sub")),noQ?per:P?"depuis le "+W:pcs(c("sub"),N),noQ?daily(RAW.s):0)
  +(noQ?tile("#inbox","Témoignages",fmt(inP(TM)),per,daily(TM)):"")
- +det("#visits","Caméras regardées","cam")+det("#visits","Carte utilisée","map")+det("#inbox","Formulaire ouvert","wz")+det("#geo","Positions partagées","geo")+"</div>"
- +'<div class="grid2"><div class="card gl"><h3>Utilisation du site'+(xs?" · "+per:P?" · depuis le "+W:"")+'</h3>'+bars(eng,xs?UN:N)+'</div><div class="card gl"><h3>Visiteurs par jour</h3><div class="ch"><canvas id="cDay"></canvas></div></div></div>'
+ +det("#geo","Positions partagées","geo")+"</div>"
+ +'<div class="card gl" style="margin-top:12px"><h3>Visiteurs par jour</h3><div class="ch"><canvas id="cDay"></canvas></div></div>'
  +'<div class="sec">Dernières visites · en direct<span class="sp"></span><a class="bt2" href="#visits" style="display:inline-flex;align-items:center;text-decoration:none">Tout voir</a></div><div class="card gl" id="tHome"></div>';
  dayChart(HL);table("tHome",VCOLS,HL.slice(0,50),{click:goS})};
 R.subs=function(){var S=RAW.s.filter(function(x){return inRange(Date.parse(x.created_at))}),N=LIST.length;
@@ -451,8 +440,8 @@ function bkSql(cut,n){return"-- Nettoyage de l'ancien historique (clics et pages
  +"do $$\ndeclare c bigint;\nbegin\n select count(*) into c from public.events where created_at <= '"+cut+"';\n if c > "+n+" then\n  raise exception 'ARRET : % lignes dans la base, "+n+" dans la copie. Rien n''est supprimé, refais la copie.', c;\n end if;\nend $$;\n\n"
  +"with cible as (\n select e.id from public.events e\n where e.created_at <= '"+cut+"'\n  and e.type not in ("+KEEP.map(function(k){return"'"+k+"'"}).join(", ")+")\n  -- garde une position notée seulement ici\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id))\n limit 50000\n), sup as (\n delete from public.events e using cible where e.id = cible.id returning 1\n)\nselect (select count(*) from sup) as \"supprimées cette fois\",\n (select count(*) from public.events e where e.created_at <= '"+cut+"'\n  and e.type not in ("+KEEP.map(function(k){return"'"+k+"'"}).join(", ")+")\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id)))\n - (select count(*) from sup) as \"reste à nettoyer\",\n (select count(*) from public.subscribers) as \"abonnés\",\n (select count(*) from public.testimonies) as \"témoignages\",\n (select count(*) from public.geo_trail) as \"positions\",\n (select count(*) from public.visits) as \"visites\";"}
 /* ===== graphiques ===== */
-function dayChart(L){var PP=partial(),UD=null,XD=X.done&&!Object.keys(ST.q).length?xSum(ST.range).d.eng||{}:null;if(U.done&&!Object.keys(ST.q).length)UD=uDaily();var t0=new Date();t0.setHours(0,0,0,0);var T=t0.getTime(),n=ST.range&&ST.range<=30?Math.max(ST.range,7):30,lab=[],a=[],b=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;lab.push(new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}));var s=UD&&XD?[]:Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=d&&o.start<d+DAY&&passQ(o)});a.push(UD?UD[dayOf(d)]||0:s.length);b.push(XD?XD[dayOf(d)]||0:PP&&d+DAY<=PP?null:s.filter(function(o){return o.cam||o.map||o.wz}).length)}
- if(charts.d)charts.d.destroy();charts.d=new Chart($("cDay"),{type:"line",data:{labels:lab,datasets:[{label:"Visiteurs",data:a,borderColor:"#ff1f3d",backgroundColor:"rgba(255,31,61,.15)",fill:true,tension:.35,pointRadius:0},{label:"Engagés",data:b,borderColor:"#60a5fa",tension:.35,pointRadius:0}]},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#a1a3ad",boxWidth:10}}},scales:{x:{ticks:{color:"#7d7f8b",maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"rgba(255,255,255,.04)"}},y:{beginAtZero:true,ticks:{color:"#7d7f8b",precision:0},grid:{color:"rgba(255,255,255,.05)"}}}}})}
+function dayChart(L){var UD=null;if(U.done&&!Object.keys(ST.q).length)UD=uDaily();var t0=new Date();t0.setHours(0,0,0,0);var T=t0.getTime(),n=ST.range&&ST.range<=30?Math.max(ST.range,7):30,lab=[],a=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;lab.push(new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}));var s=UD?[]:Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=d&&o.start<d+DAY&&passQ(o)});a.push(UD?UD[dayOf(d)]||0:s.length)}
+ if(charts.d)charts.d.destroy();charts.d=new Chart($("cDay"),{type:"line",data:{labels:lab,datasets:[{label:"Visiteurs",data:a,borderColor:"#ff1f3d",backgroundColor:"rgba(255,31,61,.15)",fill:true,tension:.35,pointRadius:0}]},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#a1a3ad",boxWidth:10}}},scales:{x:{ticks:{color:"#7d7f8b",maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"rgba(255,255,255,.04)"}},y:{beginAtZero:true,ticks:{color:"#7d7f8b",precision:0},grid:{color:"rgba(255,255,255,.05)"}}}}})}
 /* ===== routeur ===== */
 var TT={home:"Accueil",visits:"Visites",geo:"Positions GPS acceptées",subs:"Abonnés",acq:"Acquisition",settings:"Paramètres"};
 function setT(t,c){$("ttl").textContent=t;$("bc").innerHTML='<a href="#home">Tableau de bord</a>'+(c?" › "+c:"")}
@@ -473,7 +462,7 @@ function liveN(){var c=Date.now()-5*60000,L={};[RAW.v,RAW.e,RAW.g].forEach(funct
 var touch=0;["scroll","touchstart","pointerdown","input"].forEach(function(e){addEventListener(e,function(){touch=Date.now()},{passive:true,capture:true})});
 var pend=null;function soon(){if(pend)return;pend=setTimeout(function go(){if(document.hidden||busy||Date.now()-touch<4000){pend=setTimeout(go,4000);return}pend=null;lastShow=Date.now();build();var h=(location.hash||"#home").slice(1).split("/");if(!h[1]&&(h[0]==="home"||h[0]==="visits"||h[0]===""))route();if(h[0]==="home"){var tr=document.querySelector("#tHome tbody tr");tr&&tr.classList.add("new")}},Math.max(1500,45000-(Date.now()-lastShow)))}
 function live(){liveN();if(rt)return;rt=sb.channel("live").on("postgres_changes",{event:"INSERT",schema:"public",table:"visits"},function(p){recent[KEY(p.new)]=Date.now();RAW.v.unshift(p.new);liveN();soon()})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"events",filter:"type=in.("+KEEP.join(",")+")"},function(p){recent[KEY(p.new)]=Date.now();RAW.e.unshift(p.new);liveN();if(/engaged|subscribe/.test(p.new.type))soon()}).subscribe();
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"events",filter:"type=in.("+LOADT.join(",")+")"},function(p){recent[KEY(p.new)]=Date.now();RAW.e.unshift(p.new);liveN();if(/subscribe/.test(p.new.type))soon()}).subscribe();
  every()}
 window.ADM={fullOf:fullOf,bySid:bySid,calm:function(){return Date.now()-touch>4000},uniq:uniqTxt,subsAll:subsAll,load:load,KEY:KEY,raw:function(){return RAW},sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
 if(!READY){fbarUI();route()}
