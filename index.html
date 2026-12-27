@@ -1570,14 +1570,20 @@ if(!up&&!rc){msg.className="sb-msg err";msg.textContent="Cochez au moins une des
 go.disabled=true;go.textContent="…";(window.LK?LK.sub(v,rc,up,"accueil"):Promise.resolve("err")).then(function(r){go.disabled=false;go.textContent="M'inscrire";
 if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value=""}
 else if(r==="mail"){msg.className="sb-msg ok";msg.textContent="Votre messagerie s'ouvre : envoyez le message pour confirmer."}
+else if(r==="dup"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Cette adresse e-mail est déjà enregistrée. Vous n'avez rien d'autre à faire.";m.value=""}
 else if(r==="queued"){msg.className="sb-msg";msg.textContent="Le serveur est très sollicité : votre adresse est gardée sur cet appareil et sera envoyée automatiquement. Laissez cette page ouverte si possible.";addEventListener("lk-sub-ok",function(){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="C'est bon, votre inscription est enregistrée.";m.value=""},{once:true})}
 else{msg.className="sb-msg err";msg.textContent="L'envoi n'a pas marché. Réessayez dans un instant."}})})}
 var gm=document.getElementById("lkGq"),gt=document.getElementById("lkGt"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
 function setSt(v){try{localStorage.setItem("lk_geo",v)}catch(e){}}
 function toast(t,ok){gt.textContent=t;gt.className="lk-gt"+(ok?" ok":"");gt.hidden=false;requestAnimationFrame(function(){gt.classList.add("in")});clearTimeout(gt._t);gt._t=setTimeout(function(){gt.classList.remove("in");setTimeout(function(){gt.hidden=true},300)},5000)}
 var last=null,wid=null;function save(p){var c=p.coords;if(last){var dy=(c.latitude-last[0])*111320,dx=(c.longitude-last[1])*111320*Math.cos(c.latitude*Math.PI/180);if(Date.now()-last[2]<120000&&Math.sqrt(dx*dx+dy*dy)<150)return}last=[c.latitude,c.longitude,Date.now()];window.LK&&LK.geo(c.latitude,c.longitude,c.accuracy)}
-function ask(first){navigator.geolocation.getCurrentPosition(function(p){if(first){toast("Merci 🙏 Votre position devient un point de vérification.",1)}if(first||st!=="yes"){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{accuracy:Math.round(p.coords.accuracy)})}st="yes";save(p);if(wid==null)wid=navigator.geolocation.watchPosition(save,function(){},{enableHighAccuracy:true,maximumAge:30000,timeout:60000})},
- function(err){if(err.code===1){if(first)toast("Position refusée par le téléphone. Vous pouvez l'activer plus tard dans les réglages du site.");if(st!=="no"){setSt("no");window.LK&&LK.ev("geo_consent","no",{via:"navigateur"})}}else if(first)toast("Position introuvable pour l'instant. Merci quand même !")},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+function ask(first){
+ /* 1er essai : GPS précis. S'il n'aboutit pas (intérieur, GPS lent), 2e essai avec la position réseau, au lieu d'abandonner */
+ function ok(p){if(first){toast("Merci 🙏 Votre position devient un point de vérification.",1)}if(first||st!=="yes"){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{accuracy:Math.round(p.coords.accuracy)})}st="yes";save(p);if(wid==null)wid=navigator.geolocation.watchPosition(save,function(){},{enableHighAccuracy:true,maximumAge:30000,timeout:60000})}
+ function ko(err,last){if(err.code===1){if(first)toast("Position refusée par le téléphone. Vous pouvez l'activer plus tard dans les réglages du site.");if(st!=="no"){setSt("no");st="no";window.LK&&LK.ev("geo_consent","no",{via:"navigateur"})}return}
+  if(!last){navigator.geolocation.getCurrentPosition(ok,function(e){ko(e,true)},{enableHighAccuracy:false,maximumAge:600000,timeout:25000});return}
+  window.LK&&LK.ev("geo_fail",String(err.code));if(first)toast("Position introuvable pour l'instant. Merci quand même !")}
+ navigator.geolocation.getCurrentPosition(ok,function(e){ko(e,false)},{enableHighAccuracy:true,maximumAge:60000,timeout:15000})}
 var prevF=null;function close(){gm.classList.remove("in");document.documentElement.classList.remove("lk-gq-open");setTimeout(function(){gm.hidden=true},280);prevF&&prevF.focus&&prevF.focus()}
 function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=document.activeElement;gm.hidden=false;document.documentElement.classList.add("lk-gq-open");requestAnimationFrame(function(){gm.classList.add("in")});gm.querySelector(".gm-card").focus({preventScroll:true});window.LK&&LK.ev("geo_prompt_shown")}
 function mark(){try{sessionStorage.setItem("lk_gq","1")}catch(e){}}
@@ -1589,7 +1595,7 @@ document.getElementById("gmNo").addEventListener("click",function(){mark();close
 gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
  var later=function(){setTimeout(open,200)};
- if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){var f=st!=="yes";ask(false);if(f){setSt("yes");window.LK&&LK.ev("geo_consent","yes",{via:"deja_autorise"})}}else if(r.state==="denied"){if(st!=="no")setSt("no")}else later()}).catch(later)}else later()}
+ if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){if(st==="yes")ask(false);else later()/* autorisé par le téléphone pour un autre usage : on demande quand même avant d'enregistrer */}else if(r.state==="denied"){if(st!=="no")setSt("no")}else later()}).catch(later)}else later()}
 })();
 </script>
 

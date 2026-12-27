@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#030304;color:#f2f3f5}.topback{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:20px;font-weight:700;text-decoration:none;margin-right:6px}.topback[hidden]{display:none}.topback:hover{background:rgba(255,31,61,.2);border-color:rgba(255,31,61,.5)}
-#ld[hidden]{display:none}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+#ld[hidden]{display:none}#histBox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--b);font-size:13px;line-height:1.45;color:#a9abb6}#histBox[hidden]{display:none}#histBox .bt2[disabled]{display:none}
+.tile small{color:#9a9ca8}.tile i.pb{display:block;height:3px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.tile i.pb u{display:block;height:100%;background:var(--rh);border-radius:9px;transition:width .4s ease-out}
+@media(max-width:600px){#histBox{flex-direction:column;align-items:stretch}#histBox .bt2{height:44px}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr;gap:10px}}.vc{content-visibility:auto;contain-intrinsic-size:auto 160px}.sb-it{content-visibility:auto;contain-intrinsic-size:auto 84px}@media(max-width:600px){#ttl{font-size:16px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tableau de bord</title>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#07080b">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -38,7 +41,7 @@ aside nav a span{width:22px;text-align:center}
 aside nav a em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--m);font-variant-numeric:tabular-nums}
 .scrim{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5);display:none}
 .wrap{margin-left:var(--sw);min-height:100vh}
-header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(10px + var(--sat)) 18px 10px;background:rgba(7,8,11,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(10px + var(--sat)) 18px 10px;background:#07080c;border-bottom:1px solid var(--b)}
 .burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--b);background:rgba(255,255,255,.04);cursor:pointer}
 .crumb{min-width:0}.crumb small{display:block;color:var(--m);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb small a{text-decoration:none}.crumb h1{margin:0;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex:none;padding:6px 12px;border-radius:999px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);font-weight:700;font-size:12.5px;color:#bbf7d0}
@@ -122,9 +125,8 @@ td code{font-size:12px;color:#c9cbd3}
  <a href="#home" data-r="home"><span>🏠</span>Accueil</a>
  <a href="#inbox" data-r="inbox"><span>✉️</span>Messagerie<em id="nI" class="ib-badge"></em></a>
  <a href="#visits" data-r="visits"><span>👥</span>Visiteurs<em id="nV"></em></a>
- <a href="#geo" data-r="geo"><span>📍</span>Points de vérification<em id="nG"></em></a>
+ <a href="#geo" data-r="geo"><span>📍</span>Positions GPS acceptées<em id="nG"></em></a>
  <a href="#cameras" data-r="cameras"><span>📹</span>Caméras<em id="nC"></em></a>
- <a href="#map" data-r="map"><span>🗺️</span>Carte<em id="nM"></em></a>
  <a href="#wizard" data-r="wizard"><span>📝</span>Témoignages<em id="nW"></em></a>
  <a href="#subs" data-r="subs"><span>📧</span>Abonnés e-mails<em id="nS"></em></a>
  <a href="#acq" data-r="acq"><span>🎯</span>Acquisition</a>
@@ -138,18 +140,13 @@ td code{font-size:12px;color:#c9cbd3}
 <button class="bt2" id="rf" aria-label="Recharger">↻<span class="hide-m">&nbsp;Recharger</span></button><button class="bt2" id="lo">Sortir</button></header>
 <main>
  <div class="banner" id="wait" hidden>En attente de connexion à la base de données. Dès que les clés seront ajoutées dans <code>config.js</code>, les vrais chiffres apparaîtront ici. Aucun chiffre n'est inventé.</div>
- <div class="card gl" id="wkstats" hidden style="margin-bottom:14px">
-  <h3>Total depuis le lancement</h3>
-  <div class="kv" id="wkstatsBody"></div>
-  <p class="muted" id="wkstatsUpd" style="margin:8px 0 0;font-size:12px"></p>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px"><button class="bt2" id="hist" hidden>Charger tout l'historique</button><span class="muted" id="histTxt" style="font-size:12px"></span></div>
- </div>
  <div class="fbar" id="fbar">
   <div class="seg" id="rng"><button data-v="1">Aujourd'hui</button><button data-v="7">7 j</button><button data-v="30">30 j</button><button data-v="0">Tout</button></div>
   <button class="chip" data-q="mobile">📱 Mobile</button><button class="chip" data-q="social">💬 Réseaux sociaux</button><button class="chip" data-q="presse">📰 Presse</button><button class="chip" data-q="search">🔎 Recherche</button><button class="chip" data-q="direct">↪️ Direct</button><button class="chip" data-q="geo">📍 Avec position</button>
   <span class="sp"></span><svg id="ld" class="ld-spin" hidden viewBox="0 0 24 24" width="16" height="16" aria-label="Chargement"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="#ff3d5e" stroke-width="3" stroke-linecap="round" stroke-dasharray="42" stroke-dashoffset="30"/></svg><span class="muted" id="upd"></span>
  </div>
  <div id="view"></div>
+ <div id="histBox" hidden><span id="histTxt"></span><button class="bt2" id="hist">Charger un jour de plus</button></div>
 </main></div>
 <script src="config.js"></script>
 <script src="vendor/supabase/supabase.js"></script>
@@ -194,64 +191,119 @@ var ST={range:+(localStorage.getItem("adm_rng")||30),q:{}},RAW={v:[],e:[],s:[],g
 var DAY24=864e5,lt=function(){return+(localStorage.getItem("adm_login_t")||0)},expired=function(){return!lt()||Date.now()-lt()>DAY24};
 var STO24={getItem:function(k){try{if(expired()){localStorage.removeItem(k);return null}return localStorage.getItem(k)}catch(e){return null}},setItem:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},removeItem:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 try{sessionStorage.length&&Object.keys(sessionStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))sessionStorage.removeItem(k)})}catch(e){}
-if(READY)sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{storage:STO24,persistSession:true,autoRefreshToken:true}});
+/* sécurité : la connexion ne vit que dans cette page. Recharger ou rouvrir l'admin redemande toujours le mot de passe.
+   Les anciennes connexions gardées 24 h sur l'appareil sont effacées. */
+try{[localStorage,sessionStorage].forEach(function(st){Object.keys(st).forEach(function(k){if(/^sb-.*auth-token/.test(k)||k==="adm_login_t")st.removeItem(k)})})}catch(e){}
+if(READY)sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
 setInterval(function(){if(sb&&lt()&&expired()){localStorage.removeItem("adm_login_t");sb.auth.signOut().then(function(){location.reload()})}},6e4);
 $("lf").addEventListener("submit",function(e){e.preventDefault();$("le").textContent="";
  if(!READY){$("login").hidden=true;$("wait").hidden=false;$("upd").textContent="Base non connectée";route();return}
  $("lb").disabled=true;$("lb").textContent="…";
- try{localStorage.setItem("adm_login_t",String(Date.now()))}catch(e){}sb.auth.signInWithPassword({email:C.ADMIN_EMAIL,password:$("pw").value}).then(function(r){if(r.error)try{localStorage.removeItem("adm_login_t")}catch(e){}$("lb").disabled=false;$("lb").textContent="Ouvrir";if(r.error){$("le").textContent=/invalid/i.test(r.error.message||"")?"Mot de passe incorrect.":"La base ne répond pas pour le moment. Réessayez dans quelques minutes.";$("pw").select();return}$("login").hidden=true;load()})});
-if(READY)sb.auth.getSession().then(function(r){if(r.data&&r.data.session){$("login").hidden=true;load()}else $("pw").focus()});else $("pw").focus();
-$("lo").onclick=function(){try{localStorage.removeItem("adm_login_t")}catch(e){}(sb?sb.auth.signOut():Promise.resolve()).then(function(){location.reload()})};
+ try{localStorage.setItem("adm_login_t",String(Date.now()))}catch(e){}sb.auth.signInWithPassword({email:C.ADMIN_EMAIL,password:$("pw").value}).then(function(r){if(r.error)try{localStorage.removeItem("adm_login_t")}catch(e){}$("lb").disabled=false;$("lb").textContent="Ouvrir";if(r.error){$("le").textContent=/invalid/i.test(r.error.message||"")?"Mot de passe incorrect.":"La base ne répond pas pour le moment. Réessayez dans quelques minutes.";$("pw").select();return}$("pw").value="";$("login").hidden=true;load()})});
+$("pw").focus();
+$("lo").onclick=function(){try{localStorage.removeItem("adm_login_t")}catch(e){}(sb?sb.auth.signOut():Promise.resolve()).catch(function(){}).then(function(){/* « Sortir » efface aussi le détail des visiteurs gardé sur cet appareil */return kvDo(function(o){o.delete(IDBKeyRange.bound("m|","r|~"))})}).then(function(){location.reload()})};
 $("rf").onclick=function(){load()};
 $("bg").onclick=function(){document.body.classList.toggle("nav")};$("scrim").onclick=function(){document.body.classList.remove("nav")};
 /* ===== filtres ===== */
 function fbarUI(){document.querySelectorAll("#rng button").forEach(function(b){b.classList.toggle("on",+b.dataset.v===ST.range)});document.querySelectorAll(".chip").forEach(function(b){b.classList.toggle("on",!!ST.q[b.dataset.q])})}
-document.querySelectorAll("#rng button").forEach(function(b){b.onclick=function(){ST.range=+b.dataset.v;localStorage.setItem("adm_rng",ST.range);build();route()}});
-document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var k=b.dataset.q;if(/social|presse|search|direct/.test(k)&&!ST.q[k])["social","presse","search","direct"].forEach(function(x){delete ST.q[x]});ST.q[k]?delete ST.q[k]:ST.q[k]=1;build();route()}});
+document.querySelectorAll("#rng button").forEach(function(b){b.onclick=function(){ST.range=+b.dataset.v;localStorage.setItem("adm_rng",ST.range);route.force=1;build();route();route.force=0}});
+document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var k=b.dataset.q;if(/social|presse|search|direct/.test(k)&&!ST.q[k])["social","presse","search","direct"].forEach(function(x){delete ST.q[x]});ST.q[k]?delete ST.q[k]:ST.q[k]=1;route.force=1;build();route();route.force=0}});
 /* ===== chargement ===== */
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="showSelf"){localStorage.setItem("adm_showself",e.target.checked?"1":"0");load()}});
 function selfMark(){try{localStorage.setItem("lk_admin","1");var c=JSON.parse(localStorage.getItem("lk_cid")||"null"),L=JSON.parse(localStorage.getItem("adm_self")||"[]");if(c&&c.id&&L.indexOf(c.id)<0){L.push(c.id);localStorage.setItem("adm_self",JSON.stringify(L))}}catch(e){}}
 function selfIds(){try{return localStorage.getItem("adm_showself")==="1"?[]:JSON.parse(localStorage.getItem("adm_self")||"[]")}catch(e){return[]}}
-/* Lecture légère : 1er passage = dernières 24 h ; ensuite uniquement les nouvelles lignes, via l'index created_at.
-   Jamais d'OFFSET, une seule requête à la fois. Tout est gardé sur l'appareil (IndexedDB), rien n'est relu deux fois.
-   L'historique complet se charge à la demande, par petits paquets, et reprend là où il s'était arrêté. */
-var CA={},TBL=["visits","events","geo_trail"],PG=1000,busy=false,hist=false,SUBS=[];
+/* Le téléphone ne garde que le détail récent (depuis minuit, 12 h au minimum) ; les totaux depuis le lancement sont comptés à part.
+   Lecture page par page via l'index created_at, une requête à la fois, enregistrée par morceaux sur l'appareil (IndexedDB). */
+var CA={},TBL=["visits","events","geo_trail"],PG=1000,busy=false,hist=false,SUBS=[],HD=0;
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-var idb=new Promise(function(ok){try{var q=indexedDB.open("adm_hub",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){ok(q.result)};q.onerror=q.onblocked=function(){ok(null)}}catch(e){ok(null)}});
+try{indexedDB.deleteDatabase("adm_hub");localStorage.removeItem("adm_cache_v1")}catch(e){}
+var idb=new Promise(function(ok){try{var q=indexedDB.open("adm_hub2",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){ok(q.result)};q.onerror=q.onblocked=function(){ok(null)}}catch(e){ok(null)}});
 function kvGet(k){return idb.then(function(d){return d?new Promise(function(ok){var q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}}):null})}
-function kvPut(k,v){return idb.then(function(d){return d?new Promise(function(ok){try{var t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=t.onerror=t.onabort=function(){ok()}}catch(e){ok()}}):null})}
-try{localStorage.removeItem("adm_cache_v1")}catch(e){}
-var caReady=Promise.all(TBL.map(function(t){return kvGet(t).then(function(c){if(c&&c.rows&&c.max&&c.min)CA[t]=c})}));
-/* ajoute des lignes sans doublon ; renvoie le nombre de lignes réellement nouvelles */
-function merge(c,rows){var seen={},n=0;c.rows.forEach(function(x){seen[x.id]=1});rows.forEach(function(x){if(!seen[x.id]){seen[x.id]=1;c.rows.push(x);n++}});if(n)c.rows.sort(function(a,b){return a.created_at<b.created_at?1:a.created_at>b.created_at?-1:0});return n}
-/* nouvelles lignes, de la plus ancienne à la plus récente : une coupure ne laisse jamais de trou */
-function fresh(t){if(!CA[t]){var d=new Date(Date.now()-DAY).toISOString();CA[t]={rows:[],max:d,min:d,done:false}}var c=CA[t];
- function pg(){return sb.from(t).select("*").gte("created_at",c.max).order("created_at",{ascending:true}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],n=merge(c,L);if(L.length)c.max=L[L.length-1].created_at;return L.length===PG&&n?pg():kvPut(t,c)})}
- return pg()}
-/* un paquet plus ancien */
-function older(t){var c=CA[t];return sb.from(t).select("*").lte("created_at",c.min).order("created_at",{ascending:false}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],n=merge(c,L);if(L.length)c.min=L[L.length-1].created_at;if(L.length<PG||!n)c.done=true;return kvPut(t,c)})}
-function histUI(txt){var b=$("hist"),all=TBL.every(function(t){return CA[t]&&CA[t].done});b.hidden=false;b.disabled=hist||all;b.textContent=hist?"Historique en cours…":all?"Historique complet chargé":"Charger tout l'historique";
- var m=TBL.map(function(t){return CA[t]?CA[t].min:""}).sort().pop();$("histTxt").textContent=txt||(all?"Toutes les données depuis le lancement sont affichées.":m?"Détail affiché depuis le "+new Date(m).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+". L'historique plus ancien est intact dans la base.":"")}
-function loadHist(){if(hist||busy)return;hist=true;histUI();
- var q=TBL.slice();
- function step(){while(q.length&&CA[q[0]].done)q.shift();if(!q.length)return;return older(q[0]).then(function(){histUI("Lignes chargées : "+fmt(TBL.reduce(function(a,t){return a+CA[t].rows.length},0)));return wait(1200)}).then(step)}
- step().then(function(){hist=false;histUI();show()},function(e){hist=false;show();histUI("Interrompu ("+(e.message||e)+"). Ce qui est chargé est gardé, relancez plus tard.")})}
+function kvDo(f){return idb.then(function(d){return d?new Promise(function(ok){try{var t=d.transaction("kv","readwrite");f(t.objectStore("kv"));t.oncomplete=t.onerror=t.onabort=function(){ok()}}catch(e){ok()}}):null})}
+function kvPut(k,v){return kvDo(function(o){o.put(v,k)})}
+function kvChunks(t){return idb.then(function(d){return d?new Promise(function(ok){var q=d.transaction("kv").objectStore("kv").getAll(IDBKeyRange.bound("r|"+t+"|","r|"+t+"|~"));q.onsuccess=function(){ok(q.result||[])};q.onerror=function(){ok([])}}):[]})}
+/* début du détail gardé ; les points GPS, peu nombreux, sont gardés en entier */
+function from(t){if(t==="geo_trail")return 0;return Math.min(new Date().setHours(0,0,0,0),Date.now()-DAY/2)-HD*DAY}
+function ms(x){return x._t||(x._t=Date.parse(x.created_at))}
+/* oublie ce qui est plus vieux que le début du détail (tout reste dans la base) */
+function prune(t){var c=CA[t],m=from(t);if(!c||!m||Date.parse(c.min)>=m)return;var iso=new Date(m).toISOString();if(Date.parse(c.max)<m)delete CA[t];else{c.rows=c.rows.filter(function(x){return ms(x)>=m});c.min=iso}
+ kvDo(function(o){o.delete(IDBKeyRange.bound("r|"+t+"|","r|"+t+"|"+iso));if(CA[t])o.put({max:c.max,min:c.min,done:c.done},"m|"+t);else o.delete("m|"+t)})}
+var caReady=Promise.all(TBL.map(function(t){return kvGet("m|"+t).then(function(m){return m?kvChunks(t).then(function(L){var R=[];for(var i=L.length-1;i>=0;i--)for(var j=0;j<L[i].length;j++)R.push(L[i][j]);CA[t]={rows:R,max:m.max,min:m.min,done:m.done};prune(t)}):null})}));
+/* range une page reçue (triée du plus récent au plus ancien) en tête ou en queue, sans doublon, et n'enregistre que cette page */
+function put(t,L,head){var c=CA[t],near=head?c.rows.slice(0,200):c.rows.slice(-200),ids={};near.forEach(function(x){ids[x.id]=1});var N=L.filter(function(x){return!ids[x.id]});c.rows=head?N.concat(c.rows):c.rows.concat(N);
+ return kvDo(function(o){if(N.length)o.put(N,"r|"+t+"|"+N[0].created_at+"|"+N[0].id);o.put({max:c.max,min:c.min,done:c.done},"m|"+t)}).then(function(){return N.length})}
+function pageQ(t){return sb.from(t).select("*")}
+function fresh(t){prune(t);var c=CA[t],lo=from(t),iso=new Date(lo).toISOString();
+ function up(){return pageQ(t).gte("created_at",c.max).order("created_at",{ascending:true}).limit(PG).then(function(r){if(r.error)throw r.error;var L=(r.data||[]).reverse(),full=L.length===PG;if(L.length)c.max=L[0].created_at;return put(t,L,true).then(function(n){return full&&n?up():null})})}
+ function first(){return pageQ(t).gte("created_at",iso).order("created_at",{ascending:false}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],full=L.length===PG;c=CA[t]={rows:[],max:L.length?L[0].created_at:new Date(Date.now()-6e4).toISOString(),min:full?L[L.length-1].created_at:iso,done:!full&&!lo};return put(t,L,true)})}
+ return(c?up():first()).then(function(){return back(t)})}
+/* complète vers le passé jusqu'au début du détail */
+function back(t){var c=CA[t],lo=from(t),iso=new Date(lo).toISOString();if(c.done||Date.parse(c.min)<=lo)return Promise.resolve();
+ return pageQ(t).gte("created_at",iso).lte("created_at",c.min).order("created_at",{ascending:false}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],full=L.length===PG;if(full)c.min=L[L.length-1].created_at;else{c.min=iso;if(!lo)c.done=true}
+  return put(t,L,false).then(function(n){histUI();return full&&n?wait(120).then(function(){return back(t)}):null})})}
+function histUI(txt){var b=$("hist"),m=["visits","events"].map(function(t){return CA[t]?CA[t].min:""}).sort().pop();histShow();b.disabled=hist;b.textContent=hist?"Chargement…":"Charger un jour de plus";
+ $("histTxt").textContent=txt||(m?"Les totaux couvrent tout depuis le lancement. Le détail de chaque visiteur est chargé depuis le "+new Date(m).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+".":"")}
+function histShow(){var h=(location.hash||"#home").slice(1);$("histBox").hidden=!(h==="home"||h==="visits")||!CA.visits}
+function loadHist(){if(hist||busy)return;hist=true;HD++;histUI();
+ back("visits").then(function(){return back("events")}).then(function(){hist=false;histUI();show()},function(e){hist=false;show();histUI("Interrompu ("+(e.message||e)+"). Ce qui est chargé est gardé, relancez plus tard.")})}
 $("hist").onclick=loadHist;
-/* totaux exacts depuis le lancement : comptés par la base, une requête à la fois, au plus toutes les 30 min */
-function totals(force){var K="adm_totals",o=null;try{o=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
- function draw(o,note){$("wkstats").hidden=false;$("wkstatsBody").innerHTML=[["Visites","visits"],["Points GPS","geo_trail"],["Abonnés","subscribers"],["Témoignages","testimonies"]].map(function(p){return"<div><small>"+p[0]+"</small><b>"+(o.v[p[1]]==null?"—":fmt(o.v[p[1]]))+"</b></div>"}).join("");$("wkstatsUpd").textContent=(o.t?"Compté le "+new Date(o.t).toLocaleString("fr-FR"):"")+(note||"")}
- if(o)draw(o);if(o&&!force&&Date.now()-o.t<18e5)return Promise.resolve();
- var v={},p=Promise.resolve(),bad=0;["visits","geo_trail","subscribers","testimonies"].forEach(function(t){p=p.then(function(){var q=sb.from(t).select("id",{count:"exact",head:true});if(t==="testimonies")q=q.eq("is_deleted",false);return q.then(function(r){if(r.error||r.count==null){bad++;v[t]=o&&o.v[t]!=null?o.v[t]:null}else v[t]=r.count})})});
- return p.then(function(){if(bad===4){draw(o||{v:{}}," · comptage indisponible pour le moment");return}o={t:Date.now(),v:v};try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}draw(o,bad?" · un ou plusieurs comptages n'ont pas abouti":"")},function(){draw(o||{v:{}}," · comptage indisponible pour le moment")})}
-function show(){var V=CA.visits?CA.visits.rows:[],E=CA.events?CA.events.rows:[],G=CA.geo_trail?CA.geo_trail.rows:[],TS={},SI=selfIds();
+/* total exact des visites depuis le lancement : compté par la base, au plus toutes les 30 min, puis tenu à jour par uniques() */
+var TV=0,TVt=0;try{var _o=JSON.parse(localStorage.getItem("adm_totals")||"null");if(_o&&_o.v&&_o.v.visits){TV=_o.v.visits;TVt=_o.t}}catch(e){}
+function totals(){if(U.done||(TV&&Date.now()-TVt<18e5))return Promise.resolve();return sb.from("visits").select("id",{count:"exact",head:true}).then(function(r){if(r.error||r.count==null)return;TV=r.count;TVt=Date.now();try{localStorage.setItem("adm_totals",JSON.stringify({t:TVt,v:{visits:TV}}))}catch(e){}},function(){})}
+/* abonnés : la base renvoie 1000 lignes au plus par requête, on lit donc page par page */
+function subsAll(){var out=[];function pg(){var q=sb.from("subscribers").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(out.length,out.length+PG-1);return q.then(function(r){if(r.error)return r;out=out.concat(r.data||[]);return(r.data||[]).length===PG?pg():{data:out,error:null}})}return pg()}
+/* Vrai nombre de visiteurs uniques depuis le lancement : on relit toutes les visites depuis la toute première,
+   avec 4 colonnes seulement, une page à la fois. Le résultat est gardé sur l'appareil : ensuite seules les nouvelles sont lues. */
+var U={cur:null,read:0,done:false,k:{},d:{}},uRun=false,uErr="";
+function dayOf(t){var d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()}
+var uReady=kvGet("uniq2").then(function(c){if(c&&c.k&&c.cur)U=c});
+var UM={};function uCount(range){var ky=range+"|"+U.cur+"|"+minDay(range)+"|"+selfIds().length;return UM[ky]!=null?UM[ky]:(UM={},UM[ky]=uCount0(range))}
+var UD0=null,UDk="";function uDaily(){if(UDk!==U.cur){UDk=U.cur;UD0={};for(var k in U.k){var a=U.k[k];for(var i=0;i<a.length;i++)UD0[a[i]]=(UD0[a[i]]||0)+1}}return UD0}
+function uCount0(range){var n=0,ks=Object.keys(U.k),SI=selfIds(),min=0;if(range){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(range-1));min=dayOf(d)}
+ ks.forEach(function(k){if(SI.indexOf(k)>-1)return;var L=U.k[k];if(!min||L[L.length-1]>=min)n++});return n}
+function uniqTxt(){return U.done?fmt(uCount(0)):"calcul des"}
+function minDay(range){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(range-1));return range?dayOf(d):0}
+/* visites de la période ; null tant qu'on ne peut pas donner un vrai chiffre */
+function vCount(range){var ds=Object.keys(U.d).map(Number),m=minDay(range);if(U.done)return ds.reduce(function(a,d){return a+(d>=m?U.d[d]:0)},0);return TV&&(!range||(ds.length&&Math.min.apply(null,ds)>=m))?TV:null}
+function days14(){var o=[];for(var i=13;i>=0;i--){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);o.push(dayOf(d))}return o}
+function uPct(){return TV?Math.min(99,Math.round(U.read/TV*100)):0}
+function uDraw(){var s=$("uSub");if(!s||U.done)return;s.textContent=uErr?"comptage en pause, reprise auto":"comptage "+uPct()+" %";var b=$("uBar");if(b)b.style.width=Math.max(3,uPct())+"%"}
+function uniques(){if(uRun)return Promise.resolve();uRun=true;uErr="";var first=!U.done,n=0;
+ function pg(){var q=sb.from("visits").select("created_at,session_id,client_id,utm_source").order("created_at",{ascending:true}).limit(PG);if(U.cur)q=q.gt("created_at",U.cur);
+  return q.then(function(r){if(r.error)throw r.error;var L=r.data||[];L.forEach(function(x){var dd=dayOf(x.created_at);U.d[dd]=(U.d[dd]||0)+1;if(x.utm_source==="test_e2e"||x.utm_source==="realtime_test")return;var k=x.client_id||x.session_id,d=dayOf(x.created_at),a=U.k[k]||(U.k[k]=[]);if(a[a.length-1]!==d)a.push(d)});
+   U.read+=L.length;if(L.length)U.cur=L[L.length-1].created_at;n++;
+   if(L.length<PG){U.done=true;return kvPut("uniq2",U)}
+   if(n===1&&(!location.hash||location.hash==="#home"))route();uDraw();return(n%10?Promise.resolve():kvPut("uniq2",U)).then(function(){return wait(400)}).then(pg)})}
+ return uReady.then(function(){uDraw();return pg()}).then(function(){uRun=false;if(first||location.hash===""||location.hash==="#home")route()},function(e){uRun=false;uErr=e.message||String(e);uDraw();return kvPut("uniq2",U)})}
+/* Même technique pour les actions : qui a regardé les caméras, utilisé la carte… chaque jour depuis le lancement.
+   Seules les lignes utiles sont lues (4 colonnes), avec une pause entre deux pages pour ménager la base. */
+var X={cur:null,done:false,k:{}},xRun=false,xErr="",XT={camera_engaged:"cam",map_engaged:"map",wizard_open:"wz",wizard_step:"wz",wizard_send:"sent",section_view:"abel",call_click:"call"};
+var xReady=kvGet("act1").then(function(c){if(c&&c.k&&c.cur)X=c});
+function actions(){if(xRun||!U.done)return Promise.resolve();xRun=true;xErr="";var first=!X.done,n=0;
+ function pg(){var q=sb.from("events").select("created_at,session_id,client_id,type").or("type.in.(camera_engaged,map_engaged,wizard_open,wizard_step,wizard_send,call_click),and(type.eq.section_view,target.eq.abel)").order("created_at",{ascending:true}).limit(PG);if(X.cur)q=q.gt("created_at",X.cur);
+  return q.then(function(r){if(r.error)throw r.error;var L=r.data||[];L.forEach(function(x){var m=XT[x.type],k=x.client_id||x.session_id;if(!m||!k)return;var o=X.k[k]||(X.k[k]={}),a=o[m]||(o[m]=[]),d=dayOf(x.created_at);if(a[a.length-1]!==d)a.push(d)});
+   if(L.length)X.cur=L[L.length-1].created_at;n++;if(L.length<PG){X.done=true;return L.length?kvPut("act1",X):null}xDraw();return(n%10?Promise.resolve():kvPut("act1",X)).then(function(){return wait(600)}).then(pg)})}
+ return xReady.then(pg).then(function(){xRun=false;if(first&&atHome())route()},function(e){xRun=false;xErr=e.message||String(e);return kvPut("act1",X)})}
+function atHome(){return!location.hash||location.hash==="#home"}
+function xPct(){var ds=Object.keys(U.d).sort();if(!ds.length||!X.cur)return 1;var d=ds[0],t0=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)).getTime();return Math.max(1,Math.min(99,Math.round((Date.parse(X.cur)-t0)/(Date.now()-t0)*100)))}
+function xDraw(){document.querySelectorAll(".xsub").forEach(function(e){e.textContent=xErr?"comptage en pause, reprise auto":"comptage "+xPct()+" %"})}
+/* résumé par mesure : nombre de personnes sur la période + courbe des jours */
+var XM={};function xSum(range){var ky=range+"|"+X.cur+"|"+minDay(range)+"|"+selfIds().length;if(XM.k!==ky)XM={k:ky,v:XM.k&&XM.a===X.cur&&XM.r===range?XM.v:xSum0(range),a:X.cur,r:range};return XM.v}
+function xSum0(range){var min=minDay(range),SI=selfIds(),n={},d={};Object.keys(X.k).forEach(function(k){if(SI.indexOf(k)>-1)return;var o=X.k[k],eng={};for(var m in o){var a=o[m];if(a[a.length-1]>=min)n[m]=(n[m]||0)+1;var dm=d[m]||(d[m]={});for(var i=0;i<a.length;i++){dm[a[i]]=(dm[a[i]]||0)+1;if(m==="cam"||m==="map"||m==="wz")eng[a[i]]=1}}var de=d.eng||(d.eng={});for(var q in eng)de[q]=(de[q]||0)+1});return{n:n,d:d}}
+function gSum(range){var min=minDay(range),R=RAW.g,all={},d={};R.forEach(function(x){var k=KEY(x),y=dayOf(ms(x));if(y>=min)all[k]=1;(d[y]||(d[y]={}))[k]=1});var o={};for(var y in d)o[y]=Object.keys(d[y]).length;return{n:Object.keys(all).length,d:o}}
+/* le détail (caméras, carte, formulaire…) ne couvre-t-il que la fin de l'historique ? */
+function partial(){var m=["visits","events"].map(function(t){return CA[t]&&!CA[t].done?Date.parse(CA[t].min):0}).sort(function(a,b){return b-a})[0];if(!m)return 0;var need=ST.range===1?new Date().setHours(0,0,0,0):ST.range?Date.now()-ST.range*DAY:0;return m>need+6e4?m:0}
+var SX=null,SXs=null;function bySid(k){if(SXs!==SESS){SXs=SESS;SX={};for(var i in SESS)for(var j in SESS[i].sids)SX[j]=SESS[i]}return SX[k]||null}
+var lastShow=0;
+function show(){lastShow=Date.now();var V=CA.visits?CA.visits.rows:[],E=CA.events?CA.events.rows:[],G=CA.geo_trail?CA.geo_trail.rows:[],TS={},SI=selfIds();
  V.forEach(function(x){if(x.utm_source==="test_e2e"||x.utm_source==="realtime_test"||(x.client_id&&SI.indexOf(x.client_id)>-1))TS[x.session_id]=1});
  var nt=function(L){return L.filter(function(x){return!TS[x.session_id]&&!(x.client_id&&SI.indexOf(x.client_id)>-1)})};
  RAW={v:nt(V),e:nt(E),s:SUBS,g:nt(G)};build();route()}
 function load(){if(!READY||busy||hist)return;busy=true;selfMark();$("upd").textContent="Chargement…";$("ld").removeAttribute("hidden");
  caReady.then(function(){return sb.from("admins").select("email")}).then(function(r){if(r.error)throw r.error;var ok=!!(r.data||[]).length;$("wait").hidden=ok;if(!ok)$("wait").textContent="Connecté, mais ce compte n'est pas encore dans la liste des administrateurs (table admins) : rien n'est lisible.";
-  return fresh("visits")}).then(function(){return fresh("events")}).then(function(){return fresh("geo_trail")})
- .then(function(){return sb.from("subscribers").select("*").order("created_at",{ascending:false}).limit(1000)}).then(function(r){if(r.error)throw r.error;SUBS=r.data||[];
-  show();histUI();$("upd").textContent="À jour · "+new Date().toLocaleTimeString("fr-FR");live();return totals()})
+  return uReady.then(totals)}).then(subsAll).then(function(r){if(r.error)throw r.error;SUBS=r.data||[];if(!CA.visits||!CA.visits.rows.length){build();if(!location.hash||location.hash==="#home")route()}else show();
+  return fresh("visits")}).then(function(){show();return fresh("events")}).then(function(){return fresh("geo_trail")})
+ .then(function(){show();histUI();$("upd").textContent="À jour · "+new Date().toLocaleTimeString("fr-FR");live();busy=false;$("ld").setAttribute("hidden","");return uniques()}).then(function(){return xReady}).then(actions)
  .catch(function(err){$("wait").hidden=false;$("wait").textContent="La base ne répond pas : "+(err.message||err)+". Nouvel essai automatique dans 5 minutes.";$("upd").textContent="Erreur";if(TBL.some(function(t){return CA[t]&&CA[t].rows.length}))show();every()})
  .then(function(){busy=false;$("ld").setAttribute("hidden","")})}
 var tick=false;function every(){if(tick)return;tick=true;setInterval(liveN,15000);setInterval(function(){if(!document.hidden)load()},300000)}
@@ -262,29 +314,39 @@ var SE={google:"search",bing:"search",qwant:"search",duckduckgo:"search",ecosia:
 var SRC={search:"Moteur de recherche",social:"Réseaux et messageries",presse:"Presse",direct:"Accès direct",utm:"Campagne (UTM)",autre:"Autres sites"};
 function srcOf(v){var h=(v.referrer||"").toLowerCase();if(!h)return v.utm_source?"utm":"direct";for(var k in SE)if(h.indexOf(k)>-1)return SE[k];return"autre"}
 var CID={};function KEY(x){return x.client_id||CID[x.session_id]||x.session_id}
+function finish(o){o.v.reverse();o.e.reverse();o.g.sort(function(a,b){return ms(a)-ms(b)});var ts={},f=o.v[0]||{},a=Infinity,b=0,gone=false;
+  o.v.forEach(function(x){var t=ms(x);if(t<a)a=t;if(t>=b){b=t;gone=false}});
+  o.e.forEach(function(x){var t=ms(x);ts[x.type]=1;if(x.type==="section_view"&&x.target==="abel")o.abel=1;if(t<a)a=t;if(t>=b){b=t;gone=x.type==="page_leave"||x.type==="camera_view_duration"}});
+  if(!b)(o.g.length?o.g:o.s).forEach(function(x){var t=ms(x);if(t<a)a=t;if(t>b)b=t});
+  o.first=f;o.start=a;o.end=b;o.gone=gone;
+  o.src=o.v.length?srcOf(f):"direct";o.device=f.device;o.os=f.os;o.browser=f.browser;o.country=f.country;o.lang=f.lang;o.landing=f.page;
+  var lv=o.e.filter(function(x){return x.type==="page_leave"});o.exit=lv.length?lv[lv.length-1].target:(o.v[o.v.length-1]||{}).page;o.dur=lv.reduce(function(a,x){return a+((x.meta&&x.meta.seconds)||0)},0)||Math.round((o.end-o.start)/1000);
+  function has(t){return!!ts[t]}o.call=has("call_click");
+  o.cam=has("camera_engaged");o.map=has("map_engaged");o.wz=has("wizard_open")||has("wizard_step");o.sent=has("wizard_send");o.sub=o.s.length>0;o.geo=o.g.length>0;o.pages=o.v.length;o.nsess=Object.keys(o.sids).length||1;o.last=o.v[o.v.length-1]||f;
+  var P={section_view:1,page_leave:1,camera_view_start:1,camera_view_duration:1,geo_consent:1};o.bounce=o.v.length<=1&&!o.e.some(function(x){return!P[x.type]})}
+/* fiche complète d'un visiteur : tout son historique, demandé à la base au moment où on l'ouvre (index client_id) */
+var FULL={};
+function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<12e4)return Promise.resolve(h.o);
+ var q=function(t){return sb.from(t).select("*").eq("client_id",id).order("created_at",{ascending:false}).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]})};
+ return q("visits").then(function(v){return q("events").then(function(e){if(!v.length&&!e.length)return null;var o={sid:id,v:v,e:e,s:[],g:[],sids:{}};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
+  o.s=RAW.s.filter(function(x){return x.client_id===id||o.sids[x.session_id]});o.g=RAW.g.filter(function(x){return x.client_id===id||o.sids[x.session_id]});finish(o);FULL[id]={t:Date.now(),o:o};return o})})}
 function mkSess(){var S={};CID={};RAW.v.forEach(function(x){if(x.client_id&&x.session_id)CID[x.session_id]=x.client_id});
  function g(x){var id=KEY(x),o=S[id]||(S[id]={sid:id,v:[],e:[],s:[],g:[],sids:{}});if(x.session_id)o.sids[x.session_id]=1;return o}
  RAW.v.forEach(function(x){if(x.session_id)g(x).v.push(x)});RAW.e.forEach(function(x){if(x.session_id)g(x).e.push(x)});RAW.s.forEach(function(x){if(x.session_id)g(x).s.push(x)});RAW.g.forEach(function(x){if(x.session_id)g(x).g.push(x)});
- Object.keys(S).forEach(function(k){var o=S[k],by=function(a,b){return Date.parse(a.created_at)-Date.parse(b.created_at)};o.v.sort(by);o.e.sort(by);
-  var f=o.v[0]||{},times=o.v.concat(o.e).map(function(x){return Date.parse(x.created_at)});o.first=f;o.start=Math.min.apply(null,times);o.end=Math.max.apply(null,times);
-  o.src=o.v.length?srcOf(f):"direct";o.device=f.device;o.os=f.os;o.browser=f.browser;o.country=f.country;o.lang=f.lang;o.landing=f.page;
-  var lv=o.e.filter(function(x){return x.type==="page_leave"});o.exit=lv.length?lv[lv.length-1].target:(o.v[o.v.length-1]||{}).page;o.dur=lv.reduce(function(a,x){return a+((x.meta&&x.meta.seconds)||0)},0)||Math.round((o.end-o.start)/1000);
-  function has(t){return o.e.some(function(x){return x.type===t})}
-  o.cam=has("camera_engaged");o.map=has("map_engaged");o.wz=has("wizard_open")||has("wizard_step");o.sent=has("wizard_send");o.sub=o.s.length>0;o.geo=o.g.length>0;o.pages=o.v.length;o.nsess=Object.keys(o.sids).length||1;o.last=o.v[o.v.length-1]||f;
-  var P={section_view:1,page_leave:1,camera_view_start:1,camera_view_duration:1,geo_consent:1};o.bounce=o.v.length<=1&&!o.e.some(function(x){return!P[x.type]})});
+ for(var k in S)finish(S[k]);
  return S}
 function inRange(t){if(!ST.range)return true;if(ST.range===1){var d=new Date();d.setHours(0,0,0,0);return t>=d.getTime()}return t>=Date.now()-ST.range*DAY}
 function passQ(o){var q=ST.q;if(q.mobile&&o.device!=="mobile")return false;if(q.geo&&!o.geo)return false;if(q.social&&o.src!=="social")return false;if(q.presse&&o.src!=="presse")return false;if(q.search&&o.src!=="search")return false;if(q.direct&&o.src!=="direct")return false;return true}
-function build(){fbarUI();SESS=mkSess();LIST=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return inRange(o.start)&&passQ(o)}).sort(function(a,b){return b.start-a.start});
+function build(){fbarUI();SESS=mkSess();LIST=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return(o.v.length||o.e.length||o.g.length)&&inRange(o.end)&&passQ(o)}).sort(function(a,b){return b.start-a.start});
  var ids={};LIST.forEach(function(o){Object.keys(o.sids).forEach(function(k){ids[k]=1})});ST.ids=ids;
- var c=function(f){return LIST.filter(f).length};$("nV").textContent=fmt(LIST.length);$("nC").textContent=fmt(c(function(o){return o.cam}));$("nM").textContent=fmt(c(function(o){return o.map}));$("nW").textContent=fmt(c(function(o){return o.sent}));$("nS").textContent=fmt(RAW.s.length);$("nG").textContent=fmt(c(function(o){return o.geo}));$("nE").textContent=fmt(EV().length)}
+ var c=function(f){return LIST.filter(f).length};var LV=LIST.filter(function(o){return o.v.length||o.e.length});$("nV").textContent=fmt(LV.length);$("nC").textContent=fmt(c(function(o){return o.cam}));$("nW").textContent=fmt(c(function(o){return o.sent}));$("nS").textContent=fmt(RAW.s.length);$("nG").textContent=fmt(c(function(o){return o.geo}));$("nE").textContent=fmt(EV().length)}
 function EV(){return RAW.e.filter(function(x){return ST.ids[x.session_id]})}
 /* comparaison avec la période précédente de même durée */
 function prevCount(f){var span=ST.range===1?DAY:ST.range*DAY;if(!ST.range)return null;var now=Date.now(),a=ST.range===1?new Date().setHours(0,0,0,0)-DAY:now-2*span,b=ST.range===1?a+DAY:now-span;return Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=a&&o.start<b&&passQ(o)&&(!f||f(o))}).length}
-function spark(f){var n=14,now=new Date();now.setHours(0,0,0,0);var T=now.getTime(),pts=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;pts.push(Object.keys(SESS).filter(function(k){var o=SESS[k];return o.start>=d&&o.start<d+DAY&&passQ(o)&&(!f||f(o))}).length)}
+function spark(f){var n=14,pts=Array.isArray(f)?f:null;if(!pts){pts=[];for(var i=0;i<n;i++)pts.push(0);var ix={};days14().forEach(function(d,i){ix[d]=i});Object.keys(SESS).forEach(function(k){var o=SESS[k];if(o.start<Date.now()-15*DAY||!passQ(o)||(f&&!f(o)))return;var i=ix[dayOf(o.start)];if(i!=null)pts[i]++})}
  var mx=Math.max.apply(null,pts)||1,w=100,h=30,p=pts.map(function(v,i){return(i/(n-1)*w).toFixed(1)+","+(h-2-v/mx*(h-4)).toFixed(1)}).join(" ");
  return'<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,30 '+p+' 100,30" fill="rgba(255,31,61,.12)" stroke="none"/><polyline points="'+p+'" fill="none" stroke="#ff3d5e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'}
-function tile(href,label,val,sub,f){return'<a class="tile gl" href="'+href+'"><h3>'+label+"</h3><b>"+val+"</b><small>"+sub+"</small>"+spark(f)+"</a>"}
+function tile(href,label,val,sub,f){return'<a class="tile gl" href="'+href+'"><h3>'+label+"</h3><b>"+val+"</b><small>"+sub+"</small>"+(f===0?"":spark(f))+"</a>"}
 function bars(rows,total,max,unit){if(!rows.length)return'<p class="empty">Pas encore de données.</p>';var top=rows.slice(0,max||10),mx=Math.max.apply(null,top.map(function(r){return r[1]}))||1;
  return'<div class="bars">'+top.map(function(r){return'<div class="bar"><span title="'+esc(r[0])+'">'+esc(r[0])+"</span><em>"+(unit?r[1]+unit:fmt(r[1]))+(total?" · "+pcs(r[1],total):"")+'</em><i style="--w:'+Math.max(2,r[1]/mx*100)+'%"></i></div>'}).join("")+"</div>"}
 function cnt(arr,key){var m={};arr.forEach(function(x){var k=typeof key==="function"?key(x):x[key];if(k==null||k==="")k="(inconnu)";m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
@@ -292,7 +354,7 @@ function badges(o){return(o.cam?'<span class="bd c">📹 caméras</span>':"")+(o
 var DEV={mobile:"📱 Mobile",tablette:"📲 Tablette",ordinateur:"💻 Ordinateur"};
 /* ===== tableau générique : tri, pages, clic, CSV ===== */
 function table(id,cols,rows,opt){opt=opt||{};var sk=opt.sort||0,asc=false,pg=0,PS=50,box=$(id);
- function draw(){var c=cols[sk],r=rows.slice().sort(function(a,b){var x=c.k(a),y=c.k(b);return(x>y?1:x<y?-1:0)*(asc?1:-1)}),n=Math.max(1,Math.ceil(r.length/PS));pg=Math.min(pg,n-1);
+ function draw(){var c=cols[sk],od=!asc;for(var i=1;od&&i<rows.length;i++)if(c.k(rows[i-1])<c.k(rows[i]))od=false;var r=od?rows:rows.slice().sort(function(a,b){var x=c.k(a),y=c.k(b);return(x>y?1:x<y?-1:0)*(asc?1:-1)}),n=Math.max(1,Math.ceil(r.length/PS));pg=Math.min(pg,n-1);
   box.innerHTML='<div class="tw"><table><thead><tr>'+cols.map(function(c,i){return'<th data-i="'+i+'" class="'+(i===sk?"s"+(asc?" asc":""):"")+'">'+c.h+"</th>"}).join("")+"</tr></thead><tbody>"+(r.slice(pg*PS,pg*PS+PS).map(function(x,j){return'<tr data-j="'+(pg*PS+j)+'">'+cols.map(function(c){return"<td"+(c.w?' class="w"':"")+">"+c.v(x)+"</td>"}).join("")+"</tr>"}).join("")||'<tr><td colspan="'+cols.length+'" class="empty">Aucune donnée sur cette période.</td></tr>')+'</tbody></table></div><div class="pg"><span>'+fmt(r.length)+" ligne(s)</span><button class=\"bt2\" data-p=\"-1\">Précédent</button><span>"+(pg+1)+" / "+n+'</span><button class="bt2" data-p="1">Suivant</button></div>';
   box.querySelectorAll("th").forEach(function(th){th.onclick=function(){var i=+th.dataset.i;if(i===sk)asc=!asc;else{sk=i;asc=false}draw()}});
   box.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){pg=Math.max(0,pg+ +b.dataset.p);draw()}});
@@ -310,12 +372,30 @@ var VCOLS=[{h:"Arrivée",k:function(o){return o.start},v:function(o){return dt(o
  {h:"Actions",k:function(o){return(o.cam?8:0)+(o.map?4:0)+(o.wz?2:0)+(o.sub?1:0)},v:badges,c:function(o){return[o.cam&&"caméras",o.map&&"carte",o.wz&&"formulaire",o.sent&&"envoyé",o.sub&&"abonné",o.geo&&"position"].filter(Boolean).join(", ")},w:1}];
 /* ===== pages ===== */
 var R={};
-R.home=function(){var N=LIST.length,f=function(k){return function(o){return o[k]}},c=function(k){return LIST.filter(f(k)).length};
- var p=function(k){var x=prevCount(k?f(k):null);return x==null?"":" "+evo(k?c(k):N,x)};
- V.innerHTML='<div class="tiles">'+tile("#visits","Visiteurs",fmt(N),"période choisie"+p())+tile("#cameras","Caméras regardées",fmt(c("cam")),pcs(c("cam"),N)+p("cam"),f("cam"))+tile("#map","Carte utilisée",fmt(c("map")),pcs(c("map"),N)+p("map"),f("map"))+tile("#wizard","Formulaire ouvert",fmt(c("wz")),pcs(c("wz"),N)+p("wz"),f("wz"))+tile("#wizard","Témoignages envoyés",fmt(c("sent")),pcs(c("sent"),N)+p("sent"),f("sent"))+tile("#subs","Abonnés",fmt(c("sub")),pcs(c("sub"),N)+p("sub"),f("sub"))+tile("#geo","Positions partagées",fmt(c("geo")),pcs(c("geo"),N)+p("geo"),f("geo"))+"</div>"
- +'<div class="grid2"><div class="card gl"><h3>Engagement réel</h3>'+bars([["Ont regardé les caméras",c("cam")],["Ont utilisé la carte",c("map")],["Ont ouvert le formulaire",c("wz")],["Ont envoyé un témoignage",c("sent")],["Se sont abonnés",c("sub")],["Ont vu la section Abel David",LIST.filter(function(o){return o.e.some(function(x){return x.type==="section_view"&&x.target==="abel"})}).length],["Ont appuyé sur un numéro",LIST.filter(function(o){return o.e.some(function(x){return x.type==="call_click"})}).length],["Sont partis sans rien faire (rebond)",LIST.filter(function(o){return o.bounce}).length]],N)+'</div><div class="card gl"><h3>Visiteurs par jour</h3><div class="ch"><canvas id="cDay"></canvas></div></div></div>'
+R.home=function(){var HL=LIST.filter(function(o){return o.v.length||o.e.length}),N=HL.length,f=function(k){return function(o){return o[k]}},c=function(k){return HL.filter(f(k)).length};
+ var P=partial(),EV=!!CA.geo_trail,W=P?new Date(P).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"",noQ=!Object.keys(ST.q).length;
+ var p=function(k){if(P)return"";var x=prevCount(k?f(k):null);return x==null?"":" "+evo(k?c(k):N,x)};
+ var per=ST.range===1?"aujourd'hui":ST.range===7?"7 derniers jours":ST.range===30?"30 derniers jours":"depuis le lancement",D=days14(),vis=vCount(ST.range),
+  inP=function(L){return L.filter(function(x){return inRange(Date.parse(x.created_at))}).length},daily=function(L){var m={};L.forEach(function(x){var d=dayOf(x.created_at);m[d]=(m[d]||0)+1});return D.map(function(d){return m[d]||0})},
+  ud=null,TM=window.ADM&&ADM.tm?ADM.tm():[];
+ if(U.done)ud=uDaily();
+ /* chiffres complets depuis le lancement si aucun filtre n'est actif ; sinon détail chargé, avec sa date */
+ var xs=noQ&&X.done?xSum(ST.range):null,gs=noQ&&CA.geo_trail&&CA.geo_trail.done?gSum(ST.range):null,UN=U.done?uCount(ST.range):0,cv=function(m){return D.map(function(d){return m&&m[d]||0})};
+ var det=function(href,label,k){if(noQ&&k==="geo")return gs?tile(href,label,fmt(gs.n),UN?pcs(gs.n,UN):per,cv(gs.d)):tile(href,label,"…","chargement",0);
+  if(noQ&&k!=="geo"&&k!=="sent")return xs?tile(href,label,fmt(xs.n[k]||0),UN?pcs(xs.n[k]||0,UN):per,cv(xs.d[k])):'<a class="tile gl" href="'+href+'"><h3>'+label+'</h3><b>…</b><small class="xsub">'+(U.done?"comptage "+xPct()+" %":"en attente")+"</small></a>";
+  return EV?tile(href,label,fmt(c(k)),P?"depuis le "+W:pcs(c(k),N)+p(k),P?0:f(k)):tile(href,label,"…","chargement",0)};
+ var eng=xs?[["Ont regardé les caméras",xs.n.cam||0],["Ont utilisé la carte",xs.n.map||0],["Ont ouvert le formulaire",xs.n.wz||0],["Ont envoyé un témoignage",xs.n.sent||0],["Se sont abonnés",inP(RAW.s)],["Ont vu la section Abel David",xs.n.abel||0],["Ont appuyé sur un numéro",xs.n.call||0]]:[["Ont regardé les caméras",c("cam")],["Ont utilisé la carte",c("map")],["Ont ouvert le formulaire",c("wz")],["Ont envoyé un témoignage",c("sent")],["Se sont abonnés",c("sub")],["Ont vu la section Abel David",c("abel")],["Ont appuyé sur un numéro",c("call")]],bo=c("bounce");
+ if(!xs)eng.push(["Sont partis sans rien faire (rebond)",bo]);
+ V.innerHTML='<div class="tiles">'
+ +(noQ?tile("#visits","Visites",vis==null?"…":fmt(vis),vis==null?"calcul en cours":per,U.done?D.map(function(d){return U.d[d]||0}):0)
+  +(U.done?tile("#visits","Visiteurs uniques",fmt(uCount(ST.range)),per,D.map(function(d){return ud[d]||0})):'<a class="tile gl" href="#visits"><h3>Visiteurs uniques</h3><b>…</b><small id="uSub">comptage '+uPct()+' %</small><i class="pb"><u id="uBar" style="width:'+Math.max(3,uPct())+'%"></u></i></a>')
+  :tile("#visits","Visiteurs",fmt(N),(P?"depuis le "+W:per)+p(),P?0:undefined))
+ +tile("#subs","Abonnés",fmt(noQ?inP(RAW.s):c("sub")),noQ?per:P?"depuis le "+W:pcs(c("sub"),N),noQ?daily(RAW.s):0)
+ +(noQ?tile("#inbox","Témoignages",fmt(inP(TM)),per,daily(TM)):det("#wizard","Témoignages envoyés","sent"))
+ +det("#cameras","Caméras regardées","cam")+det("#visits","Carte utilisée","map")+det("#wizard","Formulaire ouvert","wz")+det("#geo","Positions partagées","geo")+"</div>"
+ +'<div class="grid2"><div class="card gl"><h3>Engagement réel'+(xs?" · "+per:P?" · depuis le "+W:"")+'</h3>'+bars(eng,xs?UN:N)+(xs&&N?'<p class="muted" style="margin:12px 0 0;font-size:13px">Partis sans rien faire (rebond) : '+pcs(bo,N)+(P?", depuis le "+W:"")+"</p>":"")+'</div><div class="card gl"><h3>Visiteurs par jour</h3><div class="ch"><canvas id="cDay"></canvas></div></div></div>'
  +'<div class="sec">Dernières visites · en direct<span class="sp"></span><a class="bt2" href="#visits" style="display:inline-flex;align-items:center;text-decoration:none">Tout voir</a></div><div class="card gl" id="tHome"></div>';
- dayChart(LIST);table("tHome",VCOLS,LIST.slice(0,50),{click:goS})};
+ dayChart(HL);table("tHome",VCOLS,HL.slice(0,50),{click:goS})};
 R.visits=function(arg){if(arg)return R.one(arg);var N=LIST.length,av=N?LIST.reduce(function(a,o){return a+Math.min(o.dur,7200)},0)/N:0;
  V.innerHTML='<div class="tiles">'+tile("#visits","Visiteurs uniques",fmt(N),"un appareil = un visiteur")+tile("#visits","Visites",fmt(LIST.reduce(function(a,o){return a+o.nsess},0)),"sessions (30 min d'inactivité = nouvelle)")+tile("#visits","Pages vues",fmt(LIST.reduce(function(a,o){return a+o.pages},0)),"")+tile("#visits","Temps moyen",dur(av),"")+tile("#visits","Rebond",pcs(LIST.filter(function(o){return o.bounce}).length,N),"une page, aucune action",function(o){return o.bounce})+tile("#visits","Mobile",pcs(LIST.filter(function(o){return o.device==="mobile"}).length,N),"des visiteurs",function(o){return o.device==="mobile"})+"</div>"
  +'<div class="sec">Toutes les visites<span class="sp"></span><button class="bt2" id="csv">Exporter CSV</button></div><div class="card gl" id="tV"></div><div class="card gl" style="margin-top:12px"><h3>Heures d\'affluence · jour × heure</h3><div class="hm" id="hm"></div></div>';
@@ -339,9 +419,6 @@ R.cameras=function(){var N=LIST.length,E=EV(),cam=LIST.filter(function(o){return
  var dv={};E.filter(function(x){return x.type==="camera_view_duration"}).forEach(function(x){var n=x.target==="cameras"?"Section caméras":x.target;(dv[n]=dv[n]||[]).push((x.meta&&x.meta.seconds)||0)});
  evPage(/^camera_/,{logT:"Journal des caméras",csv:"cameras",top:'<div class="tiles">'+tile("#cameras","Ont regardé",fmt(cam),pcs(cam,N)+" des visiteurs",function(o){return o.cam})+tile("#cameras","Plus de 10 s",fmt(s10),pcs(s10,N)+" des visiteurs")+tile("#cameras","Plus de 30 s",fmt(s30),pcs(s30,N)+" des visiteurs")+tile("#cameras","Bouton caméra",fmt(btn),pcs(btn,N)+" des visiteurs")+"</div>"
  +'<div class="grid2"><div class="card gl"><h3>Visiteurs engagés par vue</h3>'+bars(Object.keys(pv).map(function(k){return[k,Object.keys(pv[k]).length]}).sort(function(a,b){return b[1]-a[1]}),N)+'</div><div class="card gl"><h3>Durée moyenne par vue</h3>'+bars(Object.keys(dv).map(function(k){return[k,Math.round(dv[k].reduce(function(a,b){return a+b},0)/dv[k].length)]}).sort(function(a,b){return b[1]-a[1]}),0,10," s")+'</div><div class="card gl"><h3>Déclencheur de l\'engagement</h3>'+bars(cnt(E.filter(function(x){return x.type==="camera_engaged"&&x.meta&&x.target===x.meta.reason}),function(x){return WHY[x.meta.reason]||x.meta.reason}),cam)+"</div></div>"})};
-R.map=function(){var N=LIST.length,E=EV(),mp=LIST.filter(function(o){return o.map}).length,sc=function(t){return LIST.filter(function(o){return o.e.some(function(x){return x.type===t})}).length};
- evPage(/^map_|kml_import/,{logT:"Journal de la carte",csv:"carte",top:'<div class="tiles">'+tile("#map","Ont utilisé la carte",fmt(mp),pcs(mp,N)+" des visiteurs",function(o){return o.map})+tile("#map","Carte en grand",fmt(sc("map_open_full")),pcs(sc("map_open_full"),N))+tile("#map","Clic sur un point",fmt(sc("map_poi_click")),pcs(sc("map_poi_click"),N))+tile("#map","Imports KML",fmt(E.filter(function(x){return x.type==="kml_import"}).length),"")+"</div>"
- +'<div class="grid2"><div class="card gl"><h3>Points les plus cliqués</h3>'+bars(cnt(E.filter(function(x){return x.type==="map_poi_click"}),"target"),0,12)+'</div><div class="card gl"><h3>Déclencheur de l\'engagement</h3>'+bars(cnt(E.filter(function(x){return x.type==="map_engaged"&&x.meta&&x.target===x.meta.reason}),function(x){return WHY[x.meta.reason]||x.meta.reason}),mp)+"</div></div>"})};
 R.wizard=function(){var N=LIST.length,E=EV(),wo=LIST.filter(function(o){return o.wz}).length,ws=LIST.filter(function(o){return o.sent}).length,wf=LIST.filter(function(o){return o.e.some(function(x){return x.type==="wizard_send"&&x.meta&&x.meta.has_file})}).length;
  var STEP=["Où ?","Quand ?","Qu'avez-vous vu ?","Contact","Règles","Récapitulatif","Envoyé"],prev=null,fun=STEP.map(function(n,i){var c=LIST.filter(function(o){return o.e.some(function(x){return x.type==="wizard_step"&&x.target===String(i+1)})}).length,r=[(i+1)+". "+n+(prev?" (−"+Math.max(0,Math.round((prev-c)/prev*100))+" %)":""),c];prev=c;return r});
  evPage(/^wizard_/,{logT:"Journal du formulaire",csv:"formulaire",top:'<div class="tiles">'+tile("#wizard","Formulaire ouvert",fmt(wo),pcs(wo,N)+" des visiteurs",function(o){return o.wz})+tile("#wizard","Témoignages envoyés",fmt(ws),pcs(ws,N)+" des visiteurs",function(o){return o.sent})+tile("#wizard","Finalisation",pcs(ws,wo),"envois / ouvertures")+tile("#wizard","Avec photo",fmt(wf),pcs(wf,ws)+" des envois")+'</div>'})};
@@ -350,10 +427,10 @@ R.subs=function(){var S=RAW.s.filter(function(x){return inRange(Date.parse(x.cre
  var cols=[{h:"Date",k:function(x){return x.created_at},v:function(x){return dt(x.created_at)}},{h:"E-mail",k:function(x){return x.email},v:function(x){return esc(x.email)}},{h:"Nouvelles",k:function(x){return x.consent_updates?1:0},v:function(x){return x.consent_updates?"✓":""},c:function(x){return x.consent_updates?"oui":"non"}},{h:"Recontact",k:function(x){return x.consent_recontact?1:0},v:function(x){return x.consent_recontact?"✓":""},c:function(x){return x.consent_recontact?"oui":"non"}},{h:"Source",k:function(x){return x.source||""},v:function(x){return esc(x.source||"")}},{h:"Langue",k:function(x){return x.locale||""},v:function(x){return esc(x.locale||"")}},{h:"Pays",k:function(x){return x.country||""},v:function(x){return esc(x.country||"")}}];
  var t;function draw(){var q=$("fq").value.toLowerCase();t=table("tS",cols,S.filter(function(x){return!q||JSON.stringify(x).toLowerCase().indexOf(q)>-1}),{click:function(x){if(x.session_id&&SESS[KEY(x)])location.hash="#visits/"+KEY(x)}})}draw();$("fq").oninput=draw;$("csv").onclick=function(){t.csv("abonnes")}};
 R.geo=function(){var G=RAW.g.filter(function(x){return inRange(Date.parse(x.created_at))&&(!Object.keys(ST.q).length||ST.ids[x.session_id])}),N=LIST.length,yes=LIST.filter(function(o){return o.e.some(function(x){return x.type==="geo_consent"&&x.target==="yes"})}).length,no=LIST.filter(function(o){return o.e.some(function(x){return x.type==="geo_consent"&&x.target==="no"})}).length;
- V.innerHTML='<div class="tiles">'+tile("#geo","Positions partagées",fmt(G.length),"période choisie")+tile("#geo","Visiteurs localisés",fmt(LIST.filter(function(o){return o.geo}).length),pcs(LIST.filter(function(o){return o.geo}).length,N)+" des visiteurs",function(o){return o.geo})+tile("#geo","Ont dit oui",pcs(yes,yes+no),yes+" oui · "+no+" non")+'</div><div class="card gl" style="margin-top:12px"><h3>Carte · positions arrondies à ~10 m</h3><div id="gmap"></div></div><div class="sec">Journal des positions<span class="sp"></span><button class="bt2" id="kml">Export KML</button><button class="bt2" id="csv">Export CSV</button></div><div class="card gl" id="tG"></div>';
+ V.innerHTML='<div class="tiles">'+tile("#geo","Positions partagées",fmt(G.length),"période choisie")+tile("#geo","Visiteurs localisés",fmt(LIST.filter(function(o){return o.geo}).length),(U.done?pcs(LIST.filter(function(o){return o.geo}).length,uCount(ST.range))+" des visiteurs":""),function(o){return o.geo})+tile("#geo","Ont dit oui",pcs(yes,yes+no),yes+" oui · "+no+" non"+(partial()?", depuis le "+new Date(partial()).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}):""))+'</div><div class="card gl" style="margin-top:12px"><h3>Positions GPS acceptées par les visiteurs</h3><p class="muted" style="margin:-4px 0 12px;font-size:13px">Arrondies à environ 10 m. Touchez un groupe pour zoomer.</p><div id="gmap"></div></div><div class="sec">Journal des positions<span class="sp"></span><button class="bt2" id="kml">Export KML</button><button class="bt2" id="csv">Export CSV</button></div><div class="card gl" id="tG"></div>';
  var cols=[{h:"Date",k:function(x){return x.created_at},v:function(x){return dt(x.created_at)}},{h:"Latitude",k:function(x){return x.lat},v:function(x){return x.lat}},{h:"Longitude",k:function(x){return x.lon},v:function(x){return x.lon}},{h:"Précision",k:function(x){return x.accuracy},v:function(x){return"±"+x.accuracy+" m"}},{h:"Ville",k:function(x){return city(x)},v:function(x){return'<span data-city="'+x.lat+","+x.lon+'">'+esc(city(x)||"…")+"</span>"}},{h:"Carte",k:function(){return""},v:function(x){return'<a href="#" data-fly="'+x.lon+","+x.lat+'">voir</a>'},c:function(x){return"https://www.google.com/maps?q="+x.lat+","+x.lon}}];
  var t=table("tG",cols,G,{click:function(x){if(x.session_id&&SESS[KEY(x)])location.hash="#visits/"+KEY(x)}});$("csv").onclick=function(){t.csv("positions")};
- $("kml").onclick=function(){dl("points-de-verification.kml",'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Points de vérification · Recherche Luka</name>'+G.map(function(x){return"<Placemark><name>"+esc(dt(x.created_at))+"</name><description>"+esc((city(x)?city(x)+" · ":"")+"±"+x.accuracy+" m · client "+String(KEY(x)||"").slice(0,8))+"</description><Point><coordinates>"+x.lon+","+x.lat+",0</coordinates></Point></Placemark>"}).join("")+"</Document></kml>","application/vnd.google-earth.kml+xml")};
+ $("kml").onclick=function(){dl("positions-gps-acceptees.kml",'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Positions GPS acceptées · Recherche Luka</name>'+G.map(function(x){return"<Placemark><name>"+esc(dt(x.created_at))+"</name><description>"+esc((city(x)?city(x)+" · ":"")+"±"+x.accuracy+" m · client "+String(KEY(x)||"").slice(0,8))+"</description><Point><coordinates>"+x.lon+","+x.lat+",0</coordinates></Point></Placemark>"}).join("")+"</Document></kml>","application/vnd.google-earth.kml+xml")};
  $("tG").addEventListener("click",function(e){var a=e.target.closest("[data-fly]");if(a){e.preventDefault();e.stopPropagation();var c=a.dataset.fly.split(",").map(Number);gmap&&gmap.flyTo({center:c,zoom:15});$("gmap").scrollIntoView({behavior:"smooth",block:"center"})}},true);
  geoMap(G);cities()};
 var CITY=JSON.parse(localStorage.getItem("adm_city")||"{}");function city(x){return CITY[x.lat+","+x.lon]||""}
@@ -361,33 +438,33 @@ var cq=false;function cities(){if(cq)return;var el=document.querySelector("[data
  fetch("https://photon.komoot.io/reverse?lang=fr&lat="+p[0]+"&lon="+p[1]).then(function(r){return r.json()}).then(function(j){var f=j.features&&j.features[0]&&j.features[0].properties||{};CITY[k]=[f.city||f.town||f.village||f.name,f.district||f.locality].filter(Boolean).join(" · ")||"—";localStorage.setItem("adm_city",JSON.stringify(CITY))}).catch(function(){CITY[k]="—"}).then(function(){document.querySelectorAll('[data-city="'+k+'"]').forEach(function(e){e.textContent=CITY[k];e.dataset.ok=1});cq=false;setTimeout(cities,350)})}
 function baseTog(){var el=document.getElementById("gmap"),t=document.createElement("div");t.className="btog";t.innerHTML='<button type="button" data-b="sat" class="on">Satellite</button><button type="button" data-b="osm">Plan</button>';el.appendChild(t);t.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var sat=b.dataset.b==="sat";["sat","lbl"].forEach(function(l){gmap.setLayoutProperty(l,"visibility",sat?"visible":"none")});gmap.setLayoutProperty("osm","visibility",sat?"none":"visible");t.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)})})}
 function geoMap(G){if(gmap){gmap.remove();gmap=null}gmap=new maplibregl.Map({container:"gmap",style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagerie © Esri, Maxar, Earthstar Geographics"},lbl:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},osm:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:"© OpenStreetMap"}},layers:[{id:"bg",type:"background",paint:{"background-color":"#0b0c10"}},{id:"sat",type:"raster",source:"sat"},{id:"lbl",type:"raster",source:"lbl"},{id:"osm",type:"raster",source:"osm",layout:{visibility:"none"}}]},center:[7.78,48.58],zoom:10});
- baseTog();gmap.on("load",function(){gmap.addSource("p",{type:"geojson",cluster:true,clusterRadius:40,data:{type:"FeatureCollection",features:G.map(function(x){return{type:"Feature",properties:{t:dt(x.created_at),a:x.accuracy,k:KEY(x)||""},geometry:{type:"Point",coordinates:[x.lon,x.lat]}}})}});
+ baseTog();gmap.on("load",function(){gmap.addSource("p",{type:"geojson",cluster:true,clusterRadius:40,data:{type:"FeatureCollection",features:G.map(function(x){return{type:"Feature",properties:{t:x.created_at,a:x.accuracy,k:KEY(x)||""},geometry:{type:"Point",coordinates:[x.lon,x.lat]}}})}});
   gmap.addLayer({id:"cl",type:"circle",source:"p",filter:["has","point_count"],paint:{"circle-color":"#ff1f3d","circle-opacity":.85,"circle-stroke-color":"#fff","circle-stroke-width":1.5,"circle-radius":["step",["get","point_count"],14,10,20,50,28]}});
   gmap.addLayer({id:"cn",type:"symbol",source:"p",filter:["has","point_count"],layout:{"text-field":"{point_count_abbreviated}","text-size":12,"text-font":["Open Sans Semibold"]},paint:{"text-color":"#fff"}});
   gmap.addLayer({id:"pt",type:"circle",source:"p",filter:["!",["has","point_count"]],paint:{"circle-color":"#ff3d5e","circle-radius":6,"circle-stroke-color":"#fff","circle-stroke-width":1.5}});
   gmap.on("click","cl",function(e){var f=e.features[0];gmap.getSource("p").getClusterExpansionZoom(f.properties.cluster_id).then(function(z){gmap.easeTo({center:f.geometry.coordinates,zoom:z})})});
   window.layerLP&&layerLP(gmap,"pt");
-  gmap.on("click","pt",function(e){var f=e.features[0];new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML("<b>"+esc(f.properties.t)+"</b><br>±"+f.properties.a+" m<br>"+(f.properties.k?'<a href="#visits/'+esc(f.properties.k)+'">Fiche client</a> · ':"")+'<a target="_blank" rel="noopener" href="'+GMURL(f.geometry.coordinates[1],f.geometry.coordinates[0])+'">Ouvrir dans Maps</a>').addTo(gmap)});
+  gmap.on("click","pt",function(e){var f=e.features[0];new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML("<b>"+esc(dt(f.properties.t))+"</b><br>±"+f.properties.a+" m<br>"+(f.properties.k?'<a href="#visits/'+esc(f.properties.k)+'">Fiche client</a> · ':"")+'<a target="_blank" rel="noopener" href="'+GMURL(f.geometry.coordinates[1],f.geometry.coordinates[0])+'">Ouvrir dans Maps</a>').addTo(gmap)});
   if(G.length){var b=new maplibregl.LngLatBounds();G.forEach(function(x){b.extend([x.lon,x.lat])});gmap.fitBounds(b,{padding:40,maxZoom:14,duration:0})}})}
 R.acq=function(){var N=LIST.length,F=LIST.map(function(o){return o.first}).filter(function(v){return v&&v.created_at});
  V.innerHTML='<div class="grid2" style="margin-top:0"><div class="card gl"><h3>Type de source</h3>'+bars(cnt(LIST,function(o){return SRC[o.src]}),N)+'</div><div class="card gl"><h3>Sites d\'origine</h3>'+bars(cnt(F.filter(function(v){return v.referrer}),"referrer"),N,12)+'</div><div class="card gl"><h3>Pays</h3>'+bars(cnt(LIST,"country"),N,12)+'</div><div class="card gl"><h3>Langues</h3>'+bars(cnt(LIST,function(o){return(o.lang||"").slice(0,2).toUpperCase()}),N)+'</div><div class="card gl"><h3>Appareils</h3>'+bars(cnt(LIST,function(o){return DEV[o.device]||o.device}),N)+'</div><div class="card gl"><h3>Systèmes</h3>'+bars(cnt(LIST,"os"),N)+'</div><div class="card gl"><h3>Navigateurs</h3>'+bars(cnt(LIST,"browser"),N)+'</div><div class="card gl"><h3>Campagnes (UTM)</h3>'+bars(cnt(F.filter(function(v){return v.utm_source}),function(v){return[v.utm_source,v.utm_medium,v.utm_campaign].filter(Boolean).join(" / ")}),N)+'</div><div class="card gl"><h3>Page d\'entrée</h3>'+bars(cnt(LIST,"landing"),N)+'</div><div class="card gl"><h3>Page de sortie</h3>'+bars(cnt(LIST,"exit"),N)+"</div></div>"
  +'<div class="card gl" style="margin-top:12px"><h3>Parcours les plus fréquents (5 premières actions)</h3>'+bars(cnt(LIST.filter(function(o){return o.e.length}),function(o){return o.e.filter(function(x){return!/page_leave|camera_view_duration|camera_view_start/.test(x.type)}).slice(0,5).map(function(x){return label(x.type)}).join(" → ")||"(aucune action)"}),N,8)+'</div><div class="sec">Top 20 des liens d\'origine<span class="sp"></span><button class="bt2" id="csv">Exporter CSV</button></div><div class="card gl" id="tR"></div>';
  var rows=cnt(F.filter(function(v){return v.ref_url}),"ref_url").slice(0,20),t=table("tR",[{h:"Lien",k:function(r){return r[0]},v:function(r){return'<a href="'+esc(r[0])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+"</a>"},w:1},{h:"Visiteurs",k:function(r){return r[1]},v:function(r){return r[1]}},{h:"%",k:function(r){return r[1]},v:function(r){return pcs(r[1],N)}}],rows,{sort:1});$("csv").onclick=function(){t.csv("liens-origine")}};
 R.events=function(){evPage(null,{logT:"Toutes les actions",csv:"evenements",top:'<div class="card gl"><h3>Actions les plus fréquentes</h3>'+bars(cnt(EV(),function(x){return label(x.type)}),0,12)+"</div>"})};
-R.settings=function(){V.innerHTML='<div class="card gl set" style="margin-bottom:12px"><h3>Mes propres visites</h3><p>Ce navigateur est reconnu comme celui de l\'admin : tes passages sur le site <b>ne sont pas comptés</b>, et tes anciennes visites sont retirées des chiffres.</p><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="showSelf"'+(localStorage.getItem("adm_showself")==="1"?" checked":"")+'> Afficher quand même mes visites dans les chiffres</label></div><div class="card gl set"><h3>Connexion</h3><p>Base : <b>'+(READY?"connectée":"pas encore configurée")+"</b></p><p>Compte admin : <code>"+esc(C.ADMIN_EMAIL||"—")+'</code></p><p>Les réglages se trouvent dans <code>config.js</code> et la structure de la base dans <code>supabase/schema.sql</code>.</p><p>La session se ferme quand vous fermez l\'onglet.</p></div><div class="card gl set" style="margin-top:12px"><h3>Confidentialité</h3><p>Les positions sont arrondies à ~10 m. Aucune adresse IP n\'est stockée. Page publique : <a href="confidentialite.html">confidentialite.html</a>.</p></div>'};
+R.settings=function(){V.innerHTML='<div class="card gl set" style="margin-bottom:12px"><h3>Mes propres visites</h3><p>Ce navigateur est reconnu comme celui de l\'admin : tes passages sur le site <b>ne sont pas comptés</b>, et tes anciennes visites sont retirées des chiffres.</p><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="showSelf"'+(localStorage.getItem("adm_showself")==="1"?" checked":"")+'> Afficher quand même mes visites dans les chiffres</label></div><div class="card gl set"><h3>Connexion</h3><p>Base : <b>'+(READY?"connectée":"pas encore configurée")+"</b></p><p>Compte admin : <code>"+esc(C.ADMIN_EMAIL||"—")+'</code></p><p>Les réglages se trouvent dans <code>config.js</code> et la structure de la base dans <code>supabase/schema.sql</code>.</p><p>Le mot de passe est redemandé à chaque ouverture ou rechargement de la page.</p></div><div class="card gl set" style="margin-top:12px"><h3>Confidentialité</h3><p>Les positions sont arrondies à ~10 m. Aucune adresse IP n\'est stockée. Page publique : <a href="confidentialite.html">confidentialite.html</a>.</p></div>'};
 /* ===== graphiques ===== */
-function dayChart(L){var t0=new Date();t0.setHours(0,0,0,0);var T=t0.getTime(),n=ST.range&&ST.range<=30?Math.max(ST.range,7):30,lab=[],a=[],b=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;lab.push(new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}));var s=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=d&&o.start<d+DAY&&passQ(o)});a.push(s.length);b.push(s.filter(function(o){return o.cam||o.map||o.wz}).length)}
- if(charts.d)charts.d.destroy();charts.d=new Chart($("cDay"),{type:"line",data:{labels:lab,datasets:[{label:"Visiteurs",data:a,borderColor:"#ff1f3d",backgroundColor:"rgba(255,31,61,.15)",fill:true,tension:.35,pointRadius:0},{label:"Engagés",data:b,borderColor:"#60a5fa",tension:.35,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#a1a3ad",boxWidth:10}}},scales:{x:{ticks:{color:"#7d7f8b",maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"rgba(255,255,255,.04)"}},y:{beginAtZero:true,ticks:{color:"#7d7f8b",precision:0},grid:{color:"rgba(255,255,255,.05)"}}}}})}
+function dayChart(L){var PP=partial(),UD=null,XD=X.done&&!Object.keys(ST.q).length?xSum(ST.range).d.eng||{}:null;if(U.done&&!Object.keys(ST.q).length)UD=uDaily();var t0=new Date();t0.setHours(0,0,0,0);var T=t0.getTime(),n=ST.range&&ST.range<=30?Math.max(ST.range,7):30,lab=[],a=[],b=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;lab.push(new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}));var s=UD&&XD?[]:Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=d&&o.start<d+DAY&&passQ(o)});a.push(UD?UD[dayOf(d)]||0:s.length);b.push(XD?XD[dayOf(d)]||0:PP&&d+DAY<=PP?null:s.filter(function(o){return o.cam||o.map||o.wz}).length)}
+ if(charts.d)charts.d.destroy();charts.d=new Chart($("cDay"),{type:"line",data:{labels:lab,datasets:[{label:"Visiteurs",data:a,borderColor:"#ff1f3d",backgroundColor:"rgba(255,31,61,.15)",fill:true,tension:.35,pointRadius:0},{label:"Engagés",data:b,borderColor:"#60a5fa",tension:.35,pointRadius:0}]},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#a1a3ad",boxWidth:10}}},scales:{x:{ticks:{color:"#7d7f8b",maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"rgba(255,255,255,.04)"}},y:{beginAtZero:true,ticks:{color:"#7d7f8b",precision:0},grid:{color:"rgba(255,255,255,.05)"}}}}})}
 function heat(){var H=[];for(var a=0;a<7;a++)H.push(new Array(24).fill(0));LIST.forEach(function(o){var d=new Date(o.start);H[(d.getDay()+6)%7][d.getHours()]++});var mx=Math.max.apply(null,H.map(function(r){return Math.max.apply(null,r)}))||1,DN=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],h='<span class="l"></span>';for(var k=0;k<24;k++)h+='<span class="l" style="justify-content:center">'+(k%3?"":k)+"</span>";
  H.forEach(function(r,i){h+='<span class="l">'+DN[i]+"</span>";r.forEach(function(n,j){h+='<div style="--a:'+(n?(.12+n/mx*.88).toFixed(2):0)+'" title="'+DN[i]+" "+j+" h : "+n+'"></div>'})});$("hm").innerHTML=h}
 /* ===== routeur ===== */
-var TT={home:"Accueil",visits:"Visites",geo:"Points de vérification",cameras:"Caméras",map:"Carte",wizard:"Témoignages",subs:"Abonnés",acq:"Acquisition",events:"Événements",settings:"Paramètres"};
+var TT={home:"Accueil",visits:"Visites",geo:"Positions GPS acceptées",cameras:"Caméras",wizard:"Témoignages",subs:"Abonnés",acq:"Acquisition",events:"Événements",settings:"Paramètres"};
 function setT(t,c){$("ttl").textContent=t;$("bc").innerHTML='<a href="#home">Tableau de bord</a>'+(c?" › "+c:"")}
-function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";var tb=$("topBack");if(tb){tb.hidden=!h[1];tb.href="#"+h[0]}document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);$("fbar").style.display=r==="settings"||h[1]?"none":"";var same=route.last===location.hash,y=window.scrollY,an=null,at=0;
+function route(){var h=(location.hash||"#home").slice(1).split("/"),r=R[h[0]]?h[0]:"home";var tb=$("topBack");if(tb){tb.hidden=!h[1];tb.href="#"+h[0]}document.querySelectorAll("#snav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});document.body.classList.remove("nav");setT(TT[r]);histShow();$("fbar").style.display=r==="settings"||h[1]?"none":"";var same=route.last===location.hash,y=window.scrollY,an=null,at=0;
  /* même page : on garde la carte visible en haut de l'écran exactement à la même place (pas de saut) */
  if(same){var C=document.querySelectorAll("#view a[href^='#'],#view [data-id]");for(var i=0;i<C.length;i++){var b=C[i].getBoundingClientRect();if(b.bottom>70){an=C[i].getAttribute("href")||C[i].getAttribute("data-id");at=b.top;break}}}
  var de=document.documentElement,oa=de.style.overflowAnchor;de.style.overflowAnchor="none";
- route.last=location.hash;R[r](h[1]?decodeURIComponent(h[1]):null);
+ if(r==="geo"&&same&&gmap&&$("gmap")&&!route.force)return;if(r!=="geo"&&gmap){gmap.remove();gmap=null}route.last=location.hash;R[r](h[1]?decodeURIComponent(h[1]):null);
  if(!same){window.scrollTo(0,0)}else{var el=null;if(an){try{el=document.querySelector('#view a[href="'+an.replace(/"/g,'\\"')+'"],#view [data-id="'+an.replace(/"/g,'\\"')+'"]')}catch(e){}}if(el)window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-at);else window.scrollTo(0,y)}
  de.style.overflowAnchor=oa}
 addEventListener("hashchange",route);
@@ -395,12 +472,14 @@ addEventListener("hashchange",route);
 var rt=null,recent={},hidT=null;
 /* onglet en arrière-plan plus de 2 min : on coupe le direct (économise le quota temps réel), on rattrape au retour */
 document.addEventListener("visibilitychange",function(){if(!sb)return;if(document.hidden){clearTimeout(hidT);hidT=setTimeout(function(){if(rt){sb.removeChannel(rt);rt=null}},12e4)}else{clearTimeout(hidT);if(!rt&&READY&&$("login").hidden)load()}});/* « en ce moment » = activité réelle dans les 3 dernières minutes, et pas encore parti (le dernier signal n'est pas « a quitté la page ») */
-function liveN(){var c=Date.now()-3*60000,L={};RAW.v.concat(RAW.e).forEach(function(x){if(!x.session_id)return;var t=Date.parse(x.created_at);if(t<c)return;var k=KEY(x),gone=x.type==="page_leave"||x.type==="camera_view_duration";var o=L[k]||(L[k]={t:0,gone:false});if(t>=o.t){o.t=t;o.gone=gone}});var n=Object.keys(L).filter(function(k){return!L[k].gone}).length;$("liveN").textContent=n;window.LIVEK=L}
-var pend=null;function soon(){clearTimeout(pend);pend=setTimeout(function(){build();var h=(location.hash||"#home").slice(1).split("/");if(!h[1]&&(h[0]==="home"||h[0]==="visits"||h[0]===""))route();if(h[0]==="home"){var tr=document.querySelector("#tHome tbody tr");tr&&tr.classList.add("new")}},1500)}
+function liveN(){var c=Date.now()-3*60000,L={};[RAW.v,RAW.e].forEach(function(R){for(var i=0;i<R.length;i++){var x=R[i],t=ms(x);if(t<c)break;if(!x.session_id)continue;var k=KEY(x),gone=x.type==="page_leave"||x.type==="camera_view_duration",o=L[k]||(L[k]={t:0,gone:false});if(t>=o.t){o.t=t;o.gone=gone}}});var n=Object.keys(L).filter(function(k){return!L[k].gone}).length;$("liveN").textContent=n;window.LIVEK=L}
+/* on ne recalcule la page que toutes les 45 s au plus, et jamais pendant que l'on fait défiler ou que l'on touche l'écran */
+var touch=0;["scroll","touchstart","pointerdown","input"].forEach(function(e){addEventListener(e,function(){touch=Date.now()},{passive:true,capture:true})});
+var pend=null;function soon(){if(pend)return;pend=setTimeout(function go(){if(document.hidden||busy||Date.now()-touch<4000){pend=setTimeout(go,4000);return}pend=null;lastShow=Date.now();build();var h=(location.hash||"#home").slice(1).split("/");if(!h[1]&&(h[0]==="home"||h[0]==="visits"||h[0]===""))route();if(h[0]==="home"){var tr=document.querySelector("#tHome tbody tr");tr&&tr.classList.add("new")}},Math.max(1500,45000-(Date.now()-lastShow)))}
 function live(){liveN();if(rt)return;rt=sb.channel("live").on("postgres_changes",{event:"INSERT",schema:"public",table:"visits"},function(p){recent[KEY(p.new)]=Date.now();RAW.v.unshift(p.new);liveN();soon()})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"events"},function(p){recent[KEY(p.new)]=Date.now();RAW.e.unshift(p.new);liveN();if(/engaged|wizard_send|subscribe/.test(p.new.type))soon()}).subscribe();
  every()}
-window.ADM={load:load,KEY:KEY,raw:function(){return RAW},sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
+window.ADM={fullOf:fullOf,bySid:bySid,calm:function(){return Date.now()-touch>4000},uniq:uniqTxt,subsAll:subsAll,load:load,KEY:KEY,raw:function(){return RAW},sb:sb,R:R,TT:TT,esc:esc,dt:dt,dl:dl,setT:setT,route:route,ready:READY,sess:function(){return SESS},$:$};
 if(!READY){fbarUI();route()}
 })();
 </script>

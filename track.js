@@ -13,7 +13,7 @@ setInterval(function(){if(!document.hidden)alive()},6e4);
 var PAGE=location.pathname.replace(/.*\//,"")||"index.html";
 function send(t,row,keep){return fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+t,{method:"POST",keepalive:!!keep,headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})}
 function post(t,row,keep,base){if(!ON)return Promise.resolve(false);alive();if(CID&&row.client_id===undefined)row.client_id=CID;
- try{return send(t,row,keep).then(function(r){if(r.ok)return true;if(r.status===400){var b=base||{};if(!base){for(var k in row)if(k!=="client_id")b[k]=row[k]}else if(row.session_id)b.session_id=row.session_id;return send(t,b,keep).then(function(r2){return r2.ok})}return false}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
+ try{return send(t,row,keep).then(function(r){if(r.ok)return true;if(t==="subscribers"&&r.status===409)return"dup";/* adresse déjà inscrite : ce n'est pas une panne */if(r.status===400){var b=base||{};if(!base){for(var k in row)if(k!=="client_id")b[k]=row[k]}else if(row.session_id)b.session_id=row.session_id;return send(t,b,keep).then(function(r2){return r2.ok||(t==="subscribers"&&r2.status===409?"dup":false)})}return false}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
 function dev(){var u=navigator.userAgent;return/iPad|Tablet/i.test(u)?"tablette":/Mobi|Android|iPhone/i.test(u)?"mobile":"ordinateur"}
 function os(){var u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)?"iOS":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac OS/.test(u)?"macOS":/Linux/.test(u)?"Linux":"autre"}
 function br(){var u=navigator.userAgent;return/Edg\//.test(u)?"Edge":/OPR\/|Opera/.test(u)?"Opera":/SamsungBrowser/.test(u)?"Samsung":/FBAN|FBAV|Instagram|Snapchat|TikTok/.test(u)?"Appli sociale":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"autre"}
@@ -23,7 +23,7 @@ function ref(){try{var r=document.referrer;if(!r)return"";var h=new URL(r).host;
 /* inscription non passée (base saturée) : gardée sur l'appareil du visiteur, renvoyée toute seule, y compris à sa prochaine visite (7 jours max) */
 var subT=null;function subRetry(d){clearTimeout(subT);subT=setTimeout(function(){var q=null;try{q=JSON.parse(localStorage.getItem("lk_subq")||"null")}catch(e){}if(!q||!q.row)return;
  if(Date.now()-q.t>7*864e5){try{localStorage.removeItem("lk_subq")}catch(e){}return}
- post("subscribers",q.row).then(function(ok){if(ok){try{localStorage.removeItem("lk_subq")}catch(e){}LK.ev("subscribe",q.row.source,{updates:q.row.consent_updates,recontact:q.row.consent_recontact});try{dispatchEvent(new Event("lk-sub-ok"))}catch(e){}}else subRetry(Math.min(d*2,6e5))})},d)}
+ post("subscribers",q.row).then(function(ok){if(ok){try{localStorage.removeItem("lk_subq")}catch(e){}if(ok===true)LK.ev("subscribe",q.row.source,{updates:q.row.consent_updates,recontact:q.row.consent_recontact});try{dispatchEvent(new Event("lk-sub-ok"))}catch(e){}}else subRetry(Math.min(d*2,6e5))})},d)}
 /* même principe pour un témoignage (texte seulement, sans la pièce jointe) */
 var tesT=null;function tesRetry(d){clearTimeout(tesT);tesT=setTimeout(function(){var q=null;try{q=JSON.parse(localStorage.getItem("lk_tesq")||"null")}catch(e){}if(!q||!q.row)return;
  if(Date.now()-q.t>7*864e5){try{localStorage.removeItem("lk_tesq")}catch(e){}return}
@@ -34,7 +34,7 @@ var LK=window.LK={on:ON,sid:SID,cid:CID,
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
   var row={email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID};
-  return post("subscribers",row).then(function(ok){if(ok){LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return"ok"}
+  return post("subscribers",row).then(function(ok){if(ok){try{localStorage.removeItem("lk_subq")}catch(e){}if(ok===true)LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return ok===true?"ok":"dup"}
    try{localStorage.setItem("lk_subq",JSON.stringify({t:Date.now(),row:row}));subRetry(3e4);return"queued"}catch(e){return"err"}})},
  geo:function(lat,lon,acc){if(NOAN)return;LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  /* témoignage : fichier joint dans le stockage privé, puis le message dans la table testimonies */
