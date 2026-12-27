@@ -20,21 +20,34 @@ function br(){var u=navigator.userAgent;return/Edg\//.test(u)?"Edge":/OPR\/|Oper
 function utm(k){try{return(new URLSearchParams(location.search).get("utm_"+k)||"").slice(0,120)||null}catch(e){return null}}
 function refu(){try{var r=document.referrer;if(!r||new URL(r).host===location.host)return"";return r.slice(0,500)}catch(e){return""}}
 function ref(){try{var r=document.referrer;if(!r)return"";var h=new URL(r).host;return h===location.host?"":h}catch(e){return""}}
+/* inscription non passée (base saturée) : gardée sur l'appareil du visiteur, renvoyée toute seule, y compris à sa prochaine visite (7 jours max) */
+var subT=null;function subRetry(d){clearTimeout(subT);subT=setTimeout(function(){var q=null;try{q=JSON.parse(localStorage.getItem("lk_subq")||"null")}catch(e){}if(!q||!q.row)return;
+ if(Date.now()-q.t>7*864e5){try{localStorage.removeItem("lk_subq")}catch(e){}return}
+ post("subscribers",q.row).then(function(ok){if(ok){try{localStorage.removeItem("lk_subq")}catch(e){}LK.ev("subscribe",q.row.source,{updates:q.row.consent_updates,recontact:q.row.consent_recontact});try{dispatchEvent(new Event("lk-sub-ok"))}catch(e){}}else subRetry(Math.min(d*2,6e5))})},d)}
+/* même principe pour un témoignage (texte seulement, sans la pièce jointe) */
+var tesT=null;function tesRetry(d){clearTimeout(tesT);tesT=setTimeout(function(){var q=null;try{q=JSON.parse(localStorage.getItem("lk_tesq")||"null")}catch(e){}if(!q||!q.row)return;
+ if(Date.now()-q.t>7*864e5){try{localStorage.removeItem("lk_tesq")}catch(e){}return}
+ LK.testify(q.row,null,null,q.extra,true).then(function(r){if(r==="ok")try{dispatchEvent(new Event("lk-tes-ok"))}catch(e){}if(r==="err")tesRetry(Math.min(d*2,6e5))})},d)}
+if(ON){subRetry(5e3);tesRetry(7e3)}
 var LK=window.LK={on:ON,sid:SID,cid:CID,
  ev:function(type,target,meta,keep){if(NOAN)return;meta=meta||{};if(LK.pos&&!meta.pos&&Date.now()-LK.pos[3]<6e5)meta.pos=LK.pos.slice(0,3);post("events",{type:String(type).slice(0,60),target:target==null?null:String(target).slice(0,200),meta:meta||{},session_id:SID,page:PAGE},keep)},
  sub:function(email,rc,up,src){email=String(email||"").trim().slice(0,200);
   if(!ON){var b="Bonjour,\n\nJe souhaite "+[rc?"être recontacté(e) en cas de besoin":"",up?"être tenu(e) informé(e) des suites de la recherche":""].filter(Boolean).join(" et ")+".\n\nMon adresse : "+email+"\n";location.href="mailto:contact@strassgo.fr?subject="+encodeURIComponent("Suivi des recherches · Luka Gaugein")+"&body="+encodeURIComponent(b);return Promise.resolve("mail")}
-  return post("subscribers",{email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID}).then(function(ok){if(ok)LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return ok?"ok":"err"})},
+  var row={email:email,consent_recontact:!!rc,consent_updates:!!up,locale:(navigator.language||"").slice(0,12),source:src||PAGE,session_id:SID};
+  return post("subscribers",row).then(function(ok){if(ok){LK.ev("subscribe",src||PAGE,{updates:!!up,recontact:!!rc});return"ok"}
+   try{localStorage.setItem("lk_subq",JSON.stringify({t:Date.now(),row:row}));subRetry(3e4);return"queued"}catch(e){return"err"}})},
  geo:function(lat,lon,acc){if(NOAN)return;LK.pos=[Math.round(lat*1e4)/1e4,Math.round(lon*1e4)/1e4,Math.max(Math.round(acc||0),10),Date.now()];post("geo_trail",{lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,accuracy:Math.max(Math.round(acc||0),10),session_id:SID,page:PAGE})},
  /* témoignage : fichier joint dans le stockage privé, puis le message dans la table testimonies */
- testify:function(row,file,onp,extra){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
+ testify:function(row,file,onp,extra,again){if(!ON)return Promise.resolve("off");var U=C.SUPABASE_URL.replace(/\/$/,""),up=Promise.resolve(null);
   if(file){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"bin",path=(CID||"anon")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
    onp&&onp("file");up=fetch(U+"/storage/v1/object/testimony-media/"+path,{method:"POST",headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file}).then(function(r){return r.ok?{p:path,t:file.type||"",n:file.name.slice(0,120)}:null}).catch(function(){return null})}
   return up.then(function(m){onp&&onp("text");var R={};for(var k in row)R[k]=row[k];R.session_id=SID;R.client_id=CID;R.page=PAGE;R.user_agent=navigator.userAgent.slice(0,300);if(m){R.media_path=m.p;R.media_type=m.t;R.media_name=m.n}
    var X={};for(var k2 in R)X[k2]=R[k2];if(extra)for(var k3 in extra)X[k3]=extra[k3];
    var fin=function(r){return r.ok?(file&&!m?"ok-nofile":"ok"):"err"};
    /* si la base n'a pas encore les colonnes v6, on renvoie sans elles et on garde les infos en bas du message */
-   return send("testimonies",X).then(function(r){if(r.ok||r.status!==400||!extra)return fin(r);var e=extra,ft=["","— Infos d'envoi —"];if(e.reason)ft.push("Motif : "+e.reason);if(e.sender_lat!=null)ft.push("Position de l'expéditeur : "+e.sender_lat+", "+e.sender_lon+" (±"+e.sender_acc+" m)");else ft.push("Position de l'expéditeur : non captée ("+(e.geo_status||"?")+")");if(e.battery!=null)ft.push("Batterie : "+e.battery+" %"+(e.charging?" (en charge)":""));R.content=(R.content||"")+"\n"+ft.join("\n");return send("testimonies",R).then(fin)})}).catch(function(){return"err"})},
+   return send("testimonies",X).then(function(r){if(r.ok||r.status!==400||!extra)return fin(r);var e=extra,ft=["","— Infos d'envoi —"];if(e.reason)ft.push("Motif : "+e.reason);if(e.sender_lat!=null)ft.push("Position de l'expéditeur : "+e.sender_lat+", "+e.sender_lon+" (±"+e.sender_acc+" m)");else ft.push("Position de l'expéditeur : non captée ("+(e.geo_status||"?")+")");if(e.battery!=null)ft.push("Batterie : "+e.battery+" %"+(e.charging?" (en charge)":""));R.content=(R.content||"")+"\n"+ft.join("\n");return send("testimonies",R).then(fin)})}).catch(function(){return"err"}).then(function(r){
+   if(r==="ok"||r==="ok-nofile"){try{localStorage.removeItem("lk_tesq")}catch(e){}return r}
+   if(r==="err"&&!again){try{localStorage.setItem("lk_tesq",JSON.stringify({t:Date.now(),row:row,extra:extra||null}));tesRetry(3e4);return"queued"}catch(e){}}return r})},
  optout:function(v){try{v?localStorage.setItem("lk_noan","1"):localStorage.removeItem("lk_noan")}catch(e){}NOAN=!!v}};
 /* infos techniques non identifiantes (réseau, matériel, préférences d'affichage) */
 function hw(){var n=navigator.connection||{},m=function(q){try{return matchMedia(q).matches}catch(e){return null}};
