@@ -1,0 +1,40 @@
+name: Montant de la cagnotte
+# GitHub ne sait pas lancer une tâche toutes les 2 minutes : chaque lancement reste donc actif 55 minutes
+# et vérifie le montant toutes les 2 minutes. Le lancement suivant attend son tour, puis prend le relais.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: cagnotte
+  cancel-in-progress: false
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier toutes les 2 minutes, publier si le montant a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fin=$((SECONDS + 3300))
+          while [ $SECONDS -lt $fin ]; do
+            python3 maj-cagnotte.py || echo "Lecture impossible, nouvel essai dans 2 minutes"
+            if [ -n "$(git status --porcelain cagnotte.json)" ]; then
+              git add cagnotte.json
+              git commit -m "Cagnotte : nouveau montant"
+              if git pull --rebase && git push; then
+                gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+              else
+                git rebase --abort 2>/dev/null || true
+                git fetch origin && git reset --hard "origin/${{ github.ref_name }}"
+              fi
+            fi
+            sleep 120
+          done

@@ -6,7 +6,7 @@
 <title>Pointeur · ajouter des points</title>
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <style>
-:root{--bg:#030304;--fg:#f2f3f5;--sub:#9297a0;--red:#ff1f3d;--line:rgba(255,255,255,.14)}
+:root{--bg:#030304;--fg:#f2f3f5;--sub:#9297a0;--red:#e30b2c;--line:rgba(255,255,255,.14)}
 *,*:before,*:after{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 #map{position:fixed;inset:0}
@@ -74,7 +74,7 @@ map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right"
 
 var NEXT_G=114; // à la suite du G113 déjà présent dans points.json
 var mode="y",pts=[],lines=[],draft=[],draftMarkers=[];
-function $(s){return document.querySelector(s)}
+function $(s){return document.getElementById(s)||(/^[#.\[]/.test(s)?document.querySelector(s):null)}
 function setMode(m){
   mode=m;
   $("mY").classList.toggle("on",m==="y");$("mO").classList.toggle("on",m==="o");$("mL").classList.toggle("on",m==="l");

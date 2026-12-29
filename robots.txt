@@ -23,4 +23,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://alphakorner.github.io/S-curit--kehl/sitemap.xml
+Sitemap: https://luka.gaugein.fr/sitemap.xml

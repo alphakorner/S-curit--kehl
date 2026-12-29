@@ -76,11 +76,20 @@
   },
   {
    "t": "battue",
-   "n": "Place de l'Hippodrome · RDV battue 19/12",
+   "rdv": "9h et 13h",
+   "n": "Parking du Lidl de Kehl · RDV battues, tous les jours 9h et 13h",
+   "lat": 48.577318,
+   "lng": 7.815792,
+   "x": 1,
+   "d": "Parking du Lidl, Königsberger Str. 22, 77694 Kehl (secteur L-07, case 87). Deux rendez-vous tous les jours, à 9h et à 13h : on se retrouve ici, puis les groupes se répartissent et partent en battue."
+  },
+  {
+   "t": "battue",
+   "n": "Place de l'Hippodrome · grands rassemblements et presse",
    "lat": 48.5715,
    "lng": 7.7965,
    "x": 1,
-   "d": "Battue citoyenne du samedi 19 décembre, 8h, quartier du Port-du-Rhin (Strasbourg). Plus de 750 volontaires, Cynotechnique 67 et UMIS."
+   "d": "Lieu réservé aux grands rassemblements et aux rendez-vous presse. Pour les battues de tous les jours, rendez-vous au parking du Lidl de Kehl à 9h ou 13h. Déjà organisée ici : la battue citoyenne du samedi 19 décembre, 8h, quartier du Port-du-Rhin (Strasbourg). Plus de 750 volontaires, Cynotechnique 67 et UMIS."
   },
   {
    "t": "battue",

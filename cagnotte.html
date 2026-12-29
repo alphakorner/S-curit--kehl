@@ -1,24 +1,42 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Cagnotte pour Luka · Redirection sécurisée</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#08090c"><title>Cagnotte pour Luka · Redirection vers OnParticipe</title>
 <noscript><meta http-equiv="refresh" content="0;url=https://www.onparticipe.fr/c/hTDDyFNY"></noscript>
-<style>html,body{margin:0;height:100%;background:#050507;color:#fff;font-family:system-ui,sans-serif}canvas{position:fixed;inset:0}
-main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 24px 12vh;box-sizing:border-box}
-h1{font-size:1.5rem;margin:0 0 8px}p{margin:4px 0;opacity:.75}a{color:#ffd400}
-.b{width:220px;height:4px;background:#ffffff22;border-radius:9px;margin:16px;overflow:hidden}.b i{display:block;height:100%;width:0;background:#ffd400;transition:width .3s linear}</style></head>
-<body><main><h1>💛 Cagnotte pour Luka</h1><p>Redirection sécurisée vers OnParticipe</p><p>Par sécurité, vérifiez que l’adresse affichée est bien <b>onparticipe.fr</b></p><div class="b"><i id="p"></i></div><p><a href="https://www.onparticipe.fr/c/hTDDyFNY">Continuer maintenant</a></p></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-var U="https://www.onparticipe.fr/c/hTDDyFNY",started=false;
-function go(){if(started)return;started=true;document.getElementById("p").style.width="100%";setTimeout(function(){location.replace(U)},300)}
-setTimeout(go,1500);
-try{
-var R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
-var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);C.position.z=55;
-var N=1800,a=new Float32Array(N*3);
-for(var i=0;i<N;i++){var t=Math.random()*Math.PI*2,k=.85+Math.random()*.2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);a[i*3]=x*k*.8;a[i*3+1]=y*k*.8+6;a[i*3+2]=(Math.random()-.5)*6}
-var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));
-var h=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd400,size:.45,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(h);
-(function loop(n){n=n||0;h.rotation.y=Math.sin(n/900)*.5;var z=1+Math.sin(n/160)*.05;h.scale.set(z,z,z);R.render(S,C);requestAnimationFrame(loop)})();
-requestAnimationFrame(go);
-}catch(e){go()}
-</script></body></html>
+<style>/* ===== Cagnotte ===== */
+.don{--or:#ffcf3f;display:block;max-width:520px;margin:20px auto;padding:22px;border-radius:22px;text-align:left;text-decoration:none;color:#fff;background:radial-gradient(90% 60% at 0 0,rgba(255,207,63,.10),transparent 70%),#0e0f14;border:1px solid rgba(255,255,255,.14);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 24px 50px -28px #000;font-family:Inter,system-ui,sans-serif;transition:border-color .2s}
+.don:hover{border-color:rgba(255,207,63,.55)}.don:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.don small{font-size:13px;line-height:1.4;font-weight:500;color:#fff;opacity:1}
+.don-h{display:flex;align-items:center;gap:14px}.don-h>span:last-child{min-width:0;flex:1}.don-h b{display:block;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#fff;text-wrap:balance}.don-h small{display:block}
+.don-ic{position:relative;flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;color:var(--or);background:rgba(255,207,63,.12);border:1px solid rgba(255,207,63,.32)}
+.don-ic svg{width:22px;height:22px;fill:rgba(255,207,63,.25);animation:donBat 2.4s ease-in-out infinite}
+.don-ic:after{content:"";position:absolute;inset:-1px;border-radius:14px;border:1.5px solid var(--or);opacity:0;animation:donOnde 2.4s ease-out infinite}
+@keyframes donBat{0%,36%,100%{transform:scale(1)}10%{transform:scale(1.16)}20%{transform:scale(1)}28%{transform:scale(1.10)}}
+@keyframes donOnde{0%,8%{opacity:.75;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.42)}}
+@keyframes donLueur{0%,100%{opacity:.15}50%{opacity:.9}}
+.don-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:20px 0 6px}.don-m strong{font-size:clamp(36px,10.500vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#fff}.don-m small{font-size:14.500px}
+.don-l{display:block;margin:12px 0 20px}.don-l>span{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.10);font-size:15px;line-height:1.4;color:#fff}.don-l svg{flex:none;width:19px;height:19px;color:var(--or)}
+.don-b{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border-radius:14px;background:var(--or);color:#17130a;font-size:16.500px;font-weight:700;letter-spacing:-.005em}
+.don-b svg{width:19px;height:19px;stroke-width:2.2;transition:transform .2s}.don:hover .don-b svg{transform:translateX(3px)}.don:active .don-b{background:#f2bf27}
+.don-b:before{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:donRef 4.8s ease-in-out infinite}
+@keyframes donRef{0%,55%{transform:translateX(-120%) skewX(-18deg)}85%,100%{transform:translateX(330%) skewX(-18deg)}}
+.don-f{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12.500px;line-height:1.4;color:#fff}.don-f svg{flex:none;width:14px;height:14px}
+.don.mini{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;border-radius:18px;margin:18px auto}.don.mini .don-h{flex:1 1 210px;gap:12px}.don.mini .don-h b{font-size:15.500px}.don.mini small strong{font-weight:800}.don.mini .don-ic{width:42px;height:42px}.don.mini .don-b{flex:1 0 128px;min-height:46px;padding:0 16px;font-size:15px;border-radius:12px}
+/* animations réduites (économie de batterie) : le mouvement laisse place à une lueur douce */
+@media(prefers-reduced-motion:reduce){.don-ic svg{animation:none!important}.don-ic:after{transform:none!important;animation:donLueur 3s ease-in-out infinite!important}.don-b:before{display:none}}
+
+html,body{margin:0;background:#08090c;color:#fff;font-family:Inter,system-ui,sans-serif}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+.don{width:100%;box-sizing:border-box;margin:0}.txt{margin:18px 0;font-size:15.5px;line-height:1.55;color:#fff}.pr{height:4px;margin:0 0 18px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.pr i{display:block;height:100%;background:#ffcf3f;transform-origin:left;animation:pr 1.8s linear both}@keyframes pr{from{transform:scaleX(0)}}
+.don-ic{border:0!important;background:linear-gradient(170deg,#fff,#ffe9b0)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -7px 12px -7px rgba(200,130,0,.6),0 10px 20px -10px #000}.don-ic .cq,.don-c .cq{display:block;fill:none!important;stroke:none;overflow:visible;transform-origin:50% 55%}
+@keyframes cqB{0%,42%,100%{transform:none}10%{transform:scale(1.150)}20%{transform:scale(.98)}30%{transform:scale(1.090)}}
+body .don-ic .cq{width:30px;height:30px;animation:cqB 1.900s ease-in-out infinite!important}
+body .don{text-align:center}body .don .don-h{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}body .don .don-h>span:last-child,body .don p{text-align:center}body .don .don-f{justify-content:center}
+</style><style id="ios-css">/* touche iOS légère : filet de lumière, ombre douce, appui qui s'enfonce et revient */
+html body :is(.don-b){letter-spacing:-.012em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 .5px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.8)!important;transition:transform .38s cubic-bezier(.3,1.6,.5,1),background-color .2s,opacity .2s!important}
+html body :is(.don-b):active{transform:scale(.955)!important;opacity:.86;transition-duration:.08s!important}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cqG" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ff5468"/><stop offset=".5" stop-color="#e30b2c"/><stop offset="1" stop-color="#a80019"/></linearGradient></defs></svg><a class="don" href="https://www.onparticipe.fr/c/hTDDyFNY">
+<span class="don-h"><span class="don-ic"><svg class="cq" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42.500C13.500 34.500 3.500 26.300 3.500 16.200 3.500 9.800 8.400 5.200 14.400 5.200c4 0 7.500 2 9.600 5.200 2.100-3.200 5.600-5.200 9.600-5.200 6 0 10.900 4.600 10.900 11 0 10.100-10 18.300-20.500 26.300z" fill="url(#cqG)"/><path d="M24 42.500C13.500 34.500 3.500 26.300 3.500 16.200c0-1.300.2-2.500.6-3.600 2 12.400 13.900 19.400 26.900 24-2.200 2-4.600 3.900-7 5.900z" fill="#7d0014" opacity=".34"/><path d="M9.600 17.600c-.4-4 1.900-6.900 5.400-7.300" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" opacity=".92"/></svg></span><span><small>Cagnotte de soutien</small><b>Pour Luka et sa famille</b></span></span>
+<p class="txt">Vous allez être dirigé vers OnParticipe. Avant de payer, vérifiez que l’adresse affichée est bien <b>onparticipe.fr</b>.</p>
+<div class="pr"><i></i></div>
+<span class="don-b">Continuer vers la cagnotte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<span class="don-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Lancée par Cynotechnique 67<br>Paiement sur onparticipe.fr</span></span></a>
+<script>setTimeout(function(){location.replace("https://www.onparticipe.fr/c/hTDDyFNY")},1900)</script></body></html>

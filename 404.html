@@ -6,13 +6,13 @@
 <title>Mise à jour en cours · Retrouvons Luka</title>
 <link rel="icon" href="favicon.ico">
 <style>
-:root{--bg:#030304;--fg:#f2f3f5;--sub:#9297a0;--red:#ff1f3d;--line:rgba(255,255,255,.12)}
+:root{--bg:#030304;--fg:#f2f3f5;--sub:#9297a0;--red:#e30b2c;--line:rgba(255,255,255,.12)}
 *,*:before,*:after{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(600px 420px at 50% 10%,rgba(255,31,61,.16),transparent 70%),linear-gradient(rgba(3,3,4,.72),rgba(3,3,4,.92)),url("bg-pont.jpg") center/cover no-repeat fixed}
+body{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(600px 420px at 50% 10%,rgba(227,11,44,.16),transparent 70%),linear-gradient(rgba(3,3,4,.72),rgba(3,3,4,.92)),url("bg-pont.jpg") center/cover no-repeat fixed}
 .wrap{max-width:440px;width:100%;padding:34px 26px 28px;border-radius:26px;background:rgba(8,9,11,.66);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .lhead{position:relative;width:220px;height:120px;margin:0 auto 10px}
-.logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100px;height:100px;border-radius:26px;display:block;box-shadow:0 18px 40px rgba(255,31,61,.25),0 0 0 1px rgba(255,255,255,.06);z-index:2}
+.logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100px;height:100px;border-radius:26px;display:block;box-shadow:0 18px 40px rgba(227,11,44,.25),0 0 0 1px rgba(255,255,255,.06);z-index:2}
 .pic{position:absolute;top:30px;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0;animation:lk-pic 3.6s ease-in-out infinite}
 .pic.p1{left:6px;animation-delay:0s}
 .pic.p2{right:6px;animation-delay:.5s}
@@ -28,20 +28,23 @@ body{min-height:100%;display:flex;align-items:center;justify-content:center;padd
 @keyframes lk-spin{0%{stroke-dashoffset:264;transform:rotate(0)}50%{stroke-dashoffset:70}100%{stroke-dashoffset:264;transform:rotate(360deg)}}
 h1{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
 p{font-size:14.5px;line-height:1.6;color:var(--sub);margin:0 0 6px}
-.code{display:inline-block;margin:14px 0 20px;padding:5px 12px;border-radius:999px;font:700 11.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#ff8a92;background:rgba(255,31,61,.1);border:1px solid rgba(255,31,61,.3)}
+.code{display:inline-block;margin:14px 0 20px;padding:5px 12px;border-radius:999px;font:700 11.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#ff2138;background:rgba(227,11,44,.1);border:1px solid rgba(227,11,44,.3)}
 .bar{height:4px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 22px}
-.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--red),#ff6680);animation:lk-bar 5s linear forwards}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--red),#e30b2c);animation:lk-bar 5s linear forwards}
 @keyframes lk-bar{to{width:100%}}
 .cd{font-weight:700;color:#fff}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
-a.btn,button.btn{appearance:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;font:700 14px/1 inherit;color:#fff;background:linear-gradient(135deg,var(--red),#ff5468);border:0;border-radius:999px;padding:13px 22px;box-shadow:0 10px 24px rgba(255,31,61,.3);transition:filter .2s,transform .2s,box-shadow .2s}
-a.btn:hover,button.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 14px 30px rgba(255,31,61,.4)}
+a.btn,button.btn{appearance:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;font:700 14px/1 inherit;color:#fff;background:linear-gradient(135deg,var(--red),#e30b2c);border:0;border-radius:999px;padding:13px 22px;box-shadow:0 10px 24px rgba(227,11,44,.3);transition:filter .2s,transform .2s,box-shadow .2s}
+a.btn:hover,button.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 14px 30px rgba(227,11,44,.4)}
 a.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);color:#f2f3f5;box-shadow:none}
 a.btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
 a.btn svg,button.btn svg{width:15px;height:15px;flex:none}
 small.foot{display:block;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#6b707a}
 </style>
-</head>
+<style id="ios-css">/* touche iOS légère : filet de lumière, ombre douce, appui qui s'enfonce et revient */
+html body :is(a,button){letter-spacing:-.012em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 .5px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.8)!important;transition:transform .38s cubic-bezier(.3,1.6,.5,1),background-color .2s,opacity .2s!important}
+html body :is(a,button):active{transform:scale(.955)!important;opacity:.86;transition-duration:.08s!important}
+</style></head>
 <body>
 <div class="wrap">
   <div class="lhead">
