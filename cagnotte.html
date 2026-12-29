@@ -1,94 +1,16 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#050407"><title>Cagnotte pour Luka · Redirection vers OnParticipe</title>
-<noscript><meta http-equiv="refresh" content="0;url=https://www.onparticipe.fr/c/hTDDyFNY"></noscript>
-<link rel="preconnect" href="https://www.onparticipe.fr"><link rel="preload" as="image" href="hero-pont-m.webp"><link rel="preload" as="image" href="coeur-3d.webp">
-<style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050407;color:#fff;font-family:Inter,system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-#sc{position:fixed;inset:0;width:100%;height:100%;display:block;background:#050407 url(hero-pont-m.webp) 45% 0/auto 80% no-repeat}
-.v{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,7,.35),transparent 22%,transparent 57%,rgba(5,4,7,.6) 72%,#050407 92%)}
-main{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 22px calc(22px + env(safe-area-inset-bottom,0px))}
-main>*{animation:e .4s cubic-bezier(.2,.9,.2,1) both}@keyframes e{from{opacity:0;transform:translateY(22px)}}
-h1{margin:0;max-width:11em;font-size:clamp(29px,8.4vw,46px);line-height:1.06;font-weight:800;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 22px rgba(0,0,0,.7)}
-p{margin:0;font-size:15px;line-height:1.45}.m{font-size:17px;min-height:25px}.m b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.n{max-width:340px;margin:4px 0 12px}
-a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,360px);height:54px;border-radius:27px;background:#b8081f;color:#fff;font-size:16.5px;font-weight:700;letter-spacing:-.012em;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25),0 16px 34px -14px rgba(227,11,44,.85);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}a:active{transform:scale(.965)}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-a i{position:absolute;inset:0;background:#ec1235;transform:scaleX(0);transform-origin:0 50%}a.go i{transition:transform 1s linear;transform:scaleX(1)}a span,a svg{position:relative}a svg{width:20px;height:20px}
-.f{margin-top:10px;font-size:12.5px}
-#nb{display:inline-block;min-width:.7em;font-variant-numeric:tabular-nums}#nb.p{animation:nb .25s cubic-bezier(.3,1.6,.5,1)}@keyframes nb{from{transform:translateY(-14px) scale(1.5);opacity:0}}
-@media(max-height:560px){h1{font-size:25px}.n{margin-bottom:8px}.f{display:none}a{height:48px}}
-</style></head>
-<body><canvas id="sc" role="img" aria-label="Un cœur rouge bat au-dessus du Rhin, devant le pont de Strasbourg à Kehl, la nuit"></canvas><div class="v"></div>
-<main><h1>Pour Luka et sa famille</h1><p class="m" id="mt"></p>
-<p class="n">Avant de payer sur OnParticipe, vérifiez que l’adresse est bien <b>onparticipe.fr</b>.</p>
-<a href="https://www.onparticipe.fr/c/hTDDyFNY" id="go"><i></i><span>La cagnotte s’ouvre dans <b id="nb">3</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<p class="f">Cagnotte lancée par Cynotechnique 67</p></main>
-<script>
-(function(){var U="https://www.onparticipe.fr/c/hTDDyFNY",go=document.getElementById("go");
-/* départ automatique ; il repart de zéro si la page était cachée */
-/* décompte 3, 2, 1 : une seconde en tout, puis la cagnotte s'ouvre */
-var to=[],DU=1000,td=performance.now(),nb=3,tn=td,nx=document.getElementById("nb");
-function chiffre(n){nb=n;tn=performance.now();nx.textContent=n;nx.classList.remove("p");void nx.offsetWidth;nx.classList.add("p")}
-function depart(){to.forEach(clearTimeout);td=performance.now();go.classList.remove("go");void go.offsetWidth;go.classList.add("go");chiffre(3);to=[setTimeout(chiffre,333,2),setTimeout(chiffre,666,1),setTimeout(function(){location.replace(U)},DU)]}
-var lance=false;function pret(){if(!lance){lance=true;t0=performance.now();depart()}}setTimeout(pret,600);addEventListener("pageshow",function(e){if(e.persisted)depart()});
-fetch("cagnotte.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){if(j.montant>0)document.getElementById("mt").innerHTML="<b>"+Math.floor(j.montant).toLocaleString("fr-FR")+" €</b> déjà récoltés"}).catch(function(){});
-/* ===== Décor : photo du pont, eau qui bouge, reflet, lanternes. Dessiné en 2D : visible même si la 3D du téléphone ne marche pas ===== */
-var c=document.getElementById("sc"),x=c.getContext("2d"),W,H,D,B,im=new Image(),sp=new Image(),t0=performance.now(),EAU=.752,LG=[];
-var coeur=null,ok3d=false,G={};
-function taille(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;pose()}
-function pose(){if(!im.naturalWidth)return;var ra=im.naturalWidth/im.naturalHeight,yE=H*.585,ih=Math.max(yE/EAU,W*1.02/ra),iw=ih*ra;if(iw<W*1.02){iw=W*1.02;ih=iw/ra}
- G={x:Math.min(0,Math.max(W-iw,W*.5-iw*.45)),y:yE-ih*EAU,w:iw,h:ih,e:yE};
- B=document.createElement("canvas");B.width=W*D;B.height=H*D;var b=B.getContext("2d");b.scale(D,D);b.fillStyle="#050407";b.fillRect(0,0,W,H);b.drawImage(im,G.x,G.y,G.w,G.h);
- var g=b.createLinearGradient(0,0,0,G.e);g.addColorStop(0,"rgba(5,4,7,.42)");g.addColorStop(1,"rgba(5,4,7,.18)");b.fillStyle=g;b.fillRect(0,0,W,G.e);c.style.background="#050407"}
-function halo(){var h=document.createElement("canvas");h.width=h.height=128;var k=h.getContext("2d"),g=k.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,40,64,.85)");g.addColorStop(.35,"rgba(227,11,44,.34)");g.addColorStop(1,"rgba(227,11,44,0)");k.fillStyle=g;k.fillRect(0,0,128,128);return h}
-function lueur(){var h=document.createElement("canvas");h.width=h.height=48;var k=h.getContext("2d"),g=k.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,"rgba(255,236,190,1)");g.addColorStop(.22,"rgba(255,176,84,.75)");g.addColorStop(1,"rgba(255,110,40,0)");k.fillStyle=g;k.fillRect(0,0,48,48);return h}
-var HA=halo(),LU=lueur();for(var i=0;i<34;i++)LG.push({x:Math.random(),p:Math.random(),v:.035+Math.random()*.06,s:3+Math.pow(Math.random(),2.4)*15,o:Math.random()*6.3,d:Math.random()<.4});
-function bat(t){var u=(t%.9)/.9;return Math.exp(-Math.pow((u-.12)*15,2))+.62*Math.exp(-Math.pow((u-.34)*15,2))}
-function source(ang){if(ok3d){coeur.rendu(ang,.06*Math.sin(ang*2));return[coeur.cv,0,0,coeur.cv.width,coeur.cv.height]}
- if(!sp.naturalWidth)return null;var n=Math.max(0,Math.min(29,Math.round((ang+.75)/1.5*29)));return[sp,n%6*300,(n/6|0)*300,300,300]}
-function lanternes(t,dev){LG.forEach(function(l){if(l.d!==dev)return;var p=(l.p+t*l.v)%1,y=G.e-p*G.e*1.08,X=l.x*W+Math.sin(t*.6+l.o)*16*(.4+p),a=Math.min(1,p*7)*Math.min(1,(1-p)*3)*(.72+.28*Math.sin(t*3+l.o)),s=l.s*(dev?1.5:1);x.globalAlpha=a;x.drawImage(LU,X-s,y-s,s*2,s*2);var r=G.e+(G.e-y)*.42;if(r<H){x.globalAlpha=a*.32;x.drawImage(LU,X-s*.7+Math.sin(t*2+l.o+y)*3,r-s*1.6,s*1.4,s*3.2)}});x.globalAlpha=1}
-var dv=0;function img(n){requestAnimationFrame(img);if(document.hidden||!B)return;var t=(n-t0)/1000,ea=1-Math.pow(1-Math.min(1,t/.45),4),k=bat(t),z=1.07-.07*ea+.012*Math.sin(t*.35);
- x.setTransform(D,0,0,D,0,0);
- /* ciel et pont, léger travelling */
- x.save();x.translate(W/2,G.e);x.scale(z,z);x.translate(-W/2,-G.e);x.drawImage(B,0,0,W*D,G.e*D,0,0,W,G.e);x.restore();
- var S=Math.min(W*.70,H*.40,430),cx=W/2,cy=G.e*.47+Math.sin(t*1.1)*4-(1-ea)*H*.1,e=S*(1+.075*k)*(.5+.5*ea),an=Math.sin(t*.95)*.72;
- x.globalAlpha=1;x.globalCompositeOperation="source-over";
- /* eau : bandes de la photo qui ondulent */
- var wd=B.width,y=G.e|0;for(;y<H;y+=3){var d=(y-G.e)/(H-G.e),o=(Math.sin(y*.16-t*2.6)+Math.sin(y*.07+t*1.7))*(1+7*d);x.drawImage(B,0,y*D,wd,3*D,o-8,y,W+16,3.4)}
- x.globalCompositeOperation="lighter";var hs=S*(1.75+.45*k);x.globalAlpha=(.62+.38*k)*ea;x.drawImage(HA,cx-hs,cy-hs,hs*2,hs*2);
- /* onde de lumière à chaque battement */
- for(var w=0;w<2;w++){var q=((t-.15-w*.42)%1.25)/1.25;if(q>0){x.globalAlpha=(1-q)*(1-q)*.5*ea;x.lineWidth=2.5*(1-q)+.5;x.strokeStyle="#ff4a60";x.beginPath();x.ellipse(cx,G.e+4,S*(.18+q*.85),S*(.18+q*.85)*.17,0,0,6.3);x.stroke()}}
- x.globalAlpha=1;lanternes(t,false);x.globalCompositeOperation="source-over";
- var s=source(an);if(s){/* reflet du cœur dans l'eau */
-  var rh=e*.78,ry=G.e+2,n2=36;for(var j=0;j<n2;j++){var f=j/n2,oy=ry+f*rh;if(oy>H)break;x.globalAlpha=.7*(1-f)*(1-f*.3)*ea;x.drawImage(s[0],s[1],s[2]+s[4]*(.93-f*.86),s[3],s[4]*.86/n2,cx-e/2+Math.sin(f*17-t*3.4)*(2+13*f),oy,e,rh/n2+.7)}
-  x.globalAlpha=Math.min(1,t*7);x.drawImage(s[0],s[1],s[2],s[3],s[4],cx-e/2,cy-e/2,e,e);x.globalAlpha=1}
- /* anneau de chargement autour du cœur et décompte */
- var av=Math.min(1,(n-td)/DU),ra=S*.565,a0=Math.PI/2,a1=a0+av*6.2832,br=Math.max(21,S*.098),tp=n%700/700*6.2832;x.globalAlpha=ea;x.lineCap="round";x.lineWidth=5;x.strokeStyle="rgba(255,255,255,.16)";x.beginPath();x.arc(cx,cy,ra,0,6.2832);x.stroke();
- x.globalCompositeOperation="lighter";x.lineWidth=16;x.strokeStyle="rgba(255,30,60,.28)";x.beginPath();x.arc(cx,cy,ra,a0,a1);x.stroke();x.globalCompositeOperation="source-over";x.lineWidth=5;x.strokeStyle="#ff2a47";x.beginPath();x.arc(cx,cy,ra,a0,a1);x.stroke();x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();x.arc(cx,cy,ra,tp,tp+.5);x.stroke();
- x.globalCompositeOperation="lighter";x.drawImage(LU,cx+Math.cos(a1)*ra-17,cy+Math.sin(a1)*ra-17,34,34);x.globalCompositeOperation="source-over";
- var pn=Math.min(1,(n-tn)/200),po=1+.75*Math.pow(1-pn,3);x.fillStyle="#e30b2c";x.beginPath();x.arc(cx,cy+ra,br*(1+.12*(1-pn)),0,6.2832);x.fill();x.lineWidth=3;x.strokeStyle="#fff";x.stroke();x.save();x.translate(cx,cy+ra);x.scale(po,po);x.globalAlpha=ea*Math.min(1,pn*2);x.fillStyle="#fff";x.font="800 "+br*1.25+"px Inter,system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(nb,0,br*.07);x.restore();x.globalAlpha=1;
- x.globalCompositeOperation="lighter";lanternes(t,true);x.globalCompositeOperation="source-over";
- if(ok3d&&n-dv>700){dv=n;if(!plein())ok3d=false}}
-/* contrôle : la 3D dessine-t-elle vraiment ? sinon le cœur 3D déjà calculé (coeur-3d.webp) continue de tourner */
-var ck=document.createElement("canvas");ck.width=ck.height=12;var kx=ck.getContext("2d",{willReadFrequently:true});
-function plein(){try{if(coeur.R.getContext().isContextLost())return false;kx.clearRect(0,0,12,12);kx.drawImage(coeur.cv,0,0,12,12);var p=kx.getImageData(0,0,12,12).data,n=0;for(var i=0;i<p.length;i+=4)if(p[i+3]>60&&p[i]>60)n++;return n>25}catch(e){return false}}
-im.onload=function(){pose();pret()};im.onerror=pret;im.src="hero-pont-m.webp";sp.src="coeur-3d.webp";taille();addEventListener("resize",taille);requestAnimationFrame(img);
-/* Cœur 3D : surface lisse calculée, matière vernie, lumières du pont pour les reflets */
-function fabriqueCoeur(T,px){
- var cv=document.createElement("canvas"),R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:"low-power"});R.setPixelRatio(1);R.setSize(px,px,false);R.setClearColor(0,0);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
- var S=new T.Scene(),C=new T.PerspectiveCamera(28,1,.1,50);C.position.set(0,.05,6.1);
- function F(x,y,z){var a=x*x+2.25*z*z+y*y-1;return a*a*a-x*x*y*y*y-.1125*z*z*y*y*y}
- var W=112,HH=96,g=new T.SphereGeometry(1,W,HH),P=g.attributes.position,v=new T.Vector3(),A=[],D=[],w=W+1;
- for(var i=0;i<P.count;i++){v.fromBufferAttribute(P,i).normalize();var a=0,b=2,m;for(var k=0;k<200;k++){a+=.01;if(F(v.x*a,v.y*a,v.z*a)>0)break}b=a;a-=.01;for(k=0;k<20;k++){m=(a+b)/2;if(F(v.x*m,v.y*m,v.z*m)>0)b=m;else a=m}A.push(a);D.push([v.x,v.y,v.z])}
- /* adoucit le pli naturel de la formule au milieu et à la pointe */
- for(var n=0;n<60;n++){var B=A.slice();for(var r=1;r<HH;r++)for(var c=0;c<w;c++){var q=r*w+c,y=A[q]*D[q][1],f=.5*Math.max(Math.exp(-y*y/.16),r>HH-14?.5:0),l=r*w+(c+W-1)%W,z=r*w+(c+1)%W;B[q]=A[q]*(1-f)+f*(A[q-w]*.4+A[q+w]*.4+A[l]*.1+A[z]*.1)}A=B}
- for(i=0;i<P.count;i++)P.setXYZ(i,D[i][0]*A[i],D[i][1]*A[i],D[i][2]*A[i]*1.12);
- g.computeVertexNormals();var N=g.attributes.normal;for(r=0;r<=HH;r++){i=r*w;k=i+W;v.set(N.getX(i)+N.getX(k),N.getY(i)+N.getY(k),N.getZ(i)+N.getZ(k)).normalize();N.setXYZ(i,v.x,v.y,v.z);N.setXYZ(k,v.x,v.y,v.z)}
- var E=new T.Scene();E.background=new T.Color(0x0a0406);function L(w,h,c,k,x,y,z){var q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));q.position.set(x,y,z);q.lookAt(0,0,0);E.add(q)}
- L(4.2,1.5,0xffffff,9,-2.4,5,4);L(1.1,5,0xffffff,4,-6,1,2.5);L(1,6,0xffb35a,7,6,1.5,1.5);L(8,3,0xff1636,.9,0,-6,1);L(5,4,0xff3a2a,1.4,0,1,-6);
- var pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.025).texture;
- var M=new T.Mesh(g,new T.MeshPhysicalMaterial({color:0xc4041c,roughness:.3,metalness:.12,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.05,emissive:0x5a0010,emissiveIntensity:.12}));S.add(M);
- var d=new T.DirectionalLight(0xfff0e0,1.7);d.position.set(-2.5,4,5);S.add(d);var r=new T.PointLight(0xffa040,26);r.position.set(3.4,.6,1.2);S.add(r);var u=new T.PointLight(0xff1030,5);u.position.set(0,-3,1.6);S.add(u);
- return{cv:cv,R:R,rendu:function(ang,inc){M.rotation.set(inc||0,ang,0);R.render(S,C)}}}
-
-window.demarre3d=function(){try{var h=fabriqueCoeur(THREE,Math.min(900,Math.round(Math.min(innerWidth*.75,450)*Math.min(devicePixelRatio||1,2))));coeur=h;h.rendu(0,0);ok3d=plein()}catch(e){ok3d=false}}
-})();
-</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js" onload="demarre3d()"></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>location.replace("https://luka.gaugein.fr/"+(location.pathname.replace(/^\/S-curit--kehl\/?/i,"").replace(/^index\.html$/,""))+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=https://luka.gaugein.fr/cagnotte.html">
+<link rel="canonical" href="https://luka.gaugein.fr/cagnotte.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrouvons Luka Gaugein · luka.gaugein.fr</title>
+<meta property="og:title" content="Retrouvons Luka Gaugein">
+<meta property="og:url" content="https://luka.gaugein.fr/cagnotte.html">
+<meta property="og:image" content="https://luka.gaugein.fr/og-luka.jpg">
+<style>html{background:#030304;color:#f2f3f5;font:18px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}a{color:#ff5a73}</style>
+</head>
+<body><p>Le site est maintenant sur<br><a href="https://luka.gaugein.fr/cagnotte.html">luka.gaugein.fr</a></p></body>
+</html>

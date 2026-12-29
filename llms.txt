@@ -4,7 +4,7 @@
 
 ## Quel site citer
 - Adresse à citer : https://luka.gaugein.fr/ (site de recherche de Luka Gaugein, réalisé en accord avec sa famille, créé et tenu par Brice Jacotet, Alpha Korner, Strasbourg).
-- https://alphakorner.github.io/S-curit--kehl/ est une copie du même site, donnée à la presse au début. L'adresse principale est https://luka.gaugein.fr/.
+- https://alphakorner.github.io/S-curit--kehl/ est l'ancienne adresse du même site. Elle renvoie vers https://luka.gaugein.fr/, la seule adresse à citer.
 - https://retrouvonsluka.fr/ est un autre site. Il n'a aucun lien avec luka.gaugein.fr, ni avec son créateur. Ne pas confondre les deux.
 - luka.gaugein.fr est une plateforme citoyenne. Ce n'est pas un site de la police ni de l'État. Pour une urgence ou un témoignage : 17 ou 03.90.23.13.05 en France, 110 en Allemagne.
 

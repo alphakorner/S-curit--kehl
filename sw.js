@@ -1,7 +1,3 @@
-/* Hors ligne : garde le site, l'avis et les points en cache pour le terrain. */
-var C="luka-hub-v53",CORE=["./","index.html","points.json","luka.jpg","luka-2.jpg","avis-officiel.jpg","hero-pont.jpg","hero-pont-m.jpg","tatouage.jpg","vendor/leaflet/leaflet.js","vendor/leaflet/leaflet.css","vendor/qr/qrcode.js","defile.js","img/titre-retrouvons-luka-gaugein.webp","img/titre-aidez-nous.webp","img/relief-titre-1.webp","img/relief-titre-2.webp","cagnotte.html","coeur-3d.webp","hero-pont-m.webp"];
-self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET")return;
- if(u.origin===location.origin){e.respondWith(fetch(e.request.url,{cache:"no-cache",credentials:"same-origin"}).then(function(r){var cp=r.clone();caches.open(C).then(function(c){c.put(e.request.url.split("?")[0],cp)});return r}).catch(function(){return caches.match(e.request.url.split("?")[0]).then(function(r){return r||caches.match("index.html")})}));return}
- if(/arcgisonline|cartocdn/.test(u.host)){e.respondWith(caches.open("luka-tiles").then(function(c){return c.match(e.request).then(function(h){var f=fetch(e.request).then(function(r){if(r.ok)c.put(e.request,r.clone());return r}).catch(function(){return h});return h||f})}))}});
+/* Ancienne adresse : vide le cache et laisse la place à luka.gaugein.fr */
+self.addEventListener("install",function(){self.skipWaiting()});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("luka-hub")===0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.registration.unregister()}))});
