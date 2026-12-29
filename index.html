@@ -2164,4 +2164,4 @@ var P=document.createElement("li");P.className="ch-pg";P.setAttribute("aria-hidd
 function up(){q=false;var y=innerHeight*.5,r=L.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;P.style.transform="scaleY("+Math.max(0,Math.min(1,(y-r.top)/r.height))+")";var c=-1;I.forEach(function(l,i){var t=l.getBoundingClientRect().top+12<y;if(t)c=i;l.classList.toggle("ch-vu",t)});I.forEach(function(l,i){l.classList.toggle("ch-ici",i===c)})}
 function go(){if(!q){q=true;requestAnimationFrame(up)}}addEventListener("scroll",go,{passive:true});addEventListener("resize",go);up()})();
 </script>
-</body></html>
+<script src="defile.js"></script></body></html>
