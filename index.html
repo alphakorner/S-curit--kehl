@@ -968,6 +968,22 @@ html#lkh body #chronoL>li.ch-pg{position:absolute!important;left:15px;top:6px;bo
 html#lkh body .don,html#lkh body .don.mini{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:460px;margin-left:auto;margin-right:auto;padding:22px 18px 18px}
 html#lkh body .don .don-h,html#lkh body .don.mini .don-h{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center}html#lkh body .don .don-h>span:last-child{text-align:center}
 html#lkh body .don .don-b,html#lkh body .don.mini .don-b{flex:none;width:100%;max-width:330px;margin:0 auto;justify-content:center;gap:9px;padding:5px 14px}html#lkh body .don .don-tx{flex:none;text-align:center}html#lkh body .don .don-ar{margin:0;flex:none}
+/* fiche en grand sur ordinateur : pleine largeur, la carte juste en dessous */
+@media(min-width:901px){html#lkh body .lk-grid{grid-template-columns:minmax(0,1fr)!important;gap:28px}
+html#lkh body .lk-grid>.av{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;width:100%;max-width:none;margin:18px 0 0;padding:0 0 14px;align-content:start}
+html#lkh body .av>*{grid-column:1/-1;margin:0 14px!important;min-width:0}html#lkh body .av>.av-h{margin:0!important;padding:20px}
+html#lkh body .av .av-h strong{font-size:clamp(2.4rem,4.6vw,3.4rem)}html#lkh body .av .av-h span{font-size:1rem}
+html#lkh body .av>.av-id{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:28px;padding:14px;border-radius:16px;align-items:center}
+html#lkh body .av .av-ph{gap:14px}html#lkh body .av .av-id h2{font-size:clamp(2.4rem,4.8vw,3.6rem);letter-spacing:-.03em}html#lkh body .av .av-age{font-size:1.4rem!important;margin:12px 0!important}html#lkh body .av .av-id p{font-size:1.08rem}
+html#lkh body .av>.av-g{grid-template-columns:repeat(5,minmax(0,1fr))}html#lkh body .av .av-g div:last-child{grid-column:auto}html#lkh body .av .av-g div{padding:16px 8px}html#lkh body .av .av-g dd{font-size:1.05rem}
+html#lkh body .av section{padding:0 20px 20px;font-size:1rem}html#lkh body .av section h3{margin:0 -20px 16px;padding:12px;font-size:.85rem}html#lkh body .av .av-n{font-size:.88rem}html#lkh body .av .av-w{font-size:.92rem;padding:12px 14px!important}
+html#lkh body .av .av-o{flex-wrap:nowrap;gap:16px;margin-top:14px}html#lkh body .av .av-o figure{flex:1 1 0;width:auto;max-width:190px}html#lkh body .av .av-o figcaption{font-size:.85rem;margin-top:8px}
+html#lkh body .av>.av-t{grid-column:span 5;margin-right:0!important;align-content:start;justify-content:flex-start;gap:12px}html#lkh body .av .av-t img{width:min(100%,280px);height:auto;aspect-ratio:3/2}html#lkh body .av .av-t div p{font-size:1.1rem}
+html#lkh body .av>.av-t+section{grid-column:span 7;margin-left:0!important}html#lkh body .av>.av-t+section ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}html#lkh body .av>.av-t+section li{margin:0;padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}html#lkh body .av .av-j{font-size:.95rem;padding:14px!important}
+html#lkh body .av>.av-c{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:center;padding:20px;font-size:1.02rem}html#lkh body .av>.av-c>p{margin:0!important}html#lkh body .av>.av-c>p:first-child{grid-column:1/-1}html#lkh body .av .av-c .av-big{margin:0;font-size:1.5rem!important;padding:16px!important}
+html#lkh body .av :is(.av-g dd,.av-id p,li,.av-n,.av-w,.av-j,.av-o figcaption){text-wrap:balance}
+html#lkh body .av .av-t>a{display:block;text-align:center}html#lkh body .av .av-t img{margin:0 auto}html#lkh body .av>.av-t+section{display:flex;flex-direction:column}html#lkh body .av>.av-t+section ul{flex:1;grid-auto-rows:1fr}
+html#lkh body .lk-map-card:not(.big) #lkMap{flex-basis:460px!important;height:460px!important}html#lkh body .lk-map-card.cy:not(.big){padding:0 16px 20px!important}}
 /* réglages de mise en page */
 html#lkh body .av-c a{white-space:nowrap}
 @media(max-width:400px){html#lkh body .lk-grp a{padding-inline:8px!important;min-width:0}html#lkh body .lk-grp>div:not(.g4){grid-template-columns:minmax(0,1fr)!important}html#lkh body .lk-grp a b{white-space:nowrap}html#lkh body .lk-hot{gap:12px!important;padding:16px 14px!important}html#lkh body .lk-hot b{font-size:clamp(19px,7.200vw,29px)!important;letter-spacing:-.02em!important;white-space:nowrap}}

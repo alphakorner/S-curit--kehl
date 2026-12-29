@@ -1,6 +1,6 @@
 name: Montant de la cagnotte
 # GitHub ne sait pas lancer une tâche toutes les 2 minutes : chaque lancement reste donc actif 55 minutes
-# et vérifie le montant toutes les 2 minutes. Le lancement suivant attend son tour, puis prend le relais.
+# et vérifie le montant toutes les 2 minutes, puis se relance lui-même. L'horaire ci-dessous sert de secours.
 on:
   schedule:
     - cron: "7,27,47 * * * *"
@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: cagnotte
   cancel-in-progress: false
@@ -38,3 +39,7 @@ jobs:
             fi
             sleep 120
           done
+      - name: Se relancer pour la suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cagnotte.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
