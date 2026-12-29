@@ -21,7 +21,7 @@
 .don-f{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12.500px;line-height:1.4;color:#fff}.don-f svg{flex:none;width:14px;height:14px}
 .don.mini{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;border-radius:18px;margin:18px auto}.don.mini .don-h{flex:1 1 210px;gap:12px}.don.mini .don-h b{font-size:15.500px}.don.mini small strong{font-weight:800}.don.mini .don-ic{width:42px;height:42px}.don.mini .don-b{flex:1 0 128px;min-height:46px;padding:0 16px;font-size:15px;border-radius:12px}
 /* animations réduites (économie de batterie) : le mouvement laisse place à une lueur douce */
-@media(prefers-reduced-motion:reduce){.don-ic svg{animation:none!important}.don-ic:after{transform:none!important;animation:donLueur 3s ease-in-out infinite!important}.don-b:before{display:none}}
+@media not all{.don-ic svg{animation:none!important}.don-ic:after{transform:none!important;animation:donLueur 3s ease-in-out infinite!important}.don-b:before{display:none}}
 
 html,body{margin:0;background:#08090c;color:#fff;font-family:Inter,system-ui,sans-serif}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
 .don{width:100%;box-sizing:border-box;margin:0}.txt{margin:18px 0;font-size:15.5px;line-height:1.55;color:#fff}.pr{height:4px;margin:0 0 18px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.pr i{display:block;height:100%;background:#ffcf3f;transform-origin:left;animation:pr 1.8s linear both}@keyframes pr{from{transform:scaleX(0)}}
