@@ -125,6 +125,7 @@ td code{font-size:12px;color:#c9cbd3}
 <nav id="snav">
  <a href="#home" data-r="home"><span>🏠</span>Accueil</a>
  <a href="#inbox" data-r="inbox"><span>✉️</span>Messagerie<em id="nI" class="ib-badge"></em></a>
+ <a href="#carte" data-r="carte"><span>🗺️</span>Carte</a>
  <a href="#visits" data-r="visits"><span>👥</span>Visiteurs<em id="nV"></em></a>
  <a href="#geo" data-r="geo"><span>📍</span>Positions GPS acceptées<em id="nG"></em></a>
  <a href="#subs" data-r="subs"><span>📧</span>Abonnés e-mails<em id="nS"></em></a>
@@ -432,7 +433,7 @@ function dlBlob(b,name){var a=document.createElement("a");a.href=URL.createObjec
 function bkDay(){return new Date().toISOString().slice(0,10)}
 function saveContacts(){if(bkRun)return;bkRun=true;var out={},T=[["subscribers","created_at","id"],["testimonies","created_at","id"],["client_notes","client_id"],["client_tags","client_id","tag"],["geo_trail","created_at","id"]],i=0;
  function next(){if(i>=T.length)return;var t=T[i++],L=out[t[0]]=[];bkSay("bkCt","Lecture : "+t[0]+"…");
-  function pg(){return bkTry(function(){var q=sb.from(t[0]).select("*");for(var k=1;k<t.length;k++)q=q.order(t[k],{ascending:true});return q.range(L.length,L.length+PG-1)},0).then(function(R){R.forEach(function(x){L.push(x)});return R.length===PG?pg():next()})}return pg()}
+  function pg(){return bkTry(function(){var q=sb.from(t[0]).select("*");if(t[0]==="client_notes")q=q.neq("client_id","cfg:carte");for(var k=1;k<t.length;k++)q=q.order(t[k],{ascending:true});return q.range(L.length,L.length+PG-1)},0).then(function(R){R.forEach(function(x){L.push(x)});return R.length===PG?pg():next()})}return pg()}
  next().then(function(){dlBlob(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),"contacts-luka-"+bkDay()+".json");bkSay("bkCt",fmt(out.subscribers.length)+" abonnés, "+fmt(out.testimonies.length)+" témoignages, "+fmt(out.geo_trail.length)+" positions, "+fmt(out.client_notes.length)+" notes");bkRun=false},function(e){bkSay("bkCt","Échec : "+(e.message||e)+". Réessaie.");bkRun=false})}
 function saveHistory(){if(bkRun)return;bkRun=true;BK=null;$("bkS").hidden=true;var cut=new Date(Date.now()-6e5).toISOString(),cur=null,last={},n=0,t0=0,lock=null;
  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(l){lock=l},function(){})}catch(e){}
@@ -505,6 +506,7 @@ if(!READY){fbarUI();route()}
 })();
 </script>
 <script src="admin-inbox.js"></script>
+<script src="admin-carte.js"></script>
 <script src="admin-subs.js"></script>
 <script src="admin-clients.js"></script>
 <script src="defile.js"></script></body></html>
