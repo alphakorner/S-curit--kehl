@@ -1,0 +1,36 @@
+name: Robot de la carte
+# Écrit sur la carte publique les cases publiées depuis l'admin. Reste actif 5 h 40, puis passe le relais.
+# L'horaire sert de secours si un relais échoue : tant qu'un robot tourne, le suivant attend son tour.
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/robot-carte.mjs", ".github/workflows/carte.yml"]
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency:
+  group: carte
+  cancel-in-progress: false
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recevoir et publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOSSIER: test/
+        run: node .github/robot-carte.mjs
+      - name: Passer le relais
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sleep 5; gh workflow run carte.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"

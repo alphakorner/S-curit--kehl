@@ -27,7 +27,12 @@ function vu(k){return D[k]&&D[k]!=="."?D[k]:eff(k)}
 function pose(k,v,J){if(!(k in J))J[k]=D[k]||"";var n;if(v===".")n=pub(k)==="."?"":".";else n=v===eff(k)?"":v;if(n)D[k]=n;else delete D[k]}
 function peint(L,v){if(!L.length)return 0;var J={},n=0;L.forEach(function(k){if(!k)return;if(vide&&K.couv(+vu(k)))return;pose(k,v,J);n++});return fini(J)?n:0}
 function fini(J){var ch=Object.keys(J).some(function(k){return(D[k]||"")!==J[k]});if(ch){U.push(J);if(U.length>80)U.shift();RE=[];garde()}dessine();return ch}
-function garde(){try{localStorage.setItem(CLE,JSON.stringify(D))}catch(e){}ui()}
+var TPS=0;try{TPS=+localStorage.getItem("lk_ed_t")||0}catch(e){}
+function local(){try{localStorage.setItem(CLE,JSON.stringify(D));localStorage.setItem("lk_ed_t",TPS)}catch(e){}ui()}
+function garde(){TPS=Date.now();local();P.carte.garde(D,TPS)}
+/* reprend le brouillon le plus récent, quel que soit l'appareil ; un ancien brouillon local jamais partagé est complété, jamais effacé */
+function reprend(){return P.carte.reprend().then(function(o){var n=Object.keys(D).length;if(o&&o.t>TPS&&(TPS||!n)){D=o.D;TPS=o.t;U=[];RE=[];local();dessine();return Object.keys(D).length}
+ if(n&&(!o||!TPS||o.t<TPS)){if(o&&!TPS)Object.keys(o.D).forEach(function(k){if(!(k in D))D[k]=o.D[k]});if(!TPS)garde();else P.carte.garde(D,TPS);dessine()}return 0})}
 function bascule(de,vers){var J=de.pop();if(!J)return;var R={};Object.keys(J).forEach(function(k){R[k]=D[k]||"";if(J[k])D[k]=J[k];else delete D[k]});vers.push(R);garde();dessine()}
 
 /* ---------- dessin du brouillon ---------- */
@@ -127,7 +132,7 @@ var bd=document.createElement("div");bd.id="edB";bd.className="edB ed-g";bd.hidd
 var Vv=document.createElement("div");Vv.className="edV";document.body.appendChild(Vv);var PN=document.createElement("section");PN.className="edP ed-g";PN.setAttribute("role","dialog");document.body.appendChild(PN);
 function pan2(t,h){if(!t){PN.classList.remove("on");Vv.classList.remove("on");return}PN.innerHTML="<h2>"+t+'<button type="button" data-fx aria-label="Fermer">'+svg('<path d="M18 6 6 18M6 6l12 12"/>')+"</button></h2>"+h;PN.scrollTop=0;PN.classList.add("on");Vv.classList.add("on");PN.querySelector("[data-fx]").onclick=function(){pan2(null)}}
 Vv.onclick=function(){pan2(null)};addEventListener("keydown",function(e){if(e.key==="Escape")pan2(null);if(/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName||""))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?bascule(RE,U):bascule(U,RE)}var i=+e.key;if(!e.ctrlKey&&!e.metaKey&&i>=1&&i<=OUT.length)choix(OUT[i-1][0])});
-var tt=0;function dit(t){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){x.classList.remove("on")},2600)}
+var tt=0;function dit(t,ms){var x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){x.classList.remove("on")},ms||2600)}
 function ui(){var n=Object.keys(D).length;T.querySelector('[data-t="u"]').disabled=!U.length;T.querySelector('[data-t="r"]').disabled=!RE.length;var p=T.querySelector(".pub");p.disabled=!n||envoi;p.textContent=envoi?"Envoi…":n?"Publier ("+K.nf(n)+")":"Publier";
  B.querySelectorAll("[data-y]").forEach(function(b){var o=b.dataset.y===type;b.classList.toggle("on",o);b.setAttribute("aria-checked",o)});B.querySelectorAll("[data-o]").forEach(function(b){var o=b.dataset.o===tool;b.classList.toggle("on",o);b.setAttribute("aria-checked",o)});
  var o=$("edO");o.innerHTML=tool==="move"?"":(tool==="pin"?"<span>Taille</span>"+[1,3,5].map(function(t){return'<button type="button" data-s="'+t+'" class="'+(t===taille?"on":"")+'">'+t+" × "+t+"</button>"}).join(""):"")+(tool!=="case"?'<button type="button" data-v class="'+(vide?"on":"")+'" aria-pressed="'+vide+'">Garder ce qui est couvert</button>':"<span>Touchez une case. Deux doigts pour bouger.</span>")+'<span class="sp"></span>'+(n?'<button type="button" data-z>Vider</button>':"");o.style.display=o.innerHTML?"":"none";
@@ -142,21 +147,20 @@ function pNum(){pan2("Cocher par numéros","<p>Un secteur par ligne. « L-09 » 
 function pDes(){dessins();pan2("Dessins reçus",DS.length?"<p>Secteurs dessinés par les visiteurs. Touchez-en un pour le voir sur la carte.</p>"+DS.map(function(x){var n=reste(x);return'<button type="button" class="li" data-d="'+K.esc(x.id)+'"><span><b>'+K.esc(x.nom)+"</b><small>"+K.esc(x.quand)+" · "+(x.d.f?"fait et fini":"en partie")+" · "+K.esc(x.l.slice(0,4).map(function(y){return y.s}).join(", "))+(x.l.length>4?"…":"")+"</small></span><em"+(n?"":' class="k"')+">"+(n?K.nf(n)+" à colorier":"Déjà couvert")+"</em></button>"}).join(""):"<p>Aucun secteur dessiné pour l’instant. Ils apparaîtront ici dès leur arrivée.</p>");PN.onclick=function(e){var b=e.target.closest("[data-d]");if(b)voir(b.dataset.d)}}
 function pHis(){pan2("Historique",'<p id="edH">Chargement…</p>');PN.onclick=null;P.carte.histo().then(function(L){if(!$("edH"))return;if(!L.length){$("edH").textContent="Rien n’a encore été publié depuis l’admin.";return}$("edH").textContent="Chaque publication est gardée. Revenir à une version remet toute la carte dans cet état.";
   $("edH").insertAdjacentHTML("afterend",L.map(function(x,i){return'<div class="li"><span><b>'+K.esc(x.t)+"</b><small>"+K.esc(x.d)+"</small></span>"+(i?'<button type="button" class="go n" style="width:auto;margin:0;padding:0 14px;min-height:40px" data-h="'+K.esc(x.s)+'">Revenir</button>':'<em class="k">En ligne</em>')+"</div>"}).join(""));
-  PN.onclick=function(e){var b=e.target.closest("[data-h]");if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent="Confirmer";b.classList.add("b");return}b.disabled=true;b.textContent="…";P.carte.revenir(b.dataset.h).then(function(o){K.maj(o);pan2(null);dit("Version remise en ligne.")},err)}},err);
+  PN.onclick=function(e){var b=e.target.closest("[data-h]");if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent="Confirmer";b.classList.add("b");return}b.disabled=true;b.textContent="…";dit("Retour en cours, une minute environ.",6000);P.carte.revenir(b.dataset.h).then(function(o){K.maj(o);pan2(null);dit("Version remise en ligne.")},err)}},err);
  function err(e){if($("edH"))$("edH").textContent=e.message||String(e)}}
 function bilan(){var C={};Object.keys(D).forEach(function(k){C[D[k]]=(C[D[k]]||0)+1});return TY.filter(function(t){return C[t[0]]}).map(function(t){return[t,C[t[0]]]})}
-function pPub(){var L=bilan();if(!L.length)return;if(!P.carte.pret()){P.carte.regler();return}
- pan2("Publier pour tout le monde",L.map(function(x){return'<div class="li" style="min-height:44px"><i style="width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.6);background:'+x[0][2]+'"></i><span><b>'+x[0][1]+"</b></span><b>"+K.nf(x[1])+" case"+(x[1]>1?"s":"")+"</b></div>"}).join("")+'<button type="button" class="go" id="edG">Publier maintenant</button><p id="edE" role="status" style="margin-top:10px"></p>');PN.onclick=null;
- $("edG").onclick=function(){envoi=true;ui();this.disabled=true;this.textContent="Envoi…";var S={};Object.keys(D).forEach(function(k){S[k]=D[k]});var g=this;
-  P.carte.publier(S,L.map(function(x){return x[1]+" "+x[0][1].toLowerCase()}).join(", ")).then(function(o){envoi=false;
-    /* ce qui a été coché pendant l'envoi reste dans le brouillon */
-    Object.keys(S).forEach(function(k){if(D[k]===S[k])delete D[k]});U=[];RE=[];K.maj(o);garde();dessine();pan2(null);dit("Enregistré. Mise en ligne en cours…");P.carte.attendre(o.n).then(function(ok){dit(ok?"En ligne pour tout le monde.":"Enregistré. La mise en ligne prend plus de temps que d’habitude.")})},
-   function(e){envoi=false;ui();g.disabled=false;g.textContent="Réessayer";$("edE").textContent=(e.message||e)+" Votre brouillon est gardé.";if(e.cle)P.carte.regler(e.message)})}}
+function pPub(){var L=bilan();if(!L.length||envoi)return;envoi=true;ui();var S={};Object.keys(D).forEach(function(k){S[k]=D[k]});
+ dit("Envoi de "+L.map(function(x){return K.nf(x[1])+" "+x[0][1].toLowerCase()}).join(", ")+". En ligne dans une minute environ.",6000);
+ P.carte.publier(S).then(function(o){envoi=false;
+   /* ce qui a été coché pendant l'envoi reste dans le brouillon */
+   Object.keys(S).forEach(function(k){if(D[k]===S[k])delete D[k]});U=[];RE=[];K.maj(o);garde();dessine();dit("C’est en ligne pour tout le monde.",5000)},
+  function(e){envoi=false;ui();pan2("Pas encore publié","<p>"+K.esc(e.message||e)+"</p><p>Rien n’est perdu : vos cases sont gardées. Touchez « Publier » pour réessayer.</p>")})}
 /* la carte en ligne a changé (autre appareil) : le brouillon ne garde que ce qui diffère encore */
-K.onov=function(){Object.keys(D).forEach(function(k){if(D[k]==="."?pub(k)===".":D[k]===eff(k))delete D[k]});garde();dessine()};
+K.onov=function(){Object.keys(D).forEach(function(k){if(D[k]==="."?pub(k)===".":D[k]===eff(k))delete D[k]});local();dessine()};
 
 /* ---------- départ ---------- */
 P.carte.outil={dessins:function(){dessins()},voir:voir};
-(function go(){if(!K.pret()||!map.isStyleLoaded()&&!map.getLayer("num-l"))return setTimeout(go,150);couches();choix("case");dessine();dessins();var id=P.carte.demande();if(id)voir(id);else{var v=null;try{v=JSON.parse(localStorage.getItem("lk_ed_vue")||"null")}catch(e){}if(v)map.jumpTo({center:v.c,zoom:v.z});else K.core(0)}
- map.on("moveend",function(){var c=map.getCenter();try{localStorage.setItem("lk_ed_vue",JSON.stringify({c:[c.lng,c.lat],z:map.getZoom()}))}catch(e){}});window.LKE.pret=1;window.LKE.D=function(){return D};window.LKE.lire=lire})();
+(function go(){if(!K.pret()||!map.isStyleLoaded()&&!map.getLayer("num-l"))return setTimeout(go,150);couches();choix("case");dessine();dessins();reprend().then(function(n){if(n)dit("Brouillon repris : "+K.nf(n)+" cases.")});var id=P.carte.demande();if(id)voir(id);else{var v=null;try{v=JSON.parse(localStorage.getItem("lk_ed_vue")||"null")}catch(e){}if(v)map.jumpTo({center:v.c,zoom:v.z});else K.core(0)}
+ map.on("moveend",function(){var c=map.getCenter();try{localStorage.setItem("lk_ed_vue",JSON.stringify({c:[c.lng,c.lat],z:map.getZoom()}))}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden&&!envoi&&!G)reprend()});window.LKE.pret=1;window.LKE.D=function(){return D};window.LKE.lire=lire})();
 })();
