@@ -11,7 +11,7 @@ try{var se=JSON.parse(localStorage.getItem("lk_sess")||"null");if(!se||!se.id||N
 function alive(){try{localStorage.setItem("lk_sess",JSON.stringify({id:SID,last:Date.now()}))}catch(e){}}
 setInterval(function(){if(!document.hidden)alive()},6e4);
 var PAGE=location.pathname.replace(/.*\//,"")||"index.html";
-function send(t,row,keep){return fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+t,{method:"POST",keepalive:!!keep,headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})}
+function send(t,row,keep){var q=row.meta&&row.meta.rid||(t==="testimonies"?SID:"");return fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+t,{method:"POST",keepalive:!!keep,headers:{"apikey":C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal","X-Client-Info":"luka-web"+(q?"/"+q:"")},body:JSON.stringify(row)})}
 function post(t,row,keep,base){if(!ON)return Promise.resolve(false);alive();if(CID&&row.client_id===undefined)row.client_id=CID;
  try{return send(t,row,keep).then(function(r){if(r.ok)return true;if(t==="subscribers"&&r.status===409)return"dup";/* adresse déjà inscrite : ce n'est pas une panne */if(r.status===400){var b=base||{};if(!base){for(var k in row)if(k!=="client_id")b[k]=row[k]}else if(row.session_id)b.session_id=row.session_id;return send(t,b,keep).then(function(r2){return r2.ok||(t==="subscribers"&&r2.status===409?"dup":false)})}return false}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
 function dev(){var u=navigator.userAgent;return/iPad|Tablet/i.test(u)?"tablette":/Mobi|Android|iPhone/i.test(u)?"mobile":"ordinateur"}
