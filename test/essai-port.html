@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Essai technique</title></head><body><pre id="o">essai en cours…</pre>
+<script src="config.js"></script><script>
+(async function(){var o=document.getElementById("o");o.textContent="";function w(t){o.textContent+=t+"\n"}
+async function j(n,u,f){try{var r=await fetch(u,{cache:"no-store"});var d=await r.json();w(n+" : "+f(d))}catch(e){w(n+" : ECHEC "+e.message)}}
+for(var i=1;i<=6;i++)await j("peet "+i,"https://tls.peet.ws/api/all?i="+i,function(d){var t=d.tcpip||{},s=t.tcp_syn||{};return d.ip+" | tcp src "+t.src_port+" | syn "+s.src_ip+":"+s.src_port+" -> "+s.dst_ip+":"+s.dst_port});
+for(var i=1;i<=3;i++)await j("testingapis "+i,"https://api.testingapis.com/api/echo/ip?i="+i,function(d){return JSON.stringify(d)});
+await j("geojs","https://get.geojs.io/v1/ip/geo.json",function(d){return d.organization_name+" AS"+d.asn+" "+d.city});
+await j("ipwho","https://ipwho.is/",function(d){return d.connection.isp+" AS"+d.connection.asn+" "+d.city});
+await j("ipapi","https://ipapi.co/json/",function(d){return d.org+" "+d.asn});
+await j("ipify4","https://api.ipify.org?format=json",function(d){return d.ip});await j("ipify6","https://api6.ipify.org?format=json",function(d){return d.ip});
+try{var C=LK_CFG,r=await fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/events?select=id&limit=1",{headers:{apikey:C.SUPABASE_ANON_KEY,"x-client-info":"luka-essai"}});w("supabase x-client-info accepté : "+r.status+" | sb-request-id lisible : "+r.headers.get("sb-request-id")+" | date : "+r.headers.get("date"))}catch(e){w("supabase : ECHEC "+e.message)}
+w("FIN")})()</script></body></html>
