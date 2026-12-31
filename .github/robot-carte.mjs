@@ -24,11 +24,16 @@ async function estAdmin(jwt){if(typeof jwt!=="string"||jwt.length>8000)return fa
 async function traite(j){
  if(typeof j.id!=="string"||!/^[\w-]{16,64}$/.test(j.id))throw new Error("demande illisible");
  if(!(await estAdmin(j.jwt)))throw new Error("session non reconnue");
- let msg,fait;const pose=(o,c)=>({n:(o?o.n:0)+1,maj:new Date().toISOString(),ids:[...((o&&o.ids)||[]),j.id].slice(-40),c});
+ let msg,fait;const pose=(o,c)=>({n:(o?o.n:0)+1,maj:new Date().toISOString(),ids:[...((o&&o.ids)||[]),j.id].slice(-40),...(o&&o.fr?{fr:o.fr}:{}),c});
  if(j.op==="pub"){if(!valide(j.S))throw new Error("cases illisibles");msg="Carte : "+resume(j.S);fait=o=>o&&(o.ids||[]).includes(j.id)?null:pose(o,fusion(o||{c:{}},j.S))}
  else if(j.op==="ret"){if(!/^[0-9a-f]{40}$/.test(j.sha))throw new Error("version inconnue");const l=await gh("/commits?path="+encodeURIComponent(FIC)+"&sha="+BR+"&per_page=100");if(!l.ok||!(await l.json()).some(x=>x.sha===j.sha))throw new Error("version inconnue");const v=await lit(FIC,j.sha);msg="Carte : retour à une version précédente";fait=o=>o&&(o.ids||[]).includes(j.id)?null:pose(o,v.o.c)}
  else throw new Error("demande inconnue");
  const o=await ecrit(FIC,fait,msg);await enLigne();log("écrit, révision",o.n,"·",msg)}
+/* site de test : recopie la carte de luka.gaugein.fr à chaque publication faite là-bas (jamais l'inverse) */
+const SOURCE=DOS?process.env.SOURCE_FR||"https://luka.gaugein.fr/carte-maj.json":"";let vuFr="";
+const saine=c=>c&&typeof c==="object"&&!Array.isArray(c)&&Object.keys(c).length<=20000&&Object.keys(c).every(k=>RXS.test(k)&&typeof c[k]==="string"&&/^([0-7]|[0-7.]{100})$/.test(c[k]));
+async function suitFr(){const r=await fetch(SOURCE+"?_="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});if(!r.ok)return;const f=await r.json();if(!f.maj||f.maj===vuFr||!saine(f.c))return;
+ let fait=false;const o=await ecrit(FIC,a=>{fait=false;if(a&&a.fr&&a.fr>=f.maj)return null;fait=true;return{n:(a?a.n:0)+1,maj:new Date().toISOString(),ids:(a&&a.ids)||[],fr:f.maj,c:f.c}},"Carte : copie de luka.gaugein.fr");vuFr=f.maj;if(fait){await enLigne();log("copie du .fr, révision",o.n)}}
 const ub=s=>Buffer.from(s,"base64");
 async function main(){
  const K=await W.subtle.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]),pub=await W.subtle.exportKey("jwk",K.publicKey);
@@ -43,6 +48,6 @@ async function main(){
  function branche(){ch=sb.channel(CANAL,{config:{broadcast:{self:false}}});ch.on("broadcast",{event:"demande"},recu).subscribe(s=>{log("canal",s);if(s==="SUBSCRIBED")bon=Date.now();else bon=0})}
  branche();const t0=Date.now();while(!bon&&Date.now()-t0<60000)await dors(300);if(!bon)throw new Error("canal en direct injoignable");
  await ecrit(DOS+"carte-robot.json",()=>({k:{kty:pub.kty,n:pub.n,e:pub.e},t:new Date().toISOString()}),"Robot de la carte : prêt");await enLigne();log("prêt");
- while(Date.now()-t0<DUREE){await dors(5000);if(!bon){await sb.removeChannel(ch).catch(()=>{});branche();for(let i=0;i<60&&!bon;i++)await dors(500);if(!bon&&(globalThis.__ko=(globalThis.__ko||0)+1)>8)break;if(bon)globalThis.__ko=0}}
+ let tf=0;while(Date.now()-t0<DUREE){await dors(5000);if(SOURCE&&Date.now()-tf>30000){tf=Date.now();file=file.then(suitFr).catch(e=>log("copie du .fr :",e.message))}if(!bon){await sb.removeChannel(ch).catch(()=>{});branche();for(let i=0;i<60&&!bon;i++)await dors(500);if(!bon&&(globalThis.__ko=(globalThis.__ko||0)+1)>8)break;if(bon)globalThis.__ko=0}}
  await file;log("relais au suivant")}
 if(process.env.GH_TOKEN)main().then(()=>process.exit(0),e=>{log("arrêt :",e.message);process.exit(1)});
