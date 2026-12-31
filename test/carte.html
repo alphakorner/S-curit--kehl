@@ -156,7 +156,7 @@ body.repon .maplibregl-marker{pointer-events:none}body.repon .lg,body.repon .hud
 .rep .bt{display:flex;gap:8px}.rep .bt>*{height:48px;border-radius:10px;background:var(--chip);display:grid;place-items:center;font-size:15px;font-weight:750;text-decoration:none;color:#fff}.rep .bt button{flex:0 0 32%}.rep .bt a{flex:1}.rep .pri{background:#e30b2c}.rep .pri.off{background:#7c2b42;color:#ffdfe2}
 .rep .ur{margin:9px 0 0;font-size:12.5px;color:var(--mu);text-align:center}.rep .ur a{color:#fff;font-weight:700}
 .ru{position:fixed;z-index:24;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + var(--sab) + var(--lift,0px) + 52px);display:none;align-items:center;gap:4px;padding:5px 5px 5px 14px;font-size:13.5px;font-weight:650;white-space:nowrap}.ru.on{display:flex}.ru button{height:38px;padding:0 11px;border-radius:7px;color:#9bd9ff}
-.toast,.net{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + var(--sab) + 60px);padding:10px 14px;border-radius:9px;background:#f3f5f8;color:#10151d;font-size:13.5px;font-weight:600;max-width:calc(100vw - 32px);display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}.toast.on{display:block}
+.toast,.net{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + var(--sab) + var(--lift,0px) + 60px);padding:10px 14px;border-radius:9px;background:#f3f5f8;color:#10151d;font-size:13.5px;font-weight:600;max-width:calc(100vw - 32px);display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}.toast.on{display:block}
 .net{display:block;background:#b45309;color:#fff;top:calc(var(--hd) + var(--sat) + 4px);bottom:auto;width:max-content}
 /* chargement */
 #ld{position:fixed;inset:0;z-index:100;overflow:hidden;background:#050f2b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4.2vh,34px);padding:20px;text-align:center;transition:opacity .45s ease .05s}
@@ -234,6 +234,7 @@ body.repon .maplibregl-marker{pointer-events:none}body.repon .lg,body.repon .hud
 .k8{background:rgba(167,139,250,.5);border-color:#a78bfa!important}.k9{background:rgba(244,114,182,.5);border-color:#f472b6!important}.k10{background:rgba(255,45,63,.55);border-color:#ff5a68!important}
 .st5{background:#6d4fd8}.st6{background:#be2f79}.st7{background:#d4152a}.s5{color:#b9a5ff}.s6{color:#ff9ccb}.s7{color:#ff7a86}
 html.emb{--hd:0px}html.emb :is(.hd,#ld,#ob,.zh,.lk-gq,.srch){display:none!important}html.emb-vue :is(.lg,.hud,#fit,#me,#layB,.lay){display:none!important}html.emb-vue .mk{display:none}
+.lg,.rt,.lay,.hud,.ru,.rep,.toast,.maplibregl-ctrl-bottom-right{transition:bottom .22s ease-out}.ob{padding-bottom:calc(14px + var(--lift,0px))}.obc{max-height:min(92dvh,calc(100dvh - 28px - var(--lift,0px)))}html body .lk-gq{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--lift,0px))}
 </style><style id="ios-css">/* touche iOS légère : filet de lumière, ombre douce, appui qui s'enfonce et revient */
 html body :is(.ak-pg-cta,.card .bt a,.card .bt button,.rep .bt button,.rep .bt a,.rep .loc,.rt button,.ob .ok,.gm-yes,.redo){letter-spacing:-.012em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 .5px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.8)!important;transition:transform .38s cubic-bezier(.3,1.6,.5,1),background-color .2s,opacity .2s!important}
 html body :is(.ak-pg-cta,.card .bt a,.card .bt button,.rep .bt button,.rep .bt a,.rep .loc,.rt button,.ob .ok,.gm-yes,.redo):active{transform:scale(.955)!important;opacity:.86;transition-duration:.08s!important}
@@ -891,11 +892,21 @@ if(!window.maplibregl){l.classList.add("err");msg("La carte n’a pas pu se char
 if(r||e>10000){setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove();if(!window.LKEMB)window.__ob(true)},520)},r?320:0);return}setTimeout(tick,90)})()})();
 /* hors connexion */
 (function(){var n=document.getElementById("net");function r(){n.hidden=navigator.onLine!==false}addEventListener("online",r);addEventListener("offline",r);r()})();
-/* garde-fou barre du navigateur : relève le bas de l'écran au-dessus de toute barre */
-(function(){var root=document.documentElement,p=document.createElement("div"),last=-1,t=0;p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:1px;height:100%;visibility:hidden;pointer-events:none";document.body.appendChild(p);
-function typing(){var a=document.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
-function calc(){var v=window.visualViewport,l=0;if(v&&!typing()&&(v.scale||1)<1.02){l=Math.round(p.getBoundingClientRect().height-(v.offsetTop+v.height));if(!(l>2&&l<=140))l=0}if(l!==last){last=l;root.style.setProperty("--lift",l+"px")}}
-function soon(){clearTimeout(t);t=setTimeout(calc,60)}if(window.visualViewport){visualViewport.addEventListener("resize",soon);visualViewport.addEventListener("scroll",soon)}addEventListener("resize",soon);addEventListener("orientationchange",function(){setTimeout(calc,300)});addEventListener("pageshow",soon);setInterval(calc,1500);calc()})();
+/* barre du navigateur en bas (Android et iPhone) : légende, boutons et panneaux montent quand elle est là, redescendent quand elle part.
+   On compare la hauteur de la page à tout ce que le navigateur annonce : fenêtre, zone visible, hauteur dynamique (dvh).
+   Certains navigateurs posent leur barre par-dessus sans rien annoncer : on garde alors la petite hauteur (svh), toujours visible,
+   jusqu'à ce qu'un doigt touche le bas de l'écran, preuve qu'aucune barre ne le couvre. */
+(function(){var root=document.documentElement,last=-1,t=0,libre=false,sig="",doigt=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+function sonde(id,h){var p=document.createElement("div");p.id=id;p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none";p.style.height=h;document.body.appendChild(p);return function(){return p.style.height?p.getBoundingClientRect().height:0}}
+var page=sonde("lkH","100%"),dyn=sonde("lkD","100dvh"),pet=sonde("lkS","100svh");
+function typing(){var a=document.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|range|button)$/.test(a.type))}
+function ok(l){l=Math.round(l);return l>2&&l<=140?l:0}
+function calc(){var v=window.visualViewport,l=0;if(v&&(v.scale||1)>1.02)return;if(!typing()){var H=page(),D=dyn(),S=pet(),V=v?v.offsetTop+v.height:innerHeight,k=[H,D,V,innerHeight].map(Math.round).join();if(k!==sig){sig=k;libre=false}l=ok(H-Math.min(V,innerHeight,D||1e9));if(!l&&doigt&&!libre&&S)l=ok(H-S)}
+ if(l!==last){last=l;root.style.setProperty("--lift",l+"px")}}
+function soon(){clearTimeout(t);t=setTimeout(calc,60)}
+function touche(e){var y=e.touches?e.touches[0]&&e.touches[0].clientY:e.clientY;if(!libre&&y>pet()+4&&pet()){libre=true;soon()}}
+addEventListener("touchstart",touche,{passive:true,capture:true});
+if(window.visualViewport){visualViewport.addEventListener("resize",soon);visualViewport.addEventListener("scroll",soon)}addEventListener("resize",soon);addEventListener("orientationchange",function(){libre=false;setTimeout(calc,300)});addEventListener("pageshow",function(){libre=false;soon()});document.addEventListener("visibilitychange",function(){if(!document.hidden){libre=false;soon()}});setInterval(calc,1000);calc()})();
 
 </script>
 <script type="module">
