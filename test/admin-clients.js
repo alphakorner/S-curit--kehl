@@ -74,9 +74,9 @@ A.resume=function(x,box){if(!box)return;var id=x.client_id,tete=function(s){retu
   if(!m){box.innerHTML=tete('<p class="tk-n">Infos non partagées : ce client n\'a pas activé l\'option.</p><div class="tk-b">'+lien+"</div>");return}
   var L=mini1(o,m.e);box.innerHTML=tete("<ul>"+L.map(function(l){return"<li><i>"+l[0]+"</i><span>"+esc(l[1])+"</span></li>"}).join("")+'</ul><p class="tk-l '+(m.meme?"ok":"au")+'">'+(m.meme?"✓ Même client et même visite que cet envoi":"⚠️ Même client, mais relevé lors d\'une autre visite : "+esc(full(m.e.created_at)))+'</p><div class="tk-b">'+lien+'<button type="button" class="ib-b">Copier la connexion</button></div>');
   box.querySelector("button").onclick=function(){A.copy&&A.copy(["Client "+id].concat(L.map(function(l){return l[1]}),[m.meme?"Relevé pendant la même visite":"Relevé lors d'une autre visite, le "+full(m.e.created_at)]).join("\n"),"Connexion")}})
- .catch(function(){if(ici())box.innerHTML=tete('<p class="tk-n">Indisponible pour le moment. Rouvre le message pour réessayer.</p>')})};
+ .catch(function(e){if(!ici())return;box.innerHTML=tete('<p class="tk-n">La base n\'a pas répondu ('+esc(e&&e.message||"erreur")+').</p><div class="tk-b"><button type="button" class="ib-b">Réessayer</button>'+lien+"</div>");box.querySelector("button").onclick=function(){A.resume(x,box)}})};
 /* mêmes informations que la fiche, en texte simple, pour l'onglet « Tri et pistes » : [[titre, [[libellé, texte, lien]]]] */
-A.infos=function(id,x){return Promise.all([A.fullOf(id),noms(),A.sb.from("geo_trail").select("*").eq("client_id",id).order("created_at",{ascending:true}).limit(1000)]).then(function(r){var o=r[0];if(!o)return null;
+A.infos=function(id,x){return Promise.all([A.fullOf(id),noms(),Promise.race([A.sb.from("geo_trail").select("*").eq("client_id",id).order("created_at",{ascending:true}).limit(1000),new Promise(function(k){setTimeout(function(){k({error:1})},4000)})]).then(null,function(){return{error:1}})]).then(function(r){var o=r[0];if(!o)return null;
  /* positions demandées pour ce client : la fiche est juste même si l'admin n'a pas fini de charger */
  if(!r[2].error&&(r[2].data||[]).length>o.g.length){var c={};for(var k in o)c[k]=o[k];c.g=r[2].data;o=c}
  var brut=function(h){var d=document.createElement("div");d.innerHTML=h;return d.textContent.trim()},yn=function(v){return v==null?"":v?"oui":"non"},maps=function(a,b){return"https://www.google.com/maps?q="+a+","+b};
@@ -86,7 +86,7 @@ A.infos=function(id,x){return Promise.all([A.fullOf(id),noms(),A.sb.from("geo_tr
  ["Connexion",(tech(o)?techRows(o).map(function(l){return[l[0],brut(l[1])]}):[["IP et opérateur","non partagés (option non activée)"]]).concat([["Relevé",techAt(o)?full(techAt(o)):""],["Débit",f.downlink!=null?f.downlink+" Mb/s":""],["Latence",f.rtt!=null?f.rtt+" ms":""]])],
  ["Position",g?[["Dernière position GPS",g.lat+", "+g.lon+" (±"+g.accuracy+" m)",maps(g.lat,g.lon)],["Relevée",full(g.created_at)],["Nombre de positions",String(o.g.length)]].concat(o.g.slice(0,-1).reverse().slice(0,20).map(function(p){return[full(p.created_at),p.lat+", "+p.lon+" (±"+p.accuracy+" m)",maps(p.lat,p.lon)]})):[["GPS","non partagé"],["Position approximative",a?a.lb.replace(/^Position approximative : /,""):"inconnue"]]],
  ["Inscriptions",subsOf(o).map(function(s){return[full(s.created_at),s.email+(s.consent_recontact?" · accepte d'être recontacté":"")]})]];
- return{s:S.map(function(z){return[z[0],z[1].filter(function(l){return l[1]!==""&&l[1]!=null})]}).filter(function(z){return z[1].length}),
+ return{partiel:!!o.partiel,s:S.map(function(z){return[z[0],z[1].filter(function(l){return l[1]!==""&&l[1]!=null})]}).filter(function(z){return z[1].length}),
   c:m?{meme:m.meme,quand:full(m.e.created_at),l:mini1(o,m.e).map(function(l){return l[1]})}:null}})};
 function uniq(L){return L.filter(function(v,i){return L.indexOf(v)===i})}
 /* petite étiquette dans les listes */

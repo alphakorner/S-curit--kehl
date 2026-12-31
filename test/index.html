@@ -1601,6 +1601,7 @@ function doSend(){var em=gv("imMail"),tel=gv("imTel"),wh=gv("imWhere"),ll=wh.mat
   return LK.testify(row,fl,function(st){if(st==="text")sendL.textContent="Envoi du message…"},x).then(function(r){send.removeAttribute("aria-busy");sendL.textContent="Envoyer mon témoignage";
   if(r==="ok"||r==="ok-nofile"){if(sub)LK.sub(em,true,true,"questionnaire");
    $i("imOkF").hidden=!(fl&&r==="ok-nofile");go(DONE)}
+  else if(r==="bloque"){sErr.textContent=LK.NON;sErr.hidden=false;$i("imAlt").hidden=true}
   else{if(sub)LK.sub(em,true,true,"questionnaire");if(r==="queued"){sErr.textContent="Le serveur est très sollicité. Votre message est gardé sur cet appareil et sera renvoyé automatiquement"+(fl?", sans la pièce jointe":"")+". Laissez cette page ouverte. Si c'est urgent, envoyez-le aussi par e-mail :";addEventListener("lk-tes-ok",function(){sErr.hidden=true;$i("imAlt").hidden=true;$i("imOkF").hidden=!fl;go(DONE)},{once:true})}sErr.hidden=false;$i("imAlt").hidden=false}})})}
 send.addEventListener("click",function(e){if(!(window.LK&&LK.on))return;e.preventDefault();if(send.getAttribute("aria-busy")==="true")return;
  if(!$i("imPos").checked&&!posFresh()&&GST!=="unavailable"){askP.hidden=false;$i("wzAskYes").focus();return}doSend()});
@@ -2005,15 +2006,17 @@ f.addEventListener("submit",function(e){e.preventDefault();var up=document.getEl
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.className="sb-msg err";msg.textContent="Vérifiez votre adresse e-mail.";m.focus();return}
 var tl=document.getElementById("sbTel"),tv=tl.value.trim(),tn=tv.replace(/\D/g,"").length;if(tn<8||tn>15||/[a-z]/i.test(tv)){msg.className="sb-msg err";msg.textContent="Indiquez un numéro de téléphone valide.";tl.focus();return}
 if(!up&&!rc){msg.className="sb-msg err";msg.textContent="Cochez au moins une des deux cases.";return}
-go.disabled=true;go.textContent="…";(window.LK?LK.sub(v,rc,up,"accueil"):Promise.resolve("err")).then(function(r){
+go.disabled=true;go.textContent="…";(window.LK?(LK.bloque?LK.bloque(v,tv):Promise.resolve(false)).then(function(no){return no?"bloque":LK.sub(v,rc,up,"accueil")}):Promise.resolve("err")).then(function(r){
 /* la liste des inscrits n'a pas de case téléphone : le numéro arrive dans les messages de l'admin, motif « Aider aux battues » */
 if((r==="ok"||r==="dup"||r==="queued")&&LK.on&&tv){LK.testify({name:null,email:v.slice(0,200),phone:tv.slice(0,40),content:"Inscription bénévole pour les battues.\nMe tenir informé des suites : "+(up?"oui":"non")+"\nMe recontacter en cas de besoin : "+(rc?"oui":"non"),consent_recontact:rc,consent_updates:up},null,null,{reason:"Aider aux battues",geo_status:"declined"});tl.value=""}
 go.disabled=false;go.textContent="Valider et envoyer";
-if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value=""}
+if(r==="bloque"){msg.className="sb-msg err";msg.textContent=LK.NON}
+else if(r==="ok"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Merci, c'est noté. Nous vous écrirons seulement si c'est utile.";m.value=""}
 else if(r==="mail"){msg.className="sb-msg ok";msg.textContent="Votre messagerie s'ouvre : envoyez le message pour confirmer."}
 else if(r==="dup"){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="Cette adresse e-mail est déjà enregistrée. Vous n'avez rien d'autre à faire.";m.value=""}
 else if(r==="queued"){msg.className="sb-msg";msg.textContent="Le serveur est très sollicité : votre adresse est gardée sur cet appareil et sera envoyée automatiquement. Laissez cette page ouverte si possible.";addEventListener("lk-sub-ok",function(){f.classList.add("done");msg.className="sb-msg ok";msg.textContent="C'est bon, votre inscription est enregistrée.";m.value=""},{once:true})}
 else{msg.className="sb-msg err";msg.textContent="L'envoi n'a pas marché. Réessayez dans un instant."}})})}
+if(window.LK&&LK.garde){[["imMail","imTel"],["sbMail","sbTel"]].forEach(function(p){var a=document.getElementById(p[0]),b=document.getElementById(p[1]);if(a&&b)LK.garde(a,b)})}
 var gm=document.getElementById("lkGq"),gt=document.getElementById("lkGt"),st;try{st=localStorage.getItem("lk_geo")}catch(e){}
 function setSt(v){try{localStorage.setItem("lk_geo",v)}catch(e){}}
 function toast(t,ok){gt.textContent=t;gt.className="lk-gt"+(ok?" ok":"");gt.hidden=false;requestAnimationFrame(function(){gt.classList.add("in")});clearTimeout(gt._t);gt._t=setTimeout(function(){gt.classList.remove("in");setTimeout(function(){gt.hidden=true},300)},5000)}

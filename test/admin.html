@@ -254,9 +254,11 @@ var TV=0,TVt=0;try{var _o=JSON.parse(localStorage.getItem("adm_totals")||"null")
 function totals(){if(U.done||(TV&&Date.now()-TVt<18e5))return Promise.resolve();return sb.from("visits").select("id",{count:"exact",head:true}).then(function(r){if(r.error||r.count==null)return;TV=r.count;TVt=Date.now();try{localStorage.setItem("adm_totals",JSON.stringify({t:TVt,v:{visits:TV}}))}catch(e){}},function(){})}
 /* Vues totales : 400 000 vues de l'ancienne base (chiffre donné par Brice, elles ne sont pas dans Supabase)
    + les vraies vues enregistrées depuis le 29 décembre 2026. Simple comptage en lecture : rien n'est changé dans la base. */
-var VB={base:400000,since:"2026-12-29T00:00:00+01:00",n:null,busy:false};try{var _b=JSON.parse(localStorage.getItem("adm_vb")||"null");if(_b&&_b.s===VB.since)VB.n=_b.n}catch(e){}
+var VB={base:400000,since:"2026-12-29T00:00:00+01:00",n:null,busy:false};try{var _b=JSON.parse(localStorage.getItem("adm_vb")||"null");if(_b&&_b.s===VB.since){VB.n=_b.n;VB.cur=_b.c}}catch(e){}
 function vbDraw(){var b=$("vbN"),t=$("vbS");if(b)b.textContent=VB.n==null?"…":fmt(VB.base+VB.n);if(t)t.textContent=VB.n==null?"calcul en cours":fmt(VB.base)+" avant + "+fmt(VB.n)+" depuis le 29 déc."}
-function vbLoad(){if(VB.busy)return;VB.busy=true;sb.from("visits").select("id",{count:"exact",head:true}).gte("created_at",VB.since).then(function(r){VB.busy=false;if(r.error||r.count==null)return;VB.n=r.count;try{localStorage.setItem("adm_vb",JSON.stringify({s:VB.since,n:VB.n}))}catch(e){}vbDraw()},function(){VB.busy=false})}
+function vbLoad(){if(VB.busy)return;VB.busy=true;var fin=new Date(Date.now()-5000).toISOString(),q=sb.from("visits").select("id",{count:"exact",head:true}).lt("created_at",fin),suite=VB.n!=null&&VB.cur;
+ /* une fois le total connu, on n'ajoute que les nouvelles visites : recompter toute la table chaque minute ralentissait la base */
+ q.gte("created_at",suite?VB.cur:VB.since).then(function(r){VB.busy=false;if(r.error||r.count==null)return;VB.n=(suite?VB.n:0)+r.count;VB.cur=fin;try{localStorage.setItem("adm_vb",JSON.stringify({s:VB.since,n:VB.n,c:fin}))}catch(e){}vbDraw()},function(){VB.busy=false})}
 setInterval(function(){if(!document.hidden&&$("vbN"))vbLoad()},60000);
 /* abonnés : la base renvoie 1000 lignes au plus par requête, on lit donc page par page */
 function subsAll(){var out=[];function pg(){var q=sb.from("subscribers").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(out.length,out.length+PG-1);return q.then(function(r){if(r.error)return r;out=out.concat(r.data||[]);return(r.data||[]).length===PG?pg():{data:out,error:null}})}return pg()}
@@ -323,10 +325,24 @@ function finish(o){o.v.reverse();o.e.reverse();o.g.sort(function(a,b){return ms(
   o.cam=has("camera_engaged");o.map=has("map_engaged");o.wz=has("wizard_open");o.sub=o.s.length>0;o.geo=o.g.length>0;o.pages=o.v.length;o.nsess=Object.keys(o.sids).length||1;o.last=o.v[o.v.length-1]||f;}
 /* fiche complète d'un visiteur : tout son historique, demandé à la base au moment où on l'ouvre (index client_id) */
 var FULL={};
-function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<12e4)return Promise.resolve(h.o);
- var q=function(t){return pageQ(t,1).eq("client_id",id).order("created_at",{ascending:false}).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]})};
- return q("visits").then(function(v){return q("events").then(function(e){if(!v.length&&!e.length)return null;var o={sid:id,v:v,e:e,s:[],g:[],sids:{}};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
-  var mien=function(x){return x.client_id?x.client_id===id:!!o.sids[x.session_id]};o.s=RAW.s.filter(mien);o.g=RAW.g.filter(mien);finish(o);FULL[id]={t:Date.now(),o:o};return o})})}
+/* Chaque table est demandée à part. Si la base tarde ou refuse, la fiche s'affiche quand même :
+   avec ce qui est déjà chargé, plus ce qui entoure les envois de ce client (recherche par date, toujours rapide). */
+function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<(h.o&&h.o.partiel?1e4:12e4))return Promise.resolve(h.o);
+ var tri=function(a,b){return ms(b)-ms(a)},errs=[];
+ function lit(q){return Promise.resolve(q).then(function(r){if(r.error)throw r.error;return r.data||[]})}
+ function deja(t){return CA[t]?CA[t].rows.filter(function(x){return x.client_id===id}):[]}
+ function autour(t){var D=(window.ADM&&ADM.tm?ADM.tm():[]).concat(SUBS).filter(function(x){return x.client_id===id}).map(ms).sort().slice(-6);
+  return Promise.all(D.map(function(d){return lit(pageQ(t,1).gte("created_at",new Date(d-2*36e5).toISOString()).lte("created_at",new Date(d+36e5).toISOString()).eq("client_id",id).order("created_at",{ascending:false}).limit(300)).catch(function(){return[]})})).then(function(L){return[].concat.apply([],L)})}
+ function table(t){var tout=lit(pageQ(t,1).eq("client_id",id).limit(1000)),fini=false;
+  var secours=function(){return autour(t).then(function(L){return{L:L.concat(deja(t)),p:true}})};
+  var a=tout.then(function(L){fini=true;return{L:L}},function(e){errs.push(e.message||String(e));return secours()});
+  /* sans réponse au bout de 4 s, on n'attend plus la recherche complète */
+  var b=wait(4000).then(function(){return fini?a:secours()}).then(function(r){return r.L.length?r:a});
+  return Promise.race([a,b])}
+ return Promise.all([table("visits"),table("events")]).then(function(R){var net=function(L){var k={};return L.filter(function(x){return k[x.id]?false:k[x.id]=1}).sort(tri)},v=net(R[0].L),e=net(R[1].L);
+  if(!v.length&&!e.length){if(errs.length)throw new Error(errs[0]);return null}
+  var o={sid:id,v:v,e:e,s:[],g:[],sids:{},partiel:!!(R[0].p||R[1].p)};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
+  var mien=function(x){return x.client_id?x.client_id===id:!!o.sids[x.session_id]};o.s=SUBS.filter(mien);o.g=(CA.geo_trail?CA.geo_trail.rows:RAW.g).filter(mien);finish(o);FULL[id]={t:Date.now(),o:o};return o})}
 function mkSess(){var S={};CID={};RAW.v.forEach(function(x){if(x.client_id&&x.session_id)CID[x.session_id]=x.client_id});
  function g(x){var id=KEY(x),o=S[id]||(S[id]={sid:id,v:[],e:[],s:[],g:[],sids:{}});if(x.session_id)o.sids[x.session_id]=1;return o}
  RAW.v.forEach(function(x){if(x.session_id)g(x).v.push(x)});RAW.e.forEach(function(x){if(x.session_id)g(x).e.push(x)});RAW.s.forEach(function(x){if(x.session_id)g(x).s.push(x)});RAW.g.forEach(function(x){if(x.session_id)g(x).g.push(x)});
