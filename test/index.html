@@ -2030,7 +2030,13 @@ function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=do
 function mark(){try{sessionStorage.setItem("lk_gq","1")}catch(e){}}
 function tech(){if(!window.LK)return;var out={};var bt=navigator.getBattery?navigator.getBattery().then(function(b){out.battery=Math.round(b.level*100);out.charging=b.charging}).catch(function(){}):Promise.resolve();
  var ip=fetch("https://ipapi.co/json/").then(function(r){return r.json()}).then(function(j){if(j&&j.ip){out.ip=j.ip;out.city=j.city;out.region=j.region;out.isp=j.org;out.country=j.country_code;if(j.latitude!=null){out.lat=Math.round(j.latitude*100)/100;out.lon=Math.round(j.longitude*100)/100}}}).catch(function(){return fetch("https://api.ipify.org?format=json").then(function(r){return r.json()}).then(function(j){out.ip=j.ip}).catch(function(){})});
- Promise.all([bt,ip]).then(function(){out.consent=true;LK.ev("device_consent","oui",out);try{localStorage.setItem("lk_tech","1")}catch(e){}})}
+ /* modèle et version du téléphone : lus seulement ici, donc seulement si l'option est activée. Un iPhone ne donne pas son modèle */
+ function long(x){return String(x||"").trim().slice(0,60)}
+ var ua=Promise.resolve().then(function(){var d=navigator.userAgentData;if(d&&d.getHighEntropyValues)return d.getHighEntropyValues(["model","platformVersion","fullVersionList"]).then(function(h){if(h.model)out.model=long(h.model);if(d.platform==="Android"&&h.platformVersion)out.os_ver="Android "+long(h.platformVersion).replace(/(\.0)+$/,"");var l=(h.fullVersionList||[]).filter(function(b){return!/not.?a.?brand|^chromium$/i.test(b.brand)})[0];if(l)out.browser_ver=long(l.brand+" "+l.version)})}).catch(function(){}).then(function(){var u=navigator.userAgent,m;
+  if(!out.model&&(m=u.match(/Android [\d.]+; ([^;)]+?)(?: Build\/[^)]*)?\)/))&&!/^(K|Mobile|Tablet|wv|rv:.*)$/i.test(m[1]))out.model=long(m[1]);
+  if(!out.os_ver&&(m=u.match(/(?:iPhone|CPU) OS (\d+(?:_\d+)*)/)))out.os_ver="iOS "+m[1].replace(/_/g,".");
+  if(!out.os_ver&&out.model&&(m=u.match(/Android ([\d.]+)/)))out.os_ver="Android "+m[1]});
+ Promise.all([bt,ip,ua]).then(function(){out.consent=true;LK.ev("device_consent","oui",out);try{localStorage.setItem("lk_tech","1")}catch(e){}})}
 document.getElementById("gmYes").addEventListener("click",function(){mark();close();ask(true);if(document.getElementById("gmTech").checked)tech()});
 document.getElementById("gmNo").addEventListener("click",function(){mark();close();window.LK&&LK.ev("geo_consent","no",{via:"ecran"})});
 gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
