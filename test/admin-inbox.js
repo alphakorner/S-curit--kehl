@@ -7,8 +7,12 @@ var T=[],OK=null,ST={f:"all",sort:"new",q:"",sel:null},sound=localStorage.getIte
 
 /* ---------- données ---------- */
 function load(){return sb.from("testimonies").select("*").eq("is_deleted",false).order("created_at",{ascending:false}).limit(2000).then(function(r){
- if(r.error){OK=false;T=[];badge();return}OK=true;T=r.data||[];badge();if(cur())render()})}
-function badge(){var n=T.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka"}
+ if(r.error){OK=false;T=[];badge();return}var N=r.data||[],fin=N.length?N[N.length-1].created_at:"",v={};N.forEach(function(x){v[x.id]=1});
+ OK=true;T=N.concat(T.filter(function(x){return tout&&!v[x.id]&&x.created_at<=fin}));badge();if(cur())render();if(!tout)return anciens()})}
+/* la base répond par paquets : on continue jusqu'au dernier message, pour que rien ne manque dans la Messagerie ni dans « Tri et pistes » */
+var tout=false,enc=null;function anciens(){if(enc)return enc;return enc=(function suite(k){return sb.from("testimonies").select("*").eq("is_deleted",false).order("created_at",{ascending:false}).order("id",{ascending:false}).range(Math.max(0,T.length-20),T.length+979).then(function(r){if(r.error)throw r.error;var v={},N;T.forEach(function(x){v[x.id]=1});N=(r.data||[]).filter(function(x){return!v[x.id]});T=T.concat(N);if(N.length&&k<300)return suite(k+1);tout=true;badge();if(k&&cur()&&$("ibL"))list()})})(0).then(function(){enc=null},function(){enc=null})}
+A.tmTout=function(){return tout?Promise.resolve():anciens().then(function(){if(!tout)throw new Error("incomplet")})};
+function badge(){var n=T.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka";if(A.tmCh)A.tmCh()}
 function upd(x,patch){Object.keys(patch).forEach(function(k){x[k]=patch[k]});badge();return sb.from("testimonies").update(patch).eq("id",x.id).then(function(r){if(r.error)toast("Échec de l'enregistrement : "+r.error.message,1)})}
 function start(){if(started)return;started=true;load();
  sb.channel("inbox").on("postgres_changes",{event:"INSERT",schema:"public",table:"testimonies"},function(p){var x=p.new;if(x.is_deleted)return;if(T.some(function(y){return y.id===x.id}))return;T.unshift(x);badge();
