@@ -325,7 +325,7 @@ var FULL={};
 function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<12e4)return Promise.resolve(h.o);
  var q=function(t){return pageQ(t,1).eq("client_id",id).order("created_at",{ascending:false}).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]})};
  return q("visits").then(function(v){return q("events").then(function(e){if(!v.length&&!e.length)return null;var o={sid:id,v:v,e:e,s:[],g:[],sids:{}};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
-  o.s=RAW.s.filter(function(x){return x.client_id===id||o.sids[x.session_id]});o.g=RAW.g.filter(function(x){return x.client_id===id||o.sids[x.session_id]});finish(o);FULL[id]={t:Date.now(),o:o};return o})})}
+  var mien=function(x){return x.client_id?x.client_id===id:!!o.sids[x.session_id]};o.s=RAW.s.filter(mien);o.g=RAW.g.filter(mien);finish(o);FULL[id]={t:Date.now(),o:o};return o})})}
 function mkSess(){var S={};CID={};RAW.v.forEach(function(x){if(x.client_id&&x.session_id)CID[x.session_id]=x.client_id});
  function g(x){var id=KEY(x),o=S[id]||(S[id]={sid:id,v:[],e:[],s:[],g:[],sids:{}});if(x.session_id)o.sids[x.session_id]=1;return o}
  RAW.v.forEach(function(x){if(x.session_id)g(x).v.push(x)});RAW.e.forEach(function(x){if(x.session_id)g(x).e.push(x)});RAW.s.forEach(function(x){if(x.session_id)g(x).s.push(x)});RAW.g.forEach(function(x){if(x.session_id)g(x).g.push(x)});

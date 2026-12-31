@@ -50,7 +50,7 @@ function rows(){var L=T.filter(pass);L.sort(function(a,b){var na=a.status==="new
 function count(f){var o=ST.f,q=ST.q,l=ST.last;ST.f=f;ST.q="";ST.last=null;var n=T.filter(pass).length;ST.f=o;ST.q=q;ST.last=l;return n}
 function item(x){var n=x.name||x.email||"Anonyme",h=hue(x.name||x.id);
  return'<button type="button" class="ib-it'+(x.status==="new"?" unread":"")+(ST.sel===x.id?" sel":!ST.sel&&ST.last===x.id?" lu":"")+'" data-id="'+esc(x.id)+'"><span class="ib-av" style="--h:'+h+'">'+esc(ini(x.name))+'</span><span class="ib-mid"><span class="ib-top"><b>'+esc(n)+"</b><time>"+esc(when(x.created_at))+'</time></span><span class="ib-ex">'+esc(ext(x).body.replace(/\s+/g," ").slice(0,140))+'</span><span class="ib-tags">'+(ext(x).reason?'<i class="t-rs">'+esc(ext(x).reason)+'</i>':"")+
-  (x.status==="new"?'<i class="t-new">Nouveau</i>':"")+(x.status==="flagged"?'<i class="t-fl">Signalé</i>':"")+(x.status==="replied"?'<i class="t-ok">Répondu</i>':"")+(hasC(x)?'<i>'+(x.phone?"📞":"")+(x.email?"✉️":"")+" contact</i>":"")+(hasPos(x)?"<i>📍 lieu</i>":"")+(A.trace&&A.trace(x)?'<i class="t-ok">✏️ secteur dessiné</i>':"")+(ext(x).has?'<i class="t-gp">📍 position</i>':'<i class="t-np">position non captée</i>')+(x.media_path?"<i>"+(/^video/.test(x.media_type)?"🎬":/^audio/.test(x.media_type)?"🎙️":"📷")+" média</i>":"")+"</span></span></button>"}
+  (x.status==="new"?'<i class="t-new">Nouveau</i>':"")+(x.status==="flagged"?'<i class="t-fl">Signalé</i>':"")+(x.status==="replied"?'<i class="t-ok">Répondu</i>':"")+(hasC(x)?'<i>'+(x.phone?"📞":"")+(x.email?"✉️":"")+" contact</i>":"")+(hasPos(x)?"<i>📍 lieu</i>":"")+(A.trace&&A.trace(x)?'<i class="t-ok">✏️ secteur dessiné</i>':"")+(ext(x).has?'<i class="t-gp">📍 position</i>':'<i class="t-np">position non captée</i>')+(A.puce?A.puce(x):"")+(x.media_path?"<i>"+(/^video/.test(x.media_type)?"🎬":/^audio/.test(x.media_type)?"🎙️":"📷")+" média</i>":"")+"</span></span></button>"}
 
 /* ---------- page ---------- */
 A.R.inbox=function(arg){ST.sel=arg||null;var fb=$("fbar");if(fb)fb.style.display="none";
@@ -89,12 +89,13 @@ function detail(x){var R=$("ibR");if(!R)return;if(mini){mini.remove();mini=null}
  +(E.reason?'<div class="ib-rs"><small>Motif</small><b>'+esc(E.reason)+"</b></div>":"")+'<div class="ib-msg">'+esc(E.body).replace(TRX,'<a class="ib-b" href="#carte/'+encodeURIComponent(x.id)+'">✏️ Ouvrir le secteur en grand</a>').replace(/\n/g,"<br>")+"</div>"
  +(x.media_path?'<div class="ib-media" id="ibM"><p class="empty">Chargement de la pièce jointe…</p></div>':"")
  +'<dl class="ib-kv"><dt>Téléphone</dt><dd>'+(x.phone?'<a href="tel:'+esc(x.phone.replace(/[^\d+]/g,""))+'">'+esc(x.phone)+"</a>":"—")+"</dd><dt>E-mail</dt><dd>"+(x.email?'<a href="mailto:'+esc(x.email)+'">'+esc(x.email)+"</a>":"—")+"</dd><dt>Quand</dt><dd>"+esc(x.when_text||"—")+"</dd><dt>Où</dt><dd>"+esc(x.where_text||"—")+"</dd><dt>Recontact</dt><dd>"+(x.consent_recontact?"accepté":"non")+(x.consent_updates?" · veut être tenu informé":"")+"</dd><dt>Batterie</dt><dd>"+(E.bat!=null?E.bat+" %"+(E.chg?" · en charge":""):"—")+"</dd><dt>Client</dt><dd>"+cl+"</dd><dt>Appareil</dt><dd>"+esc(dev(x.user_agent))+(x.country?" · "+esc(x.country):"")+"</dd></dl>"
+ +'<div class="tk" id="ibTk"></div>'
  +'<div class="ib-pos"><h4>📍 Position</h4>'+(E.has||hasPos(x)?'<div id="ibMap"></div>':"")
  +(E.has?'<p class="ib-pl"><i class="dot s"></i><b>Expéditeur à l\'envoi</b> '+E.lat+", "+E.lon+" (±"+(E.acc||"?")+' m) <a target="_blank" rel="noopener" href="'+GMURL(E.lat,E.lon)+'">Ouvrir dans Maps</a></p>':'<p class="ib-pl ib-nopos"><i class="dot n"></i><b>Position non captée</b> · '+esc(GS[E.gs]||GS.unknown)+"</p>")
  +(hasPos(x)?'<p class="ib-pl"><i class="dot w"></i><b>Lieu indiqué</b> '+x.where_lat+", "+x.where_lon+' <a target="_blank" rel="noopener" href="'+GMURL(x.where_lat,x.where_lon)+'">Ouvrir dans Maps</a></p>':"")+"</div>"
  +(A.trace&&A.trace(x)?'<div class="ca-s" id="ibSec"></div>':"")
  +'<label class="ib-note">Note interne (visible seulement ici)<textarea id="ibNote" rows="3" placeholder="Ex. : transmis à la gendarmerie le…">'+esc(x.note||"")+"</textarea></label>";
- R.scrollTop=ke?ke[0]:0;if(ke)window.scrollTo(0,ke[1]);
+ if(A.resume)A.resume(x,$("ibTk"));R.scrollTop=ke?ke[0]:0;if(ke)window.scrollTo(0,ke[1]);
  R.querySelector(".ib-acts").onclick=function(e){var b=e.target.closest("[data-a],[data-rep]");if(!b)return;var a=b.dataset.a;
   if(b.dataset.rep){if(x.status!=="replied")setTimeout(function(){upd(x,{status:"replied"}).then(function(){detail(x);list()})},800);return}
   if(a==="all")return copy(txt(x),"Témoignage");if(a==="msg")return copy(x.content||"","Message");
