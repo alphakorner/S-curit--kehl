@@ -110,6 +110,8 @@ td code{font-size:12px;color:#c9cbd3}
 .tl li{position:relative;padding:6px 0 10px 12px}.tl li:before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px rgba(227,11,44,.15)}
 .tl time{color:var(--m);font-size:12px;font-variant-numeric:tabular-nums;margin-right:8px}
 #gmap{height:440px;border-radius:14px;overflow:hidden}
+/* bulle blanche de la carte : texte foncé, sinon il est illisible */
+.maplibregl-popup-content{color:#15161b;padding:14px 16px;line-height:1.6;font-size:14px}.maplibregl-popup-content a{color:#c40d28;font-weight:600}.maplibregl-popup-close-button{color:#15161b;font-size:18px;width:30px;height:30px}
 .set p{margin:6px 0;color:#c9cbd3}.set code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
 #gmap{position:relative}.btog{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(12,13,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}.btog button{font:600 12px/1 inherit;font-family:inherit;color:#cfd3dc;background:none;border:0;padding:7px 11px;border-radius:7px;cursor:pointer}.btog button.on{background:#e30b2c;color:#fff}
 </style></head><body>
@@ -232,9 +234,9 @@ var caReady=Promise.all(TBL.map(function(t){return kvGet("m|"+t).then(function(m
 /* range une page reçue (triée du plus récent au plus ancien) en tête ou en queue, sans doublon, et n'enregistre que cette page */
 function put(t,L,head){var c=CA[t],near=head?c.rows.slice(0,200):c.rows.slice(-200),ids={};near.forEach(function(x){ids[x.id]=1});var N=L.filter(function(x){return!ids[x.id]});c.rows=head?N.concat(c.rows):c.rows.concat(N);
  return kvDo(function(o){if(N.length)o.put(N,"r|"+t+"|"+N[0].created_at+"|"+N[0].id);o.put({max:c.max,min:c.min,done:c.done},"m|"+t)}).then(function(){return N.length})}
-/* KEEP : lignes gardées dans la base (fiche complète d'un visiteur, nettoyage). LOADT : seules lignes demandées en continu : accords et inscriptions. */
-var KEEP=["camera_engaged","map_engaged","wizard_open","geo_consent","device_consent","subscribe"],LOADT=["geo_consent","device_consent","subscribe"];
-function pageQ(t,all){var q=sb.from(t).select("*");return t==="events"?q.in("type",all?KEEP:LOADT):q}
+/* GARDES : lignes gardées dans la base (fiche complète d'un visiteur, nettoyage). Ne pas l'appeler KEEP : ce nom est pris plus bas par le retour à la même place. LOADT : seules lignes demandées en continu : accords et inscriptions. */
+var GARDES=["camera_engaged","map_engaged","wizard_open","geo_consent","device_consent","subscribe"],LOADT=["geo_consent","device_consent","subscribe"];
+function pageQ(t,all){var q=sb.from(t).select("*");return t==="events"?q.in("type",all?GARDES:LOADT):q}
 function fresh(t){prune(t);var c=CA[t],lo=from(t),iso=new Date(lo).toISOString();
  function up(){return pageQ(t).gte("created_at",c.max).order("created_at",{ascending:true}).limit(PG).then(function(r){if(r.error)throw r.error;var L=(r.data||[]).reverse(),full=L.length===PG;if(L.length)c.max=L[0].created_at;return put(t,L,true).then(function(n){return full&&n?up():null})})}
  function first(){return pageQ(t).gte("created_at",iso).order("created_at",{ascending:false}).limit(PG).then(function(r){if(r.error)throw r.error;var L=r.data||[],full=L.length===PG;c=CA[t]={rows:[],max:L.length?L[0].created_at:new Date(Date.now()-6e4).toISOString(),min:full?L[L.length-1].created_at:iso,done:!full&&!lo};return put(t,L,true)})}
@@ -326,12 +328,12 @@ function finish(o){o.v.reverse();o.e.reverse();o.g.sort(function(a,b){return ms(
 /* fiche complète d'un visiteur : tout son historique, demandé à la base au moment où on l'ouvre (index client_id) */
 var FULL={};
 /* Chaque table est demandée à part. Si la base tarde ou refuse, la fiche s'affiche quand même :
-   avec ce qui est déjà chargé, plus ce qui entoure les envois de ce client (recherche par date, toujours rapide). */
+   avec ce qui est déjà chargé, plus ce qui entoure les envois et les positions de ce client (recherche par date, toujours rapide). */
 function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<(h.o&&h.o.partiel?1e4:12e4))return Promise.resolve(h.o);
  var tri=function(a,b){return ms(b)-ms(a)},errs=[];
  function lit(q){return Promise.resolve(q).then(function(r){if(r.error)throw r.error;return r.data||[]})}
  function deja(t){return CA[t]?CA[t].rows.filter(function(x){return x.client_id===id}):[]}
- function autour(t){var D=(window.ADM&&ADM.tm?ADM.tm():[]).concat(SUBS).filter(function(x){return x.client_id===id}).map(ms).sort().slice(-6);
+ function autour(t){var D=(window.ADM&&ADM.tm?ADM.tm():[]).concat(SUBS,CA.geo_trail?CA.geo_trail.rows:[]).filter(function(x){return x.client_id===id}).map(ms).sort().slice(-6);
   return Promise.all(D.map(function(d){return lit(pageQ(t,1).gte("created_at",new Date(d-2*36e5).toISOString()).lte("created_at",new Date(d+36e5).toISOString()).eq("client_id",id).order("created_at",{ascending:false}).limit(300)).catch(function(){return[]})})).then(function(L){return[].concat.apply([],L)})}
  function table(t){var tout=lit(pageQ(t,1).eq("client_id",id).limit(1000)),fini=false;
   var secours=function(){return autour(t).then(function(L){return{L:L.concat(deja(t)),p:true}})};
@@ -339,7 +341,8 @@ function fullOf(id){var h=FULL[id];if(h&&Date.now()-h.t<(h.o&&h.o.partiel?1e4:12
   /* sans réponse au bout de 4 s, on n'attend plus la recherche complète */
   var b=wait(4000).then(function(){return fini?a:secours()}).then(function(r){return r.L.length?r:a});
   return Promise.race([a,b])}
- return Promise.all([table("visits"),table("events")]).then(function(R){var net=function(L){var k={};return L.filter(function(x){return k[x.id]?false:k[x.id]=1}).sort(tri)},v=net(R[0].L),e=net(R[1].L);
+ /* lancé dans la promesse : une erreur arrive à celui qui appelle au lieu d'arrêter la page */
+ return Promise.resolve().then(function(){return Promise.all([table("visits"),table("events")])}).then(function(R){var net=function(L){var k={};return L.filter(function(x){return k[x.id]?false:k[x.id]=1}).sort(tri)},v=net(R[0].L),e=net(R[1].L);
   if(!v.length&&!e.length){if(errs.length)throw new Error(errs[0]);return null}
   var o={sid:id,v:v,e:e,s:[],g:[],sids:{},partiel:!!(R[0].p||R[1].p)};v.concat(e).forEach(function(x){if(x.session_id)o.sids[x.session_id]=1});
   var mien=function(x){return x.client_id?x.client_id===id:!!o.sids[x.session_id]};o.s=SUBS.filter(mien);o.g=(CA.geo_trail?CA.geo_trail.rows:RAW.g).filter(mien);finish(o);FULL[id]={t:Date.now(),o:o};return o})}
@@ -468,7 +471,7 @@ function bkShow(){if(!$("bkS"))return;$("bkS").hidden=false;$("bkP").textContent
 /* ne vise que la table events, que les lignes déjà copiées, et garde accords, inscriptions et compteurs */
 function bkSql(cut,n){return"-- Nettoyage de l'ancien historique (clics et pages lues). Ne touche qu'à la table events.\n"
  +"do $$\ndeclare c bigint;\nbegin\n select count(*) into c from public.events where created_at <= '"+cut+"';\n if c > "+n+" then\n  raise exception 'ARRET : % lignes dans la base, "+n+" dans la copie. Rien n''est supprimé, refais la copie.', c;\n end if;\nend $$;\n\n"
- +"with cible as (\n select e.id from public.events e\n where e.created_at <= '"+cut+"'\n  and e.type not in ("+KEEP.map(function(k){return"'"+k+"'"}).join(", ")+")\n  -- garde une position notée seulement ici\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id))\n limit 50000\n), sup as (\n delete from public.events e using cible where e.id = cible.id returning 1\n)\nselect (select count(*) from sup) as \"supprimées cette fois\",\n (select count(*) from public.events e where e.created_at <= '"+cut+"'\n  and e.type not in ("+KEEP.map(function(k){return"'"+k+"'"}).join(", ")+")\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id)))\n - (select count(*) from sup) as \"reste à nettoyer\",\n (select count(*) from public.subscribers) as \"abonnés\",\n (select count(*) from public.testimonies) as \"témoignages\",\n (select count(*) from public.geo_trail) as \"positions\",\n (select count(*) from public.visits) as \"visites\";"}
+ +"with cible as (\n select e.id from public.events e\n where e.created_at <= '"+cut+"'\n  and e.type not in ("+GARDES.map(function(k){return"'"+k+"'"}).join(", ")+")\n  -- garde une position notée seulement ici\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id))\n limit 50000\n), sup as (\n delete from public.events e using cible where e.id = cible.id returning 1\n)\nselect (select count(*) from sup) as \"supprimées cette fois\",\n (select count(*) from public.events e where e.created_at <= '"+cut+"'\n  and e.type not in ("+GARDES.map(function(k){return"'"+k+"'"}).join(", ")+")\n  and not (coalesce(e.meta, '{}'::jsonb) ? 'pos' and not exists (select 1 from public.geo_trail g where g.session_id = e.session_id)))\n - (select count(*) from sup) as \"reste à nettoyer\",\n (select count(*) from public.subscribers) as \"abonnés\",\n (select count(*) from public.testimonies) as \"témoignages\",\n (select count(*) from public.geo_trail) as \"positions\",\n (select count(*) from public.visits) as \"visites\";"}
 /* ===== graphiques ===== */
 function dayChart(L){var UD=null;if(U.done&&!Object.keys(ST.q).length)UD=uDaily();var t0=new Date();t0.setHours(0,0,0,0);var T=t0.getTime(),n=ST.range&&ST.range<=30?Math.max(ST.range,7):30,lab=[],a=[];for(var i=n-1;i>=0;i--){var d=T-i*DAY;lab.push(new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}));var s=UD?[]:Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.start>=d&&o.start<d+DAY&&passQ(o)});a.push(UD?UD[dayOf(d)]||0:s.length)}
  if(charts.d)charts.d.destroy();charts.d=new Chart($("cDay"),{type:"line",data:{labels:lab,datasets:[{label:"Visiteurs",data:a,borderColor:"#e30b2c",backgroundColor:"rgba(227,11,44,.15)",fill:true,tension:.35,pointRadius:0}]},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#a1a3ad",boxWidth:10}}},scales:{x:{ticks:{color:"#7d7f8b",maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"rgba(255,255,255,.04)"}},y:{beginAtZero:true,ticks:{color:"#7d7f8b",precision:0},grid:{color:"rgba(255,255,255,.05)"}}}}})}
