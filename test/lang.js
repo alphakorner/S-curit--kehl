@@ -34,7 +34,7 @@
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
  var css=document.createElement("style"); css.id="lk-lang-css";
  css.textContent=
- '.lk-lang{position:relative;flex:0 0 auto!important}'+
+ '.lk-lang{position:relative;flex:0 0 auto!important;animation:none!important}.lk-lang *{animation:none!important}'+
  '.lk-lang .fl{width:16px;height:16px;flex:none;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.4)}'+
  '.lk-lang-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px;background:rgba(255,255,255,.08)!important;color:#fff!important;font:700 12.5px var(--gp-font,Inter,system-ui,sans-serif);cursor:pointer;white-space:nowrap}'+
  '.lk-lang-m{position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;gap:2px;min-width:168px;padding:6px;border-radius:14px;background:rgba(13,14,19,.98);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 36px rgba(0,0,0,.55);z-index:2147483000}'+
