@@ -1,3 +1,4 @@
+/*verrou*/(function(h){if(!/^(luka\.gaugein\.fr|alphakorner\.github\.io|localhost|127\.0\.0\.1|luka-gaugein-fr\.translate\.goog|alphakorner-github-io\.translate\.goog|web\.archive\.org)$/.test(h))location.replace("https://luka.gaugein.fr/")})(location.hostname);/*fin*/
 /* Défilement stable. Sur certains navigateurs mobiles, la barre d'adresse qui se replie décale la page sous le doigt :
    le navigateur croit que le doigt a changé de sens et la page tremble de haut en bas, sans fin.
    Ici : dès que la page change de sens plusieurs fois en un instant (aucun doigt ne fait ça), on guide nous-mêmes la page

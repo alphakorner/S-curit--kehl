@@ -1,0 +1,16 @@
+LICENCE
+
+© 2026-2027 Brice Jacotet, Alpha Korner. Tous droits réservés.
+
+Le code, le design et les textes de ce site (luka.gaugein.fr) sont protégés par le droit d'auteur.
+Sans accord écrit préalable, il est interdit de les copier, de les modifier, de les republier
+ou de les réutiliser, en tout ou en partie, y compris avec un outil d'intelligence artificielle.
+La présence de ce code dans un dépôt public ne donne aucun droit de réutilisation.
+
+Ce qui reste permis et encouragé : partager le lien du site, l'avis de recherche et les affiches
+pour aider à retrouver Luka Gaugein.
+
+Non concernés : les composants d'autres auteurs (par exemple Leaflet, hls.js, ONNX Runtime, YOLOX),
+les photos, les avis de police et les articles cités, qui gardent leurs propres droits et licences.
+
+Contact : strassweb67@gmail.com

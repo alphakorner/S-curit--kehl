@@ -1,3 +1,4 @@
+/*verrou*/(function(h){if(!/^(luka\.gaugein\.fr|alphakorner\.github\.io|localhost|127\.0\.0\.1|luka-gaugein-fr\.translate\.goog|alphakorner-github-io\.translate\.goog|web\.archive\.org)$/.test(h))location.replace("https://luka.gaugein.fr/")})(location.hostname);/*fin*/
 /* Compteur de visites, positions (avec accord), inscriptions et témoignages. Aucun historique des clics ni des pages. Rien n'est envoyé tant que config.js est vide. */
 (function(){"use strict";
 var C=window.LK_CFG||{},ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY),NOAN=false;

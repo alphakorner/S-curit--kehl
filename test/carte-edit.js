@@ -1,3 +1,4 @@
+/*verrou*/(function(h){if(!/^(luka\.gaugein\.fr|alphakorner\.github\.io|localhost|127\.0\.0\.1|luka-gaugein-fr\.translate\.goog|alphakorner-github-io\.translate\.goog|web\.archive\.org)$/.test(h))location.replace("https://luka.gaugein.fr/")})(location.hostname);/*fin*/
 /* Outil de coloriage de la carte, ouvert dans l'admin (onglet Carte). Même moteur, mêmes cases et mêmes numéros que la carte publique.
    Rien n'est publié d'ici : le brouillon est remis à l'admin (parent.ADM.carte), qui l'enregistre. */
 (function(){"use strict";
