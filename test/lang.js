@@ -15,7 +15,7 @@
    if(l==="fr") body='<rect width="60" height="60" fill="#fff"/><rect width="20" height="60" fill="#0b5fca"/><rect x="40" width="20" height="60" fill="#e8112d"/>';
    else if(l==="de") body='<rect width="60" height="60" fill="#ffce00"/><rect width="60" height="40" fill="#d00"/><rect width="60" height="20" fill="#000"/>';
    else body='<rect width="60" height="60" fill="#00247d"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#cf142b" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="20"/><path d="M30 0V60M0 30H60" stroke="#cf142b" stroke-width="12"/>';
-   return '<svg class="fl" viewBox="0 0 60 60" aria-hidden="true">'+body+'</svg>';
+   return '<svg class="lkflag" viewBox="0 0 60 60" aria-hidden="true">'+body+'</svg>';
  }
  var L=[["fr","Français"],["en","English"],["de","Deutsch"]];
  var wrap=document.createElement("div"); wrap.className="lk-lang";
