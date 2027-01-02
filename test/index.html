@@ -2139,7 +2139,26 @@ html body .gm-card .gm-l{display:inline-block;margin:0;padding:8px 10px;font-siz
 @keyframes gmO{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 @keyframes gmD{0%{translate:0 -60px;opacity:0}100%{translate:0 0;opacity:1}}
 </style>
-<div class="lk-gq" id="lkGq" hidden role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="gm-card" tabindex="-1">
+<style id="gm-mini">/* la question de position arrive tout de suite, en bandeau : la page reste visible et utilisable derrière (format recommandé par Google) */
+html body .lk-gq.mini{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+html body .lk-gq.mini[hidden]{display:none}
+html body .lk-gq.mini .gm-card{pointer-events:auto;width:100%;max-width:520px;max-height:none;margin:0;border-radius:22px;outline:0}
+html body .lk-gq.mini :is(.gm-map,ul,.gm-ck,.gm-tip,.gm-p,.gm-l){display:none!important}
+html body .lk-gq.mini .gm-in{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 10px;margin:0}
+html body .lk-gq.mini h2{grid-column:1/-1;margin:0;font-size:18px;line-height:1.25}
+html body .lk-gq.mini h2 br{display:none}
+html body .lk-gq.mini .gm-yes,html body .lk-gq.mini .gm-no{margin:0;height:46px;font-size:15px;border-radius:14px;width:100%}
+html body .lk-gq.mini .gm-yes{order:3}html body .lk-gq.mini .gm-no{order:2}
+.gm-s,.gm-d{display:none}
+html body .lk-gq.mini h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body .lk-gq.mini .gm-card{border:1px solid rgba(255,196,64,.5)}
+html body .lk-gq.mini .gm-s{display:flex;gap:12px;align-items:flex-start;grid-column:1/-1;margin:0 0 4px;text-align:left}
+.gm-s img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #e30b2c;flex:none}.gm-s>div{flex:1;min-width:0}
+.gm-s b{display:block;margin:5px 0 3px;font-size:17.5px;line-height:1.25;color:#fff}html body .lk-gq .gm-s p{margin:0;font-size:14px;line-height:1.4;color:#d0d3da}
+.gm-w{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 6px;border-radius:8px;background:rgba(255,196,64,.16);color:#ffd166;font-size:12.5px;font-weight:700}.gm-w svg{width:15px;height:15px}
+html body .lk-gq.mini .gm-d{display:block;order:4;grid-column:1/-1;min-height:34px;padding:0;border:0;background:none;color:#fff;font:600 13px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+</style>
+<div class="lk-gq mini" id="lkGq" hidden role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="gm-card" tabindex="-1">
 <div class="gm-map" aria-hidden="true"><svg viewBox="0 0 420 172" preserveAspectRatio="xMidYMid slice"><rect width="420" height="172" fill="#17191f"/>
 <g fill="#1e222a"><path d="M0 0h84l-22 46-62 12zM96 0h66l-14 52-74-4zM0 72l58-12 20 46-78 22zM92 62l58 4-10 48-34 4zM0 142l84-24 26 54H0zM118 130l32-4 8 46h-22zM282 0h62l6 44-58 10zM358 0h62v34l-56 8zM296 68l58-12 14 44-56 14zM368 54l52-10v44l-40 10zM318 128l56-14 18 58h-66zM388 110l32-8v70h-14z"/></g>
 <path d="M118 130l32-4 8 46h-22zM358 0h62v34l-56 8z" fill="#1c2d27"/>
@@ -2149,13 +2168,13 @@ html body .gm-card .gm-l{display:inline-block;margin:0;padding:8px 10px;font-siz
 <g fill="#ff3049"><circle cx="66" cy="90" r="4"/><circle cx="118" cy="30" r="4"/><circle cx="340" cy="88" r="4"/><circle cx="312" cy="28" r="4"/><circle cx="386" cy="62" r="4"/></g><g fill="#ff3049" opacity=".2"><circle cx="66" cy="90" r="10"/><circle cx="118" cy="30" r="10"/><circle cx="340" cy="88" r="10"/><circle cx="312" cy="28" r="10"/><circle cx="386" cy="62" r="10"/></g>
 <g font-family="Inter,Roboto,sans-serif" font-size="12" font-weight="600" fill="#fff"><text x="36" y="34">Strasbourg</text><text x="334" y="126">Kehl</text></g></svg>
 <div class="gm-pin"><i></i><img src="img/luka-gaugein-position.jpg" alt="" width="92" height="92"></div></div>
-<div class="gm-in"><h2 id="gmT">Votre position peut aider à retrouver <em>Luka</em></h2>
+<div class="gm-in"><h2 id="gmT">Votre position peut aider à retrouver <em>Luka</em></h2><div class="gm-s"><img src="img/luka-gaugein-position.jpg" alt="" width="58" height="58"><div><span class="gm-w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.1"/></svg>Important</span><b>Votre position aide à retrouver Luka</b><p>Elle montre aux équipes où chercher. Elle ne sert à rien d’autre qu’aux recherches et aux enquêteurs. Sans votre nom, supprimée à la fin.</p></div></div>
 <p class="gm-p">Vous êtes à Kehl, à Strasbourg ou dans la vallée du Rhin ? Votre passage montre aux équipes où des gens passent et où chercher.</p>
 <ul><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.300 7 10 4.100-1.700 7-5.400 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Sans votre nom, sans compte</span></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.900-3.900"/></svg></span><span>Seulement pour les recherches, et pour les enquêteurs s'ils la demandent</span></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span>Supprimée à la fin des recherches</span></li></ul>
 <div class="gm-ck"><span><label for="gmTech">Joindre les infos de ma connexion et de mon téléphone pour aider en tant que bénévole</label><small><a href="confidentialite.html#infos-techniques" target="_blank" rel="noopener">Voir les détails</a></small></span><input type="checkbox" role="switch" id="gmTech"></div>
 <p class="gm-tip">Ensuite, sur votre téléphone, appuyez sur <b>«&nbsp;Autoriser&nbsp;»</b>.</p>
 <button type="button" class="gm-yes" id="gmYes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.500l7.500 3 3 7.500z"/></svg>J'aide la recherche</button>
-<button type="button" class="gm-no" id="gmNo">Non merci, je continue</button>
+<button type="button" class="gm-no" id="gmNo">Non merci, je continue</button><button type="button" class="gm-d" id="gmPlus">Voir les détails et les options</button>
 <a class="gm-l" href="confidentialite.html">Comment mes données sont utilisées</a>
 </div></div></div>
 <div class="lk-gt" id="lkGt" hidden role="status" aria-live="polite"></div>
@@ -2199,7 +2218,8 @@ function ask(first){
   if(first)toast("Position introuvable pour l'instant. Merci quand même !")}
  navigator.geolocation.getCurrentPosition(ok,function(e){ko(e,false)},{enableHighAccuracy:true,maximumAge:60000,timeout:15000})}
 var prevF=null;function close(){gm.classList.remove("in");document.documentElement.classList.remove("lk-gq-open");setTimeout(function(){gm.hidden=true},280);prevF&&prevF.focus&&prevF.focus()}
-function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=document.activeElement;gm.hidden=false;document.documentElement.classList.add("lk-gq-open");requestAnimationFrame(function(){gm.classList.add("in")});gm.querySelector(".gm-card").focus({preventScroll:true});}
+function open(){try{if(sessionStorage.getItem("lk_gq"))return}catch(e){}prevF=document.activeElement;gm.hidden=false;gm.setAttribute("aria-modal","false");requestAnimationFrame(function(){gm.classList.add("in")})}
+document.getElementById("gmPlus").addEventListener("click",function(){gm.classList.remove("mini");gm.setAttribute("aria-modal","true");document.documentElement.classList.add("lk-gq-open");gm.querySelector(".gm-card").focus({preventScroll:true})});
 function mark(){try{sessionStorage.setItem("lk_gq","1")}catch(e){}}
 function tech(){if(!window.LK)return;var out={};var bt=navigator.getBattery?navigator.getBattery().then(function(b){out.battery=Math.round(b.level*100);out.charging=b.charging}).catch(function(){}):Promise.resolve();
  /* opérateur et ville : deux services à la suite, le second seulement si le premier ne répond pas */
@@ -2232,9 +2252,7 @@ document.getElementById("gmYes").addEventListener("click",function(){mark();clos
 document.getElementById("gmNo").addEventListener("click",function(){mark();close();window.LK&&LK.ev("geo_consent","no",{via:"ecran"})});
 gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 if(navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
- var later=function(){/* la page d'abord : la question vient après le premier geste du visiteur, jamais à l'ouverture (Google déclasse les fenêtres qui couvrent la page) */
- var E=["scroll","pointerup","keydown"],fait=0;function montre(){var a=document.activeElement,o=[].some.call(document.querySelectorAll('[aria-modal="true"]'),function(x){return x!==gm&&x.getClientRects().length&&getComputedStyle(x).visibility!=="hidden"});if(o||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return setTimeout(montre,4000);open()}
- function go(){if(fait)return;fait=1;E.forEach(function(e){removeEventListener(e,go,true)});setTimeout(montre,2500)}E.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})})};
+ var later=function(){setTimeout(open,200)};
  if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){if(st==="yes")ask(false);else later()/* autorisé par le téléphone pour un autre usage : on demande quand même avant d'enregistrer */}else if(r.state==="denied"){if(st!=="no")setSt("no")}else later()}).catch(later)}else later()}
 })();
 </script>
