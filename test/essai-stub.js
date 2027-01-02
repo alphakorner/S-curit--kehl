@@ -9,3 +9,5 @@ function Q(t){let L=(D[t]||[]).slice(),lim=1e9,f=[],cnt=false,ord=false,rg=null;
 then(ok,ko){let o=L.filter(r=>f.every(x=>x(r)));const c=o.length;if(ord)o.sort((a,b)=>(a[ord[0]]<b[ord[0]]?-1:1)*(ord[1]===false?-1:1));o=rg?o.slice(rg[0],rg[1]+1):o.slice(0,lim);return Promise.resolve({data:q.head?null:o,count:c,error:null}).then(ok,ko)}};return q}
 const ch={on(){return ch},subscribe(){return ch},send(){return Promise.resolve()}};
 return{auth:{signInWithPassword(){return Promise.resolve({data:{session:{access_token:'x'}},error:null})},getSession(){return Promise.resolve({data:{session:null}})},onAuthStateChange(){return{data:{subscription:{unsubscribe(){}}}}},signOut(){return Promise.resolve()}},from:Q,rpc(){return Promise.resolve({data:null,error:null})},channel(){return ch},removeChannel(){},storage:{from(){return{createSignedUrl(){return Promise.resolve({data:null})}}}}}}};
+/* page d'essai : fausses données, ouverture directe */
+addEventListener("load",function(){setTimeout(function(){document.getElementById("lf").dispatchEvent(new Event("submit",{cancelable:true}))},300)});
