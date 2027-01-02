@@ -2,15 +2,49 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<script>location.replace("https://luka.gaugein.fr/"+(location.pathname.replace(/^\/S-curit--kehl\/?/i,"").replace(/^index\.html$/,""))+location.search+location.hash)</script>
-<meta http-equiv="refresh" content="0; url=https://luka.gaugein.fr/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<script>/* renvoi instantané vers le vrai site, en gardant le chemin et les paramètres */
+(function(){var p=location.pathname.replace(/^\/S-curit--kehl\/?/i,"").replace(/^index\.html$/,"");location.replace("https://luka.gaugein.fr/"+p+location.search+location.hash)})();</script>
+<meta http-equiv="refresh" content="2; url=https://luka.gaugein.fr/">
 <link rel="canonical" href="https://luka.gaugein.fr/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retrouvons Luka Gaugein · luka.gaugein.fr</title>
+<title>Retrouvons Luka Gaugein — le site a déménagé sur luka.gaugein.fr</title>
 <meta property="og:title" content="Retrouvons Luka Gaugein">
+<meta property="og:description" content="Le site de recherche de Luka Gaugein est désormais sur luka.gaugein.fr">
 <meta property="og:url" content="https://luka.gaugein.fr/">
 <meta property="og:image" content="https://luka.gaugein.fr/og-luka.jpg">
-<style>html{background:#030304;color:#f2f3f5;font:18px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}a{color:#ff5a73}</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#060608;color:#f2f3f5;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;padding:24px;min-height:100vh;
+background-image:radial-gradient(900px 500px at 50% -10%,rgba(227,11,44,.22),transparent 70%)}
+.c{width:100%;max-width:440px;text-align:center;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #e30b2c;margin:0 auto 18px;display:block;box-shadow:0 8px 30px rgba(227,11,44,.35)}
+.k{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff8fa0;background:rgba(227,11,44,.14);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(22px,6vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+h1 b{color:#ff5a73}
+p{color:#c4c8d2;font-size:16px;line-height:1.55;margin:0 0 22px}
+.dom{color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:16px;
+background:linear-gradient(180deg,#ff3d5e,#e30b2c);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;
+box-shadow:0 10px 30px rgba(227,11,44,.4)}
+.btn svg{width:20px;height:20px}
+.wait{margin-top:18px;font-size:13.5px;color:#8b8f9a}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.25);border-top-color:#ff5a73;border-radius:50%;vertical-align:-2px;margin-right:7px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.by{margin-top:26px;font-size:12px;color:#6b6f79}
+</style>
 </head>
-<body><p>Le site est maintenant sur<br><a href="https://luka.gaugein.fr/">luka.gaugein.fr</a></p></body>
+<body>
+<main class="c">
+<img class="ph" src="luka.jpg" alt="Luka Gaugein, 21 ans">
+<span class="k">Avis de recherche</span>
+<h1>Le site <b>Retrouvons Luka Gaugein</b> a une nouvelle adresse</h1>
+<p>Vous êtes redirigé vers <span class="dom">luka.gaugein.fr</span>, le site de recherche officiel, fait en accord avec la famille.</p>
+<a class="btn" href="https://luka.gaugein.fr/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Continuer vers luka.gaugein.fr</a>
+<div class="wait"><span class="spin"></span>Redirection automatique…</div>
+<div class="by">© 2026-2027 Brice Jacotet · Alpha Korner</div>
+</main>
+</body>
 </html>
