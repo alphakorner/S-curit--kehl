@@ -157,6 +157,7 @@ header.top{gap:8px;min-height:57px;padding:calc(10px + var(--sat)) 24px 10px;bac
 .tile i.pb{height:8px;border-radius:999px;margin-top:10px}.tile i.pb u,.bar i:after,.blue .bar i:after{border-radius:999px;background:linear-gradient(180deg,rgb(255 255 255/.38),rgb(255 255 255/0) 46%),linear-gradient(90deg,var(--ak-gbar-c1),var(--ak-gbar-c2),var(--ak-gbar-c3),var(--ak-gbar-c1));background-size:100% 100%,300% 100%;animation:gbf 2.4s linear infinite}@keyframes gbf{to{background-position:0 0,300% 0}}.bar i{height:8px;border-radius:999px}#view.ent .bar i:after{animation:gbf 2.4s linear infinite,gbg .9s var(--ak-gbar-ease)}@keyframes gbg{from{width:0}}
 /* connexion */
 .lg-ic svg{color:#fff!important}.lg-ic{box-shadow:none}:root:not(.dark) #login{background:rgb(250 250 250/.8)}:root:not(.dark) #login form{box-shadow:0 20px 45px -18px rgb(0 0 0/.22)}
+.tiles:has(>.vb){grid-template-columns:1fr 1fr}.tiles:has(>.vb) h3{letter-spacing:.035em}
 /* clair : les deux grandes cartes rouges restent légères */
 :root:not(.dark) .tile.vb{background:linear-gradient(120deg,#fdeef0,#fff 70%);border-color:#f3b9c2}:root:not(.dark) .hsum{background:linear-gradient(135deg,#fdf0f2,#fff 60%)!important;border:1px solid #f0cfd5!important}:root:not(.dark) .hs-main b{text-shadow:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important}}
@@ -344,7 +345,7 @@ function totals(){if(U.done||(TV&&Date.now()-TVt<18e5))return Promise.resolve();
 /* Vues totales : 400 000 vues de l'ancienne base (chiffre donné par Brice, elles ne sont pas dans Supabase)
    + les vraies vues enregistrées depuis le 29 décembre 2026. Simple comptage en lecture : rien n'est changé dans la base. */
 var VB={base:400000,since:"2026-12-29T00:00:00+01:00",n:null,busy:false};try{var _b=JSON.parse(localStorage.getItem("adm_vb")||"null");if(_b&&_b.s===VB.since){VB.n=_b.n;VB.cur=_b.c}}catch(e){}
-function vbDraw(){var b=$("vbN"),t=$("vbS");if(b)b.textContent=VB.n==null?"…":fmt(VB.base+VB.n);if(t)t.textContent=VB.n==null?"calcul en cours":fmt(VB.base)+" avant + "+fmt(VB.n)+" depuis le 29 déc."}
+function vbDraw(){var b=$("vbN"),t=$("vbS");if(b)b.textContent=VB.n==null?"…":fmt(VB.base+VB.n);if(t)t.textContent=VB.n==null?"calcul en cours":"depuis le commencement"}
 function vbLoad(){if(VB.busy)return;VB.busy=true;var fin=new Date(Date.now()-5000).toISOString(),q=sb.from("visits").select("id",{count:"exact",head:true}).lt("created_at",fin),suite=VB.n!=null&&VB.cur;
  /* une fois le total connu, on n'ajoute que les nouvelles visites : recompter toute la table chaque minute ralentissait la base */
  q.gte("created_at",suite?VB.cur:VB.since).then(function(r){VB.busy=false;if(r.error||r.count==null)return;VB.n=(suite?VB.n:0)+r.count;VB.cur=fin;try{localStorage.setItem("adm_vb",JSON.stringify({s:VB.since,n:VB.n,c:fin}))}catch(e){}vbDraw()},function(){VB.busy=false})}
@@ -475,7 +476,7 @@ var R={};
 R.home=function(){var HL=LIST.filter(function(o){return o.v.length||o.e.length}),N=HL.length,f=function(k){return function(o){return o[k]}},c=function(k){return HL.filter(f(k)).length};
  var P=partial(),EV=!!CA.geo_trail,W=P?new Date(P).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"",noQ=!Object.keys(ST.q).length;
  var p=function(k){if(P)return"";var x=prevCount(k?f(k):null);return x==null?"":" "+evo(k?c(k):N,x)};
- var per=ST.range===1?"aujourd'hui":ST.range===7?"7 derniers jours":ST.range===30?"30 derniers jours":"depuis le lancement",D=days14(),vis=vCount(ST.range),
+ var per=ST.range===1?"aujourd'hui":ST.range===7?"7 derniers jours":ST.range===30?"30 derniers jours":"depuis le commencement",D=days14(),vis=vCount(ST.range),
   inP=function(L){return L.filter(function(x){return inRange(Date.parse(x.created_at))}).length},daily=function(L){var m={};L.forEach(function(x){var d=dayOf(x.created_at);m[d]=(m[d]||0)+1});return D.map(function(d){return m[d]||0})},
   ud=null,TM=window.ADM&&ADM.tm?ADM.tm():[];
  if(U.done)ud=uDaily();
@@ -484,12 +485,9 @@ R.home=function(){var HL=LIST.filter(function(o){return o.v.length||o.e.length})
  var det=function(href,label,k){if(noQ&&k==="geo")return gs?tile(href,label,fmt(gs.n),UN?pcs(gs.n,UN):per,cv(gs.d)):tile(href,label,"…","chargement",0);
   return EV?tile(href,label,fmt(c(k)),P?"depuis le "+W:pcs(c(k),N)+p(k),P?0:f(k)):tile(href,label,"…","chargement",0)};
  V.innerHTML='<div class="tiles"><a class="tile gl vb" href="#visits"><h3>Vues totales</h3><b id="vbN">…</b><small id="vbS"></small></a>'
- +(noQ?tile("#visits","Visites",vis==null?"…":fmt(vis),vis==null?"calcul en cours":per,U.done?D.map(function(d){return U.d[d]||0}):0)
-  +(U.done?tile("#visits","Visiteurs uniques",fmt(uCount(ST.range)),per,D.map(function(d){return ud[d]||0})):'<a class="tile gl" href="#visits"><h3>Visiteurs uniques</h3><b>…</b><small id="uSub">comptage '+uPct()+' %</small><i class="pb"><u id="uBar" style="width:'+Math.max(3,uPct())+'%"></u></i></a>')
-  :tile("#visits","Visiteurs",fmt(N),(P?"depuis le "+W:per)+p(),P?0:undefined))
- +tile("#subs","Abonnés",fmt(noQ?inP(RAW.s):c("sub")),noQ?per:P?"depuis le "+W:pcs(c("sub"),N),noQ?daily(RAW.s):0)
- +(noQ?tile("#inbox","Témoignages",fmt(inP(TM)),per,daily(TM)):"")
- +det("#geo","Positions partagées","geo")+"</div>"
+ +(noQ?"":tile("#visits","Visiteurs",fmt(N),(P?"depuis le "+W:per)+p(),P?0:undefined))
+ +tile("#subs","Personnes mobilisées",fmt(noQ?inP(RAW.s):c("sub")),noQ?"abonnés"+(ST.range>1?", ":" ")+per:P?"depuis le "+W:pcs(c("sub"),N),noQ?daily(RAW.s):0)
+ +(noQ?tile("#inbox","Témoignages",'<span id="tmN">'+fmt(ADM.tmTotal?ADM.tmTotal():TM.length)+"</span>","serveurs nxt1 / nxt2",daily(TM)):"")+"</div>"
  +'<div class="card gl" style="margin-top:12px"><h3>Visiteurs par jour</h3><div class="ch"><canvas id="cDay"></canvas></div></div>'
  +'<div class="sec">Dernières visites · en direct<span class="sp"></span><a class="bt2" href="#visits" style="display:inline-flex;align-items:center;text-decoration:none">Tout voir</a></div><div class="card gl" id="tHome"></div>';
  vbDraw();if(!VB.t||Date.now()-VB.t>3e4){VB.t=Date.now();vbLoad()}

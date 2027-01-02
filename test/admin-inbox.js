@@ -8,7 +8,9 @@ A.TT.inbox="Messagerie";
 var INS=/^Inscription bénévole pour les battues\.\s+Me tenir informé des suites : (oui|non)\s+Me recontacter en cas de besoin : (oui|non)\s*(\n— Infos d'envoi —[\s\S]*)?$/,M=[],I=[];
 function estIns(x){return!!x.email&&!x.media_path&&INS.test(x.content||"")}
 function range(){M=[];I=[];T.forEach(function(x){(estIns(x)?I:M).push(x)})}
-A.tm=function(){return M};A.ins=function(){return I};
+A.tm=function(){return M};
+/* Total affiché à l'accueil. 678 = nombre donné par Brice le 02/01/2027 à 4 h 31 pour les serveurs nxt1 et nxt2 réunis ; la base de ce site en contenait 125 à ce moment. Chaque témoignage reçu ensuite ici s'ajoute. */
+var TM0=678,TM1=Date.parse("2027-01-02T03:31:00Z");A.tmTotal=function(){return TM0+M.filter(function(x){return Date.parse(x.created_at)>TM1}).length};A.ins=function(){return I};
 A.insDel=function(ids){if(!ids.length)return Promise.resolve({});return sb.from("testimonies").update({is_deleted:true}).in("id",ids).then(function(r){if(!r.error){T=T.filter(function(x){return ids.indexOf(x.id)<0});badge()}return r})};
 var T=[],OK=null,ST={f:"all",sort:"new",q:"",sel:null},sound=localStorage.getItem("adm_snd")!=="0",URLS={},mini=null,started=false;
 
@@ -19,7 +21,7 @@ function load(){return sb.from("testimonies").select("*").eq("is_deleted",false)
 /* la base répond par paquets : on continue jusqu'au dernier message, pour que rien ne manque dans la Messagerie ni dans « Tri et pistes » */
 var tout=false,enc=null;function anciens(){if(enc)return enc;return enc=(function suite(k){return sb.from("testimonies").select("*").eq("is_deleted",false).order("created_at",{ascending:false}).order("id",{ascending:false}).range(Math.max(0,T.length-20),T.length+979).then(function(r){if(r.error)throw r.error;var v={},N;T.forEach(function(x){v[x.id]=1});N=(r.data||[]).filter(function(x){return!v[x.id]});T=T.concat(N);if(N.length&&k<300)return suite(k+1);tout=true;badge();if(k&&cur()&&$("ibL"))list()})})(0).then(function(){enc=null},function(){enc=null})}
 A.tmTout=function(){return tout?Promise.resolve():anciens().then(function(){if(!tout)throw new Error("incomplet")})};
-function badge(){range();var n=M.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka";if(A.tmCh)A.tmCh()}
+function badge(){range();var n=M.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}var q=$("tmN");if(q)q.textContent=A.tmTotal().toLocaleString("fr-FR");document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka";if(A.tmCh)A.tmCh()}
 function upd(x,patch){Object.keys(patch).forEach(function(k){x[k]=patch[k]});badge();return sb.from("testimonies").update(patch).eq("id",x.id).then(function(r){if(r.error)toast("Échec de l'enregistrement : "+r.error.message,1)})}
 function start(){if(started)return;started=true;load();
  sb.channel("inbox").on("postgres_changes",{event:"INSERT",schema:"public",table:"testimonies"},function(p){var x=p.new;if(x.is_deleted)return;if(T.some(function(y){return y.id===x.id}))return;T.unshift(x);badge();if(estIns(x)){if(A.insNew)A.insNew(x);return}
