@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="dark"><style id="lk-pre">html,body{background:#060609;color:#f5f5f7}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- noindex tant qu'aucun flyer n'est en ligne. À remplacer par index,follow quand flyers.json en contient. -->
 <meta name="robots" content="noindex,nofollow">
 <title>Flyers de recherche · Luka Gaugein, dans votre langue</title>
 <meta name="description" content="Choisissez votre langue, puis téléchargez, imprimez ou partagez le flyer de recherche de Luka Gaugein, 21 ans, disparu à Kehl le 12 décembre 2026.">
-
-<meta property="og:title" content="Flyers de recherche · Luka Gaugein"><meta property="og:description" content="Le flyer dans votre langue, à imprimer et à partager."><meta property="og:image" content="https://luka.gaugein.fr/og-luka.jpg"><meta property="og:url" content="https://luka.gaugein.fr/flyers.html">
+<meta property="og:title" content="Flyers de recherche · Luka Gaugein"><meta property="og:description" content="L’affiche de recherche dans votre langue, en PDF, à imprimer et à partager."><meta property="og:image" content="https://luka.gaugein.fr/og-luka.jpg"><meta property="og:url" content="https://luka.gaugein.fr/flyers.html">
 <meta name="theme-color" content="#060609"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--r:#e30b2c;--tx:#f5f5f7;--mu:#a9abb6;--line:rgba(255,255,255,.12);--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--sab:env(safe-area-inset-bottom,0px)}
@@ -20,38 +18,44 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .top{display:flex;align-items:center;gap:12px;min-height:46px}
 .bk{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;border:1px solid var(--line);background:#14151b;cursor:pointer;text-decoration:none}.bk svg{width:20px;height:20px}[dir=rtl] .bk svg{transform:scaleX(-1)}
 .et{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-size:14px;font-weight:650;color:var(--mu)}.et i{width:26px;height:6px;border-radius:9px;background:rgba(255,255,255,.16)}.et i.on{background:var(--r)}
-h1{margin:26px 0 8px;font-size:clamp(34px,9.4vw,60px);line-height:1.04;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+h1{margin:22px 0 8px;font-size:clamp(28px,7.6vw,46px);line-height:1.04;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
 .lead{margin:0;max-width:34em;font-size:17px;line-height:1.5;color:#d9dae0;text-wrap:pretty}
 /* recherche */
-.sb{position:sticky;top:0;z-index:5;margin:22px -16px 0;padding:10px 16px 12px;background:linear-gradient(180deg,#060609 78%,rgba(6,6,9,0))}
-.s{display:flex;align-items:center;gap:10px;height:58px;padding:0 8px 0 18px;border-radius:19px;border:1.5px solid rgba(255,255,255,.2);background:#15161d;transition:border-color .2s,box-shadow .2s}[dir=rtl] .s{padding:0 18px 0 8px}
+.sb{position:sticky;top:0;z-index:5;margin:14px -16px 0;padding:10px 16px 12px;background:linear-gradient(180deg,#060609 78%,rgba(6,6,9,0))}
+.s{display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:#15161d;transition:border-color .2s,box-shadow .2s}[dir=rtl] .s{padding:0 16px 0 6px}
 .s:focus-within{border-color:var(--r);box-shadow:0 0 0 4px rgba(227,11,44,.22)}
 .s svg{flex:none;width:22px;height:22px}.s input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font-size:17px;font-weight:550}.s input::placeholder{color:#9c9ea9;opacity:1}.s input::-webkit-search-cancel-button{display:none}
 .s button{flex:none;width:42px;height:42px;border:0;border-radius:13px;background:rgba(255,255,255,.09);cursor:pointer;display:grid;place-items:center}.s button svg{width:16px;height:16px}
-h2{margin:22px 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
-.g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:640px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:920px){.g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* une langue */
-.l{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:138px;padding:14px;border-radius:22px;border:2px solid transparent;text-align:start;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .3s cubic-bezier(.3,1.5,.5,1),border-color .2s;-webkit-tap-highlight-color:transparent}
-.l:active{transform:scale(.965)}.l:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(hover:hover){.l:hover{transform:translateY(-3px)}}
-.l u{display:grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:23px;background:rgba(0,0,0,.34);color:#fff;font-size:15px;font-weight:800;letter-spacing:.02em;text-decoration:none}
-.l span{display:block;margin-top:auto;width:100%;min-width:0}.l b{display:block;font-size:19px;line-height:1.25;font-weight:750;letter-spacing:-.015em;overflow-wrap:anywhere}.l small{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.86)}
-.l em{position:absolute;top:16px;inset-inline-end:14px;display:flex;align-items:center;gap:6px;font-style:normal;font-size:13px;font-weight:700}.l em:before{content:"";width:9px;height:9px;border-radius:50%;background:#35e07a}
-.l .ck{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border-radius:50%;display:none;place-items:center;background:#fff;color:#b00620}.l .ck svg{width:18px;height:18px}
-.l[aria-checked=true]{border-color:#fff}.l[aria-checked=true] .ck{display:grid;animation:pop .35s cubic-bezier(.3,1.7,.5,1)}.l[aria-checked=true] em{display:none}@keyframes pop{from{transform:scale(0)}}
+h2{margin:20px 0 10px;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.g{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:920px){.g{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+/* une langue : drapeau, nom, nom français */
+.l{display:flex;align-items:center;gap:11px;min-height:60px;padding:8px 12px;border-radius:15px;border:1px solid var(--line);background:#121319;text-align:start;cursor:pointer;color:#fff;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+.l:active{transform:scale(.975)}.l:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(hover:hover){.l:hover{background:#1a1c24;border-color:rgba(255,255,255,.26)}}
+.dr{flex:none;display:block;width:30px;height:30px;border-radius:50%;background:#23252e;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.l span{flex:1;min-width:0;text-align:left}.l b{display:block;text-align:left;font-size:15.5px;line-height:1.25;font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}.l small{display:block;font-size:13px;line-height:1.3;color:#b9bbc6}
+.l .ck{flex:none;width:22px;height:22px;border-radius:50%;display:none;place-items:center;background:var(--r);color:#fff}.l .ck svg{width:13px;height:13px}
+.l[aria-checked=true]{background:#2a0c14;border-color:var(--r);box-shadow:inset 0 0 0 1px var(--r)}.l[aria-checked=true] .ck{display:grid;animation:pop .3s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:scale(0)}}
+.l b.lg{font-size:14px;letter-spacing:-.03em}
+.pr2{margin:-6px 0 12px;font-size:14.5px;color:#c9cbd4}
 .vide{padding:30px 4px;font-size:16px;color:#d9dae0}
 /* bouton suivant */
-.nx{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:16px 16px calc(16px + var(--sab));background:linear-gradient(0deg,#060609 62%,rgba(6,6,9,0));transform:translateY(110%);visibility:hidden;transition:transform .4s cubic-bezier(.2,1,.3,1),visibility .4s}.nx.on{transform:none;visibility:visible}
-.nx button,.b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:0 20px;border:0;border-radius:20px;background:var(--r);color:#fff;font-size:18px;font-weight:750;letter-spacing:-.01em;cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 34px -16px rgba(227,11,44,.9);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.nx button{max-width:520px;margin:0 auto}.nx button:active,.b:active{transform:scale(.97)}.nx svg,.b svg{flex:none;width:21px;height:21px}[dir=rtl] .nx svg{transform:scaleX(-1)}
-.b.n{background:#1a1b23;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-/* page du flyer */
-.fl{display:grid;gap:22px;margin-top:22px}@media(min-width:820px){.fl{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:start;gap:36px}}
-.pg{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px #000}.pg img{display:block;width:100%;height:auto}
-.at{padding:24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(170deg,#2a0a12,#111218 62%)}.at p{margin:0;font-size:20px;line-height:1.4;font-weight:650;letter-spacing:-.01em;text-wrap:balance}.at p+p{margin-top:10px;font-size:15.5px;font-weight:450;letter-spacing:0;color:#d9dae0}
-.at img{display:block;width:100%;height:auto;margin-top:18px;border-radius:14px}
-.ac{display:grid;gap:12px}.ac .two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.tel{margin-top:10px;padding-top:20px;border-top:1px solid var(--line)}.tel h2{margin:0 0 12px}.tel a{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;margin-top:10px;border-radius:18px;background:#14151b;border:1px solid var(--line);text-decoration:none}.tel a svg{flex:none;width:22px;height:22px}.tel a b{white-space:nowrap;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;direction:ltr}.tel a small{margin-inline-start:auto;color:var(--mu);font-size:14px}
+.nx{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:16px 16px calc(14px + var(--sab));background:linear-gradient(0deg,#060609 62%,rgba(6,6,9,0));transform:translateY(110%);visibility:hidden;transition:transform .4s cubic-bezier(.2,1,.3,1),visibility .4s}.nx.on{transform:none;visibility:visible}
+.nx button,.b{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:15px;background:var(--r);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s}
+.nx button{max-width:520px;margin:0 auto}.nx button:active,.b:active{transform:scale(.975)}.nx svg,.b svg{flex:none;width:19px;height:19px}[dir=rtl] .nx svg{transform:scaleX(-1)}.nx .dr{width:24px;height:24px}
+.b:focus-visible,.nx button:focus-visible,.sg button:focus-visible,.si:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b.n{background:#171820;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14.5px;font-weight:650;padding:0 10px;gap:8px}@media(hover:hover){.b:hover{background:#f2153a}.b.n:hover{background:#21232d}}.b u{text-decoration:none;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.22);font-size:13px;font-weight:750;letter-spacing:.02em}
+/* page fermée depuis l'admin */
+.fe{max-width:520px;margin:9vh auto 0;text-align:center}.fe .rd{display:grid;place-items:center;width:72px;height:72px;margin:0 auto;border-radius:22px;background:#1a1c24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.fe .rd svg{width:32px;height:32px}.fe h1{font-size:clamp(26px,7vw,36px)}.fe p{margin:0;font-size:16.5px;line-height:1.5;color:#e2e3e8;text-wrap:balance}.fe p+p{margin-top:12px;font-size:14.5px;color:#c9cbd4}.fe .b{margin-top:26px}.fe .tel{text-align:start}
+/* page de l'affiche */
+.hd{display:flex;align-items:center;gap:14px;margin:20px 0 0}.hd .dr{width:44px;height:44px}.hd h1{margin:0;font-size:clamp(25px,6.6vw,38px)}.hd small{display:block;margin-top:3px;font-size:14px;color:#c9cbd4}
+.sg{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:14px;background:#121319;border:1px solid var(--line)}.sg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:0 8px;border:0;border-radius:10px;background:none;color:#d9dae0;font-size:14.5px;font-weight:650;cursor:pointer}.sg button[aria-pressed=true]{background:#fff;color:#111}.sg .dr{width:20px;height:20px}
+.nt{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:#c9cbd4}
+.fl{display:grid;gap:16px;margin-top:16px}@media(min-width:820px){.fl{grid-template-columns:minmax(0,520px) minmax(300px,1fr);align-items:start;gap:32px}}
+.pg{position:relative;display:block;width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -30px #000}.pg img{display:block;width:100%;height:auto}
+.ac{display:grid;gap:8px}.ac .two{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.si{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:8px;padding:8px 14px;border-radius:15px;border:1px solid var(--line);background:#121319;text-decoration:none}.si img{flex:none;width:36px;height:36px;border-radius:10px;object-fit:cover}.si b{flex:1;font-size:17px;font-weight:750;letter-spacing:-.02em;direction:ltr;text-align:start}[dir=rtl] .si b{text-align:right}.si svg{flex:none;width:18px;height:18px}[dir=rtl] .si svg{transform:scaleX(-1)}
+.tel{margin-top:4px}.tel h2{margin:14px 0 10px}.tel a{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 14px;margin-top:8px;border-radius:15px;background:#121319;border:1px solid var(--line);text-decoration:none}.tel a .dr{width:26px;height:26px}.tel a b{white-space:nowrap;font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;direction:ltr}.tel a small{margin-inline-start:auto;color:#c9cbd4;font-size:14px}
 .v{animation:vin .45s cubic-bezier(.2,.9,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(18px)}}
 #pr{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -63,16 +67,24 @@ h2{margin:22px 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
 <div class="w">
  <div class="top"><a class="bk" id="bk" href="./" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><div class="et" aria-hidden="true"><i class="on"></i><i id="e2"></i></div></div>
 
- <main id="v1" class="v">
-  <h1>Le flyer dans votre langue</h1>
-  <p class="lead">Choisissez une langue, puis appuyez sur Suivant pour voir le flyer, l’imprimer ou le partager.</p>
+ <main id="v1" class="v" hidden>
+  <h1>L’affiche dans votre langue</h1>
+  <p class="lead">Choisissez une langue, puis Suivant. Vous pourrez la télécharger en PDF, l’imprimer ou la partager.</p>
   <div class="sb"><form class="s" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><input id="q" type="search" placeholder="Langue ou pays" aria-label="Chercher une langue ou un pays" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qx" aria-label="Effacer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
   <div id="ls" role="radiogroup" aria-label="Langues"></div>
  </main>
 
  <main id="v2" hidden></main>
+
+ <main id="v3" class="fe" hidden>
+  <span class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/></svg></span>
+  <h1>Flyers indisponibles</h1>
+  <p>Malheureusement, les flyers ne sont pas disponibles pour le moment. Revenez vite !</p>
+  <p lang="de">Die Flyer sind im Moment leider nicht verfügbar. Schauen Sie bald wieder vorbei.</p>
+  <a class="b" href="./">Retour à l’accueil</a>
+ </main>
 </div>
-<div class="nx" id="nx"><button type="button" id="go"><span id="goT">Suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="nx" id="nx"><button type="button" id="go"><img class="dr" id="goD" alt="" width="24" height="24"><span id="goT">Suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <div id="pr" aria-hidden="true"></div>
 
 <script>
@@ -81,88 +93,108 @@ h2{margin:22px 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
 var PRES="fr de gsw en tr ar".split(" "),RTL=" ar fa ur he ps ckb ",
 N=("fr|Français|Français|france belgique suisse luxembourg canada quebec senegal cote d'ivoire\nde|Deutsch|Allemand|allemagne deutschland autriche suisse kehl german\ngsw|Elsässisch|Alsacien|alsace strasbourg\nen|English|Anglais|royaume-uni angleterre etats-unis usa irlande australie canada uk\ntr|Türkçe|Turc|turquie turkey\nar|العربية|Arabe|maroc algerie tunisie egypte syrie irak liban arabie darija\n"
 +"sq|Shqip|Albanais|albanie kosovo\nam|አማርኛ|Amharique|ethiopie\nhy|Հայերեն|Arménien|armenie\naz|Azərbaycanca|Azéri|azerbaidjan\nbm|Bamanankan|Bambara|mali\neu|Euskara|Basque|pays basque\nbe|Беларуская|Biélorusse|bielorussie\nbn|বাংলা|Bengali|bangladesh inde\nbs|Bosanski|Bosnien|bosnie\nbr|Brezhoneg|Breton|bretagne\nbg|Български|Bulgare|bulgarie\nca|Català|Catalan|catalogne espagne\nzh|简体中文|Chinois simplifié|chine mandarin\nzh-TW|繁體中文|Chinois traditionnel|taiwan hong kong\nko|한국어|Coréen|coree du sud\nco|Corsu|Corse|corse\nhr|Hrvatski|Croate|croatie\nda|Dansk|Danois|danemark\nes|Español|Espagnol|espagne mexique argentine colombie\net|Eesti|Estonien|estonie\ntl|Filipino|Filipino|philippines tagalog\nfi|Suomi|Finnois|finlande\nka|ქართული|Géorgien|georgie\nel|Ελληνικά|Grec|grece chypre\nha|Hausa|Haoussa|nigeria niger\nhe|עברית|Hébreu|israel\nhi|हिन्दी|Hindi|inde\nhu|Magyar|Hongrois|hongrie\nid|Bahasa Indonesia|Indonésien|indonesie\nga|Gaeilge|Irlandais|irlande\nis|Íslenska|Islandais|islande\nit|Italiano|Italien|italie\nja|日本語|Japonais|japon\nkab|Taqbaylit|Kabyle|algerie berbere amazigh\nkm|ខ្មែរ|Khmer|cambodge\nku|Kurdî|Kurde (kurmandji)|kurdistan turquie syrie\nckb|کوردیی ناوەندی|Kurde (sorani)|kurdistan irak iran\nlo|ລາວ|Lao|laos\nlv|Latviešu|Letton|lettonie\nln|Lingála|Lingala|congo rdc kinshasa\nlt|Lietuvių|Lituanien|lituanie\nlb|Lëtzebuergesch|Luxembourgeois|luxembourg\nmk|Македонски|Macédonien|macedoine du nord\nms|Bahasa Melayu|Malais|malaisie\nmg|Malagasy|Malgache|madagascar\nmt|Malti|Maltais|malte\nmn|Монгол|Mongol|mongolie\nnl|Nederlands|Néerlandais|pays-bas hollande belgique flandre\nne|नेपाली|Népalais|nepal\nnb|Norsk|Norvégien|norvege\noc|Occitan|Occitan|occitanie\nur|اردو|Ourdou|pakistan inde\nps|پښتو|Pachto|afghanistan pakistan\npa|ਪੰਜਾਬੀ|Pendjabi|inde pakistan\nfa|فارسی|Persan|iran afghanistan farsi dari\nff|Pulaar|Peul|senegal guinee mauritanie fulfulde\npl|Polski|Polonais|pologne\npt|Português|Portugais|portugal bresil angola cap-vert\nrom|Romani|Romani|rom tsigane\nro|Română|Roumain|roumanie moldavie\nru|Русский|Russe|russie\nsr|Српски|Serbe|serbie montenegro\nsi|සිංහල|Singhalais|sri lanka\nsk|Slovenčina|Slovaque|slovaquie\nsl|Slovenščina|Slovène|slovenie\nso|Soomaali|Somali|somalie djibouti\nsv|Svenska|Suédois|suede\nsw|Kiswahili|Swahili|tanzanie kenya congo comores\nta|தமிழ்|Tamoul|sri lanka inde tamil\ncs|Čeština|Tchèque|republique tcheque tchequie\nce|Нохчийн|Tchétchène|tchetchenie\nth|ไทย|Thaï|thailande\nti|ትግርኛ|Tigrigna|erythree ethiopie tigrinya\nuk|Українська|Ukrainien|ukraine\nvi|Tiếng Việt|Vietnamien|vietnam\nwo|Wolof|Wolof|senegal\nyo|Yorùbá|Yoruba|nigeria benin").split("\n").map(function(l){var p=l.split("|");return{c:p[0],n:p[1],f:p[2],k:p[3]||""}}),
-/* ===== Mots de l'écran : suivant | télécharger | imprimer | partager | changer de langue | bientôt | une information ? =====
-   Langue absente d'ici : l'écran reste en français, avec l'anglais dessous. */
-T={fr:"Suivant|Télécharger|Imprimer|Partager|Changer de langue|Le flyer dans cette langue arrive bientôt.|Une information ? Appelez",
-de:"Weiter|Herunterladen|Drucken|Teilen|Sprache ändern|Der Flyer in dieser Sprache ist bald verfügbar.|Hinweise? Rufen Sie an",
-en:"Next|Download|Print|Share|Change language|The flyer in this language is coming soon.|Any information? Call",
-es:"Siguiente|Descargar|Imprimir|Compartir|Cambiar idioma|El folleto en este idioma estará disponible pronto.|¿Tiene información? Llame",
-it:"Avanti|Scarica|Stampa|Condividi|Cambia lingua|Il volantino in questa lingua sarà presto disponibile.|Ha informazioni? Chiami",
-pt:"Seguinte|Transferir|Imprimir|Partilhar|Mudar idioma|O folheto neste idioma estará disponível em breve.|Tem informações? Ligue",
-nl:"Volgende|Downloaden|Afdrukken|Delen|Taal wijzigen|De flyer in deze taal is binnenkort beschikbaar.|Informatie? Bel",
-tr:"İleri|İndir|Yazdır|Paylaş|Dili değiştir|Bu dildeki el ilanı yakında hazır olacak.|Bilginiz mi var? Arayın",
-ar:"التالي|تنزيل|طباعة|مشاركة|تغيير اللغة|سيتوفر المنشور بهذه اللغة قريبًا.|هل لديك معلومات؟ اتصل",
-pl:"Dalej|Pobierz|Drukuj|Udostępnij|Zmień język|Ulotka w tym języku będzie wkrótce dostępna.|Masz informacje? Zadzwoń",
-ro:"Înainte|Descarcă|Tipărește|Distribuie|Schimbă limba|Pliantul în această limbă va fi disponibil în curând.|Aveți informații? Sunați",
-ru:"Далее|Скачать|Печать|Поделиться|Сменить язык|Листовка на этом языке скоро появится.|Есть информация? Звоните",
-uk:"Далі|Завантажити|Друкувати|Поділитися|Змінити мову|Листівка цією мовою скоро з’явиться.|Маєте інформацію? Телефонуйте",
-sq:"Vazhdo|Shkarko|Printo|Shpërnda|Ndrysho gjuhën|Fletushka në këtë gjuhë do të jetë së shpejti në dispozicion.|Keni informacion? Telefononi",
-sr:"Даље|Преузми|Штампај|Подели|Промени језик|Летак на овом језику биће ускоро доступан.|Имате информацију? Позовите",
-hr:"Dalje|Preuzmi|Ispiši|Podijeli|Promijeni jezik|Letak na ovom jeziku uskoro će biti dostupan.|Imate informaciju? Nazovite",
-bs:"Dalje|Preuzmi|Štampaj|Podijeli|Promijeni jezik|Letak na ovom jeziku uskoro će biti dostupan.|Imate informaciju? Nazovite",
-bg:"Напред|Изтегляне|Печат|Споделяне|Смяна на езика|Листовката на този език ще бъде налична скоро.|Имате информация? Обадете се",
-el:"Επόμενο|Λήψη|Εκτύπωση|Κοινοποίηση|Αλλαγή γλώσσας|Το φυλλάδιο σε αυτή τη γλώσσα θα είναι σύντομα διαθέσιμο.|Έχετε πληροφορίες; Καλέστε",
-hu:"Tovább|Letöltés|Nyomtatás|Megosztás|Nyelv váltása|A szórólap ezen a nyelven hamarosan elérhető.|Van információja? Hívja",
-cs:"Další|Stáhnout|Vytisknout|Sdílet|Změnit jazyk|Leták v tomto jazyce bude brzy k dispozici.|Máte informace? Volejte",
-sk:"Ďalej|Stiahnuť|Vytlačiť|Zdieľať|Zmeniť jazyk|Leták v tomto jazyku bude čoskoro k dispozícii.|Máte informácie? Volajte",
-sl:"Naprej|Prenesi|Natisni|Deli|Spremeni jezik|Letak v tem jeziku bo kmalu na voljo.|Imate informacije? Pokličite",
-mk:"Следно|Преземи|Печати|Сподели|Смени јазик|Летокот на овој јазик наскоро ќе биде достапен.|Имате информација? Јавете се",
-da:"Næste|Download|Udskriv|Del|Skift sprog|Flyeren på dette sprog kommer snart.|Har du oplysninger? Ring",
-sv:"Nästa|Ladda ner|Skriv ut|Dela|Byt språk|Flygbladet på detta språk kommer snart.|Har du information? Ring",
-nb:"Neste|Last ned|Skriv ut|Del|Bytt språk|Flygebladet på dette språket kommer snart.|Har du opplysninger? Ring",
-fi:"Seuraava|Lataa|Tulosta|Jaa|Vaihda kieli|Lentolehtinen tällä kielellä on pian saatavilla.|Onko sinulla tietoa? Soita",
-et:"Edasi|Laadi alla|Prindi|Jaga|Muuda keelt|Selles keeles lendleht on varsti saadaval.|Kas teil on infot? Helistage",
-lv:"Tālāk|Lejupielādēt|Drukāt|Kopīgot|Mainīt valodu|Lapiņa šajā valodā drīz būs pieejama.|Vai jums ir informācija? Zvaniet",
-lt:"Toliau|Atsisiųsti|Spausdinti|Bendrinti|Keisti kalbą|Skrajutė šia kalba netrukus bus prieinama.|Turite informacijos? Skambinkite",
-ca:"Següent|Baixa|Imprimeix|Comparteix|Canvia d’idioma|El fullet en aquest idioma estarà disponible aviat.|Teniu informació? Truqueu",
-fa:"بعدی|دانلود|چاپ|اشتراک‌گذاری|تغییر زبان|بروشور به این زبان به‌زودی در دسترس خواهد بود.|اطلاعاتی دارید؟ تماس بگیرید",
-ur:"آگے|ڈاؤن لوڈ کریں|پرنٹ کریں|شیئر کریں|زبان تبدیل کریں|اس زبان میں پمفلٹ جلد دستیاب ہوگا۔|کوئی معلومات ہے؟ کال کریں",
-he:"הבא|הורדה|הדפסה|שיתוף|שינוי שפה|העלון בשפה זו יהיה זמין בקרוב.|יש לך מידע? התקשר",
-hi:"आगे|डाउनलोड करें|प्रिंट करें|साझा करें|भाषा बदलें|इस भाषा में पर्चा जल्द उपलब्ध होगा।|कोई जानकारी है? कॉल करें",
-zh:"下一步|下载|打印|分享|更换语言|该语言的传单即将推出。|有线索？请致电","zh-TW":"下一步|下載|列印|分享|變更語言|此語言的傳單即將推出。|有線索？請致電",
-ja:"次へ|ダウンロード|印刷|共有|言語を変更|この言語のチラシは近日公開予定です。|情報をお持ちの方はお電話ください",
-ko:"다음|다운로드|인쇄|공유|언어 변경|이 언어의 전단지는 곧 제공됩니다.|정보가 있으신가요? 전화 주세요",
-vi:"Tiếp theo|Tải xuống|In|Chia sẻ|Đổi ngôn ngữ|Tờ rơi bằng ngôn ngữ này sắp có.|Bạn có thông tin? Hãy gọi",
-th:"ถัดไป|ดาวน์โหลด|พิมพ์|แชร์|เปลี่ยนภาษา|ใบปลิวภาษานี้จะพร้อมเร็ว ๆ นี้|มีข้อมูลไหม โปรดโทร",
-id:"Berikutnya|Unduh|Cetak|Bagikan|Ganti bahasa|Selebaran dalam bahasa ini akan segera tersedia.|Punya informasi? Hubungi",
-ku:"Pêş de|Daxîne|Çap bike|Parve bike|Ziman biguherîne|Belavoka bi vî zimanî di demek nêz de amade dibe.|Agahiya we heye? Telefon bikin",
-sw:"Endelea|Pakua|Chapisha|Shiriki|Badilisha lugha|Kipeperushi kwa lugha hii kitapatikana hivi karibuni.|Una taarifa? Piga simu"};
-var TEINTES=["#a30a22,#3d0610","#12406f,#091a30","#5a2a7a,#210f30","#0f5f55,#062522","#7a3b0c,#2c1504","#39415a,#141721"];
+/* ===== Mots de l'écran : suivant | télécharger | imprimer | partager | changer de langue | une information ? =====
+   Une langue présente ici a son affiche dans flyers/. Les autres ouvrent une affiche voisine, voir VOISIN. */
+T={fr:"Suivant|Télécharger|Imprimer|Partager|Changer de langue|Une information ? Appelez",
+de:"Weiter|Herunterladen|Drucken|Teilen|Sprache ändern|Hinweise? Rufen Sie an",
+en:"Next|Download|Print|Share|Change language|Any information? Call",
+es:"Siguiente|Descargar|Imprimir|Compartir|Cambiar idioma|¿Tiene información? Llame",
+it:"Avanti|Scarica|Stampa|Condividi|Cambia lingua|Ha informazioni? Chiami",
+pt:"Seguinte|Transferir|Imprimir|Partilhar|Mudar idioma|Tem informações? Ligue",
+nl:"Volgende|Downloaden|Afdrukken|Delen|Taal wijzigen|Informatie? Bel",
+tr:"İleri|İndir|Yazdır|Paylaş|Dili değiştir|Bilginiz mi var? Arayın",
+ar:"التالي|تنزيل|طباعة|مشاركة|تغيير اللغة|هل لديك معلومات؟ اتصل",
+pl:"Dalej|Pobierz|Drukuj|Udostępnij|Zmień język|Masz informacje? Zadzwoń",
+ro:"Înainte|Descarcă|Tipărește|Distribuie|Schimbă limba|Aveți informații? Sunați",
+ru:"Далее|Скачать|Печать|Поделиться|Сменить язык|Есть информация? Звоните",
+uk:"Далі|Завантажити|Друкувати|Поділитися|Змінити мову|Маєте інформацію? Телефонуйте",
+sq:"Vazhdo|Shkarko|Printo|Shpërnda|Ndrysho gjuhën|Keni informacion? Telefononi",
+sr:"Даље|Преузми|Штампај|Подели|Промени језик|Имате информацију? Позовите",
+hr:"Dalje|Preuzmi|Ispiši|Podijeli|Promijeni jezik|Imate informaciju? Nazovite",
+bs:"Dalje|Preuzmi|Štampaj|Podijeli|Promijeni jezik|Imate informaciju? Nazovite",
+bg:"Напред|Изтегляне|Печат|Споделяне|Смяна на езика|Имате информация? Обадете се",
+el:"Επόμενο|Λήψη|Εκτύπωση|Κοινοποίηση|Αλλαγή γλώσσας|Έχετε πληροφορίες; Καλέστε",
+hu:"Tovább|Letöltés|Nyomtatás|Megosztás|Nyelv váltása|Van információja? Hívja",
+cs:"Další|Stáhnout|Vytisknout|Sdílet|Změnit jazyk|Máte informace? Volejte",
+sk:"Ďalej|Stiahnuť|Vytlačiť|Zdieľať|Zmeniť jazyk|Máte informácie? Volajte",
+sl:"Naprej|Prenesi|Natisni|Deli|Spremeni jezik|Imate informacije? Pokličite",
+mk:"Следно|Преземи|Печати|Сподели|Смени јазик|Имате информација? Јавете се",
+da:"Næste|Download|Udskriv|Del|Skift sprog|Har du oplysninger? Ring",
+sv:"Nästa|Ladda ner|Skriv ut|Dela|Byt språk|Har du information? Ring",
+nb:"Neste|Last ned|Skriv ut|Del|Bytt språk|Har du opplysninger? Ring",
+fi:"Seuraava|Lataa|Tulosta|Jaa|Vaihda kieli|Onko sinulla tietoa? Soita",
+et:"Edasi|Laadi alla|Prindi|Jaga|Muuda keelt|Kas teil on infot? Helistage",
+lv:"Tālāk|Lejupielādēt|Drukāt|Kopīgot|Mainīt valodu|Vai jums ir informācija? Zvaniet",
+lt:"Toliau|Atsisiųsti|Spausdinti|Bendrinti|Keisti kalbą|Turite informacijos? Skambinkite",
+ca:"Següent|Baixa|Imprimeix|Comparteix|Canvia d’idioma|Teniu informació? Truqueu",
+fa:"بعدی|دانلود|چاپ|اشتراک‌گذاری|تغییر زبان|اطلاعاتی دارید؟ تماس بگیرید",
+ur:"آگے|ڈاؤن لوڈ کریں|پرنٹ کریں|شیئر کریں|زبان تبدیل کریں|کوئی معلومات ہے؟ کال کریں",
+he:"הבא|הורדה|הדפסה|שיתוף|שינוי שפה|יש לך מידע? התקשר",
+hi:"आगे|डाउनलोड करें|प्रिंट करें|साझा करें|भाषा बदलें|कोई जानकारी है? कॉल करें",
+zh:"下一步|下载|打印|分享|更换语言|有线索？请致电","zh-TW":"下一步|下載|列印|分享|變更語言|有線索？請致電",
+ja:"次へ|ダウンロード|印刷|共有|言語を変更|情報をお持ちの方はお電話ください",
+ko:"다음|다운로드|인쇄|공유|언어 변경|정보가 있으신가요? 전화 주세요",
+vi:"Tiếp theo|Tải xuống|In|Chia sẻ|Đổi ngôn ngữ|Bạn có thông tin? Hãy gọi",
+th:"ถัดไป|ดาวน์โหลด|พิมพ์|แชร์|เปลี่ยนภาษา|มีข้อมูลไหม โปรดโทร",
+id:"Berikutnya|Unduh|Cetak|Bagikan|Ganti bahasa|Punya informasi? Hubungi",
+ku:"Pêş de|Daxîne|Çap bike|Parve bike|Ziman biguherîne|Agahiya we heye? Telefon bikin",
+sw:"Endelea|Pakua|Chapisha|Shiriki|Badilisha lugha|Una taarifa? Piga simu"};
+/* ===== Langues sans affiche : celles à proposer à la place, la plus proche d'abord ===== */
+var VOISIN={gsw:"de fr",lb:"de fr",br:"fr",co:"fr",oc:"fr",eu:"es fr",be:"ru en",hy:"ru fr",az:"tr ru",ka:"ru en",ce:"ru fr",mn:"ru en",kab:"fr ar",ckb:"ar en",ps:"fa ur",pa:"hi ur",ne:"hi en",ms:"id en",rom:"ro fr",tl:"en fr",ga:"en fr",is:"en da",mt:"en it"};
 var $=function(i){return document.getElementById(i)},F={},sel=null,BY={};
-N.forEach(function(l,i){BY[l.c]=l;l.t=TEINTES[i%TEINTES.length].split(",");l.z=plat([l.c,l.n,l.f,l.k].join(" "))});
+N.forEach(function(l){BY[l.c]=l;l.z=plat([l.c,l.n,l.f,l.k].join(" "))});
 function plat(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function mots(c){return(T[c]||T.fr).split("|")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var CK='<i class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>';
-function carte(l){return'<button type="button" class="l" role="radio" aria-checked="'+(sel===l.c)+'" data-c="'+l.c+'" style="--c1:'+l.t[0]+";--c2:"+l.t[1]+'"><u>'+l.c.replace("zh-TW","繁").replace(/^zh$/,"简").toUpperCase()+"</u>"+(F[l.c]?"<em>Prêt</em>":"")+CK+'<span><b lang="'+l.c+'" dir="auto">'+esc(l.n)+"</b>"+(l.n!==l.f?"<small>"+esc(l.f)+"</small>":"")+"</span></button>"}
+Object.keys(T).forEach(function(c){var p="flyers/luka-gaugein-"+c.toLowerCase();F[c]={img:p+".jpg",pdf:p+".pdf"}});
+function dr(c){return'<img class="dr" src="img/drapeaux/'+c+'.svg" alt="" width="30" height="30" loading="lazy" decoding="async">'}
+function carte(l){return'<button type="button" class="l" role="radio" aria-checked="'+(sel===l.c)+'" data-c="'+l.c+'">'+dr(l.c)+'<span><b'+(l.n.length>13?' class="lg"':"")+' lang="'+l.c+'" dir="auto">'+esc(l.n)+"</b>"+(l.n!==l.f?"<small>"+esc(l.f)+"</small>":"")+"</span>"+CK+"</button>"}
+function grille(t,L){return"<h2>"+t+'</h2><div class="g">'+L.map(carte).join("")+"</div>"}
 function liste(){var q=plat($("q").value.trim());$("qx").hidden=!q;var h="";
  if(q){var R=N.filter(function(l){return l.z.indexOf(q)>-1}).sort(function(a,b){var s=function(l){return plat(l.n).indexOf(q)===0||plat(l.f).indexOf(q)===0?0:1};return s(a)-s(b)});
-  h=R.length?'<div class="g" style="margin-top:14px">'+R.map(carte).join("")+"</div>":'<p class="vide">Aucune langue trouvée pour « '+esc($("q").value.trim())+" ». Essayez le nom du pays.</p>"}
- else{h='<h2>À la frontière</h2><div class="g">'+PRES.map(function(c){return carte(BY[c])}).join("")+"</div><h2>Toutes les langues</h2><div class=\"g\">"+N.filter(function(l){return PRES.indexOf(l.c)<0}).map(carte).join("")+"</div>"}
+  h=R.length?'<div class="g" style="margin-top:12px">'+R.map(carte).join("")+"</div>":'<p class="vide">Aucune langue trouvée pour « '+esc($("q").value.trim())+" ». Essayez le nom du pays.</p>"}
+ else{var X=N.filter(function(l){return PRES.indexOf(l.c)<0});
+  h=grille("À la frontière",PRES.map(function(c){return BY[c]}))+grille("Toutes les langues",X.filter(function(l){return F[l.c]}))+grille("Autres langues",X.filter(function(l){return!F[l.c]})).replace("</h2>",'</h2><p class="pr2">L’affiche s’ouvre dans une langue voisine.</p>')}
  $("ls").innerHTML=h}
-function barre(){$("nx").classList.toggle("on",!!sel&&$("v2").hidden);if(sel){$("goT").textContent=mots(sel)[0]+" · "+BY[sel].n;$("goT").lang=T[sel]?sel:"fr"}}
+function barre(){$("nx").classList.toggle("on",!!sel&&$("v2").hidden);if(sel){$("goD").src="img/drapeaux/"+sel+".svg";$("goT").textContent=mots(sel)[0]+" · "+BY[sel].n;$("goT").lang=T[sel]?sel:"fr"}}
 $("ls").addEventListener("click",function(e){var b=e.target.closest(".l");if(!b)return;sel=b.dataset.c;document.querySelectorAll(".l").forEach(function(x){x.setAttribute("aria-checked",x===b)});barre()});
 $("q").addEventListener("input",liste);$("qx").onclick=function(){$("q").value="";liste();$("q").focus()};
 /* ===== page 2 : le flyer ===== */
 var I={d:'<path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/>',p:'<path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/>',h:'<path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',c:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.700 5.700 3.700 9s-1.200 6.300-3.700 9c-2.500-2.700-3.700-5.700-3.700-9S9.500 5.700 12 3z"/>',t:'<path d="M21 16.500v3a2 2 0 0 1-2.200 2A18 18 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3l1.700 4.500-2 1.500a14 14 0 0 0 5.800 5.800l1.500-2z"/>'};
 function ic(k){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+"</svg>"}
-function flyer(c){var l=BY[c],m=mots(c),f=F[c],V=$("v2"),en=T[c]?null:T.en.split("|");
- document.documentElement.lang=T[c]?c:"fr";document.documentElement.dir=T[c]&&RTL.indexOf(" "+c+" ")>-1?"rtl":"ltr";document.title="Flyer "+l.f+" · Luka Gaugein";
- var fichier=f&&(f.pdf||f.img),mur='<h1 lang="'+c+'" dir="auto">'+esc(l.n)+"</h1>",
- a=f?(f.img?'<a class="pg" href="'+esc(f.pdf||f.img)+'" target="_blank" rel="noopener"><img src="'+esc(f.img)+'" alt="Flyer de recherche de Luka Gaugein, '+esc(l.f)+'"></a>':'<div class="at"><p>PDF · '+esc(l.n)+"</p></div>")
-  :'<div class="at"><p>'+esc(m[5])+"</p>"+(en?'<p lang="en">'+en[5]+"</p>":"")+(c==="fr"?"":'<p lang="fr" dir="ltr">En attendant, l’avis officiel de la Police nationale, en français :</p>')+'<a href="avis-officiel.jpg" target="_blank" rel="noopener"><img src="avis-officiel.jpg" width="565" height="353" alt="Avis officiel de disparition inquiétante de Luka Gaugein, Police nationale"></a></div>',
- b=(f?'<a class="b" href="'+esc(fichier)+'" download>'+ic("d")+esc(m[1])+"</a>"+'<div class="two"><button type="button" class="b n" id="bp">'+ic("p")+esc(m[2])+'</button><button type="button" class="b n" id="bh">'+ic("h")+esc(m[3])+"</button></div>":'<button type="button" class="b" id="bh">'+ic("h")+esc(m[3])+"</button>")+'<button type="button" class="b n" id="bc">'+ic("c")+esc(m[4])+"</button>";
- V.innerHTML=mur+'<div class="fl">'+a+'<div class="ac">'+b+'<div class="tel"><h2>'+esc(m[6])+'</h2><a href="tel:+33390231305">'+ic("t")+'<b>03 90 23 13 05</b><small>France</small></a><a href="tel:+49781212820">'+ic("t")+'<b>+49 781 21 2820</b><small>Deutschland</small></a></div></div></div>';
- V.className="v";V.hidden=false;$("v1").hidden=true;$("e2").className="on";barre();scrollTo(0,0);
+/* ce que l'écran peut montrer pour une langue : son affiche, ou les affiches voisines. En français, l'avis de la police en plus */
+function vues(c){var f=function(x){return{c:x,t:BY[x].n,img:F[x].img,pdf:F[x].pdf}},V=F[c]?[f(c)]:(VOISIN[c]||"fr en").split(" ").map(f);
+ if(c==="fr"){V[0].t="Affiche à imprimer";V.push({c:"",t:"Avis de la police",img:"avis-officiel.jpg",pdf:""})}return V}
+function flyer(c,k){var l=BY[c],m=mots(c),V=vues(c);k=k||0;var f=V[k],E=$("v2"),s=!F[c];
+ document.documentElement.lang=T[c]?c:"fr";document.documentElement.dir=T[c]&&RTL.indexOf(" "+c+" ")>-1?"rtl":"ltr";document.title="Affiche "+l.f+" · Luka Gaugein";
+ E.innerHTML='<div class="hd">'+dr(c)+'<div><h1 lang="'+c+'" dir="auto">'+esc(l.n)+"</h1>"+(l.n!==l.f?"<small>"+esc(l.f)+"</small>":"")+"</div></div>"
+ +(s?'<p class="nt">Pas encore traduite en '+esc(l.f.toLowerCase())+'. Voici l’affiche dans une langue voisine :</p>':"")
+ +(V.length>1?'<div class="sg">'+V.map(function(v,i){return'<button type="button" data-k="'+i+'" aria-pressed="'+(i===k)+'">'+(s?dr(v.c):"")+"<span>"+esc(v.t)+"</span></button>"}).join("")+"</div>":"")
+ +'<div class="fl"><a class="pg" href="'+esc(f.pdf||f.img)+'" target="_blank" rel="noopener"><img src="'+esc(f.img)+'" alt="Affiche de recherche de Luka Gaugein, '+esc(f.c?BY[f.c].f:"avis officiel de la Police nationale")+'"'+(f.pdf?' width="1509" height="2134"':' width="565" height="353"')+"></a>"
+ +'<div class="ac">'+(f.pdf?'<a class="b" href="'+esc(f.pdf)+'" download>'+ic("d")+"<span>"+esc(m[1])+"</span><u>PDF</u></a>":"")
+ +'<div class="two"><a class="b n" href="'+esc(f.img)+'" download>'+ic("d")+"<span>"+(f.pdf?"Image":esc(m[1]))+'</span><u>JPG</u></a><button type="button" class="b n" id="bp">'+ic("p")+esc(m[2])+'</button><button type="button" class="b n" id="bh">'+ic("h")+"<span>"+esc(m[3])+'</span></button><button type="button" class="b n" id="bc">'+ic("c")+esc(m[4])+"</button></div>"
+ +'<a class="si" href="./"><img src="luka.jpg" alt="" width="36" height="36"><b>luka.gaugein.fr</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>'
+ +'<div class="tel"><h2>'+esc(m[5])+'</h2><a href="tel:+33390231305">'+dr("fr")+'<b>03 90 23 13 05</b><small>France</small></a><a href="tel:+49781212820">'+dr("de")+"<b>+49 781 21 2820</b><small>Deutschland</small></a></div></div></div>";
+ E.className="v";E.hidden=false;$("v1").hidden=true;$("e2").className="on";barre();
+ E.querySelectorAll(".sg button").forEach(function(b){b.onclick=function(){if(+b.dataset.k!==k){flyer(c,+b.dataset.k);E.className=""}}});
  $("bc").onclick=function(){history.state&&history.state.f?history.back():(history.replaceState(null,"","flyers.html"),choix())};
- $("bh").onclick=function(){var d={title:"Luka Gaugein · "+l.n,url:location.href},t=$("bh");if(navigator.share)navigator.share(d).catch(function(){});else navigator.clipboard.writeText(d.url).then(function(){var o=t.innerHTML;t.textContent="✓";setTimeout(function(){t.innerHTML=o},1400)})};
- if($("bp"))$("bp").onclick=function(){if(!f.img){open(f.pdf,"_blank","noopener");return}var g=new Image();g.onload=function(){$("pr").innerHTML="";$("pr").appendChild(g);window.print()};g.src=f.img}}
+ /* partage : l'image de l'affiche part avec le lien quand le téléphone le permet */
+ var fi=null,lien="https://luka.gaugein.fr/";if(navigator.canShare&&window.File)fetch(f.img).then(function(r){return r.ok?r.blob():null}).then(function(b){if(!b)return;var x=new File([b],f.img.split("/").pop(),{type:"image/jpeg"});if(navigator.canShare({files:[x]}))fi=x}).catch(function(){});
+ $("bh").onclick=function(){var t=$("bh").querySelector("span"),d=fi?{files:[fi],title:"Luka Gaugein",text:"Luka Gaugein · "+lien}:{title:"Luka Gaugein · "+l.n,url:location.href};
+  if(navigator.share)navigator.share(d).catch(function(){});else navigator.clipboard.writeText(d.url||location.href).then(function(){var o=t.textContent;t.textContent="✓";setTimeout(function(){t.textContent=o},1400)})};
+ $("bp").onclick=function(){var g=new Image();g.onload=function(){$("pr").innerHTML="";$("pr").appendChild(g);window.print()};g.src=f.img}}
 var y1=0;function choix(){document.documentElement.lang="fr";document.documentElement.dir="ltr";document.title="Flyers de recherche · Luka Gaugein, dans votre langue";$("v2").hidden=true;$("v1").hidden=false;$("e2").className="";liste();barre();scrollTo(0,y1)}
-$("go").onclick=function(){if(!sel)return;y1=scrollY;history.pushState({f:sel},"","?l="+sel);flyer(sel)};
+$("go").onclick=function(){if(!sel)return;y1=scrollY;history.pushState({f:sel},"","?l="+sel);flyer(sel);scrollTo(0,0)};
 $("bk").onclick=function(e){if(!$("v2").hidden){e.preventDefault();$("bc").click()}};
-function etat(){var c=new URLSearchParams(location.search).get("l");if(c&&BY[c]){sel=c;flyer(c)}else choix()}
+/* ===== page fermée ou ouverte : réglage de l'admin, le même pour tous (reglages.json) ===== */
+var FERME=false,dit=null;try{FERME=localStorage.getItem("fl_ferme")==="1"}catch(e){}
+function regle(){return Promise.race([fetch("reglages.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}),new Promise(function(o,n){setTimeout(n,4000)})]).then(function(j){FERME=!!(j.flyers&&j.flyers.bloque);try{localStorage.setItem("fl_ferme",FERME?"1":"0")}catch(e){}}).catch(function(){})}
+function suit(){regle().then(function(){if(dit!==null&&dit!==FERME)etat()})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)suit()});setInterval(function(){if(!document.hidden)suit()},60000);
+function etat(){dit=FERME;$("v3").hidden=!FERME;if(FERME){document.documentElement.lang="fr";document.documentElement.dir="ltr";document.title="Flyers indisponibles · Luka Gaugein";$("v1").hidden=$("v2").hidden=true;$("nx").classList.remove("on");document.querySelector(".et").style.visibility="hidden";return}document.querySelector(".et").style.visibility="";var c=new URLSearchParams(location.search).get("l");if(c&&BY[c]){sel=c;flyer(c);scrollTo(0,0)}else choix()}
 addEventListener("popstate",etat);
-fetch("flyers.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){F=j.flyers||{}}).catch(function(){}).then(etat);
+Promise.all([regle(),fetch("flyers.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){for(var c in j.flyers||{})if(BY[c])F[c]=j.flyers[c]}).catch(function(){})]).then(etat);
 })();
 </script>
 <script src="config.js"></script><script src="track.js"></script>

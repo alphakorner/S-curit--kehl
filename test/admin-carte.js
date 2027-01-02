@@ -17,14 +17,17 @@ function b64(b){b=new Uint8Array(b);var o="";for(var i=0;i<b.length;i+=8192)o+=S
 function serre(o){var b=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return Promise.resolve([b,0]);return new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer().then(function(z){return[z,1]})}
 /* la clé du robot est relue à chaque envoi : elle change quand un nouveau robot prend le relais */
 function chiffre(o){var S=crypto.subtle,iv=crypto.getRandomValues(new Uint8Array(12)),k,z;return Promise.all([lire("carte-robot.json"),S.generateKey({name:"AES-GCM",length:256},true,["encrypt"]),serre(o)]).then(function(r){k=r[1];z=r[2];return Promise.all([S.importKey("jwk",Object.assign({},r[0].k,{alg:"RSA-OAEP-256",ext:true}),{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]),S.exportKey("raw",k)])}).then(function(r){return Promise.all([S.encrypt({name:"RSA-OAEP"},r[0],r[1]),S.encrypt({name:"AES-GCM",iv:iv},k,z[0])])}).then(function(r){return{c:b64(r[0]),i:b64(iv),d:b64(r[1]),z:z[1]}})}
-function demande(j){j.id=crypto.randomUUID?crypto.randomUUID():b64(crypto.getRandomValues(new Uint8Array(18))).replace(/[+\/=]/g,"-");
+/* f : fichier du site où la réponse doit apparaître ; suivi(s) : « recu » puis « ecrit » */
+function demande(j,f,suivi){f=f||"carte-maj.json";j.id=crypto.randomUUID?crypto.randomUUID():b64(crypto.getRandomValues(new Uint8Array(18))).replace(/[+\/=]/g,"-");
  return new Promise(function(ok,ko){var t0=Date.now(),recu=0,fini=false,bug="";function fin(f,v){if(fini)return;fini=true;delete ETAT[j.id];clearTimeout(tv);clearTimeout(te);f(v)}
-  ETAT[j.id]=function(p){if(p.s==="refus")fin(ko,err("Publication refusée : "+String(p.m||"").slice(0,120)+"."));else if(!recu)recu=Date.now()};
+  ETAT[j.id]=function(p){if(p.s==="refus")fin(ko,err("Publication refusée : "+String(p.m||"").slice(0,120)+"."));else{if(!recu)recu=Date.now();if(suivi)suivi(p.s)}};
   var tv,te;
   /* seule la carte servie par le site fait foi */
-  (function voit(){lire("carte-maj.json").then(function(o){if((o.ids||[]).indexOf(j.id)>=0)fin(ok,o)}).catch(function(){}).then(function(){if(fini)return;if(Date.now()-t0>480000)return fin(ko,err(recu?"Enregistré, mais la mise en ligne tarde. Rechargez dans quelques minutes.":"Le robot de publication ne répond pas."+(bug?" ("+bug+")":"")));tv=setTimeout(voit,4000)})})();
+  (function voit(){lire(f).then(function(o){if((o.ids||[]).indexOf(j.id)>=0)fin(ok,o)}).catch(function(){}).then(function(){if(fini)return;if(Date.now()-t0>480000)return fin(ko,err(recu?"Enregistré, mais la mise en ligne tarde. Rechargez dans quelques minutes.":"Le robot de publication ne répond pas."+(bug?" ("+bug+")":"")));tv=setTimeout(voit,4000)})})();
   (function envoie(){if(fini)return;if(recu&&Date.now()-recu<120000){te=setTimeout(envoie,5000);return}
    canal().then(function(){return sb.auth.getSession()}).then(function(r){var s=r.data&&r.data.session;if(!s)throw err("session expirée, reconnectez-vous");j.jwt=s.access_token;return chiffre(j)}).then(function(m){if(!fini)return CH.send({type:"broadcast",event:"demande",payload:m})}).catch(function(e){bug=e.message||String(e)}).then(function(){if(!fini)te=setTimeout(envoie,6000)})})()})}
+/* réglages du site : gardés dans reglages.json, donc les mêmes pour tous les visiteurs */
+A.reglages={lire:function(){return lire("reglages.json")},ecrire:function(o,suivi){return demande({op:"opt",o:o},"reglages.json",suivi)}};
 /* { « L-09-45 » : « 3 » } → { « L-09 » : 100 caractères }, espace = case pas touchée */
 function range(D){var M={};Object.keys(D).forEach(function(k){var i=k.lastIndexOf("-"),s=k.slice(0,i);(M[s]=M[s]||new Array(101).join(" ").split(""))[+k.slice(i+1)-1]=D[k]});Object.keys(M).forEach(function(s){var t=M[s].join("");M[s]=/^(\S)\1{99}$/.test(t)?t[0]:t});return M}
 function derange(M){var D={};Object.keys(M||{}).forEach(function(s){var v=String(M[s]);for(var i=0;i<100;i++){var x=v.length===1?v:v[i];if(x&&x!==" ")D[s+"-"+(i+1)]=x}});return D}
