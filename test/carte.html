@@ -1048,7 +1048,9 @@ document.getElementById("gmYes").addEventListener("click",function(){mark();clos
 document.getElementById("gmNo").addEventListener("click",function(){mark();close();window.LK&&LK.ev("geo_consent","no",{via:"ecran"})});
 gm.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("gmNo").click()}if(e.key==="Tab"){var f=gm.querySelectorAll("button,a"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 if(window.top===window&&navigator.geolocation&&window.LK_CFG&&LK_CFG.SUPABASE_URL){
- var later=function(){setTimeout(open,200)};
+ var later=function(){/* la page d'abord : la question vient après le premier geste du visiteur, jamais à l'ouverture (Google déclasse les fenêtres qui couvrent la page) */
+ var E=["scroll","pointerup","keydown"],fait=0;function montre(){var a=document.activeElement,o=[].some.call(document.querySelectorAll('[aria-modal="true"]'),function(x){return x!==gm&&x.getClientRects().length&&getComputedStyle(x).visibility!=="hidden"});if(o||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return setTimeout(montre,4000);open()}
+ function go(){if(fait)return;fait=1;E.forEach(function(e){removeEventListener(e,go,true)});setTimeout(montre,2500)}E.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})})};
  if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(function(r){if(r.state==="granted"){if(st==="yes")ask(false);else later()/* autorisé par le téléphone pour un autre usage : on demande quand même avant d'enregistrer */}else if(r.state==="denied"){if(st!=="no")setSt("no")}else later()}).catch(later)}else later()}
 })();
 </script>
