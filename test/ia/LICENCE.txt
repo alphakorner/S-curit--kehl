@@ -1,0 +1,2 @@
+yolox-nano.onnx : YOLOX-Nano, Copyright (c) 2021-2022 Megvii Inc., licence Apache 2.0
+https://github.com/Megvii-BaseDetection/YOLOX (version 0.1.1rc0, fichier non modifié)
