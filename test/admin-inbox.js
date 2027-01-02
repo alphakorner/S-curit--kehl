@@ -2,7 +2,14 @@
 (function(){"use strict";
 var A=window.ADM;if(!A||!A.ready||!A.sb)return;
 var sb=A.sb,esc=A.esc,$=A.$,BUCKET="testimony-media";
-A.TT.inbox="Messagerie";A.tm=function(){return T};
+A.TT.inbox="Messagerie";
+/* Une inscription bénévole n'est pas une information sur Luka : elle est rangée dans « Abonnés », jamais dans la Messagerie ni dans « Tri et pistes ».
+   Le texte doit être exactement celui du formulaire : au moindre mot en plus, le message reste dans la Messagerie. */
+var INS=/^Inscription bénévole pour les battues\.\s+Me tenir informé des suites : (oui|non)\s+Me recontacter en cas de besoin : (oui|non)\s*(\n— Infos d'envoi —[\s\S]*)?$/,M=[],I=[];
+function estIns(x){return!!x.email&&!x.media_path&&INS.test(x.content||"")}
+function range(){M=[];I=[];T.forEach(function(x){(estIns(x)?I:M).push(x)})}
+A.tm=function(){return M};A.ins=function(){return I};
+A.insDel=function(ids){if(!ids.length)return Promise.resolve({});return sb.from("testimonies").update({is_deleted:true}).in("id",ids).then(function(r){if(!r.error){T=T.filter(function(x){return ids.indexOf(x.id)<0});badge()}return r})};
 var T=[],OK=null,ST={f:"all",sort:"new",q:"",sel:null},sound=localStorage.getItem("adm_snd")!=="0",URLS={},mini=null,started=false;
 
 /* ---------- données ---------- */
@@ -12,10 +19,10 @@ function load(){return sb.from("testimonies").select("*").eq("is_deleted",false)
 /* la base répond par paquets : on continue jusqu'au dernier message, pour que rien ne manque dans la Messagerie ni dans « Tri et pistes » */
 var tout=false,enc=null;function anciens(){if(enc)return enc;return enc=(function suite(k){return sb.from("testimonies").select("*").eq("is_deleted",false).order("created_at",{ascending:false}).order("id",{ascending:false}).range(Math.max(0,T.length-20),T.length+979).then(function(r){if(r.error)throw r.error;var v={},N;T.forEach(function(x){v[x.id]=1});N=(r.data||[]).filter(function(x){return!v[x.id]});T=T.concat(N);if(N.length&&k<300)return suite(k+1);tout=true;badge();if(k&&cur()&&$("ibL"))list()})})(0).then(function(){enc=null},function(){enc=null})}
 A.tmTout=function(){return tout?Promise.resolve():anciens().then(function(){if(!tout)throw new Error("incomplet")})};
-function badge(){var n=T.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka";if(A.tmCh)A.tmCh()}
+function badge(){range();var n=M.filter(function(x){return x.status==="new"}).length,b=$("nI");if(b){b.textContent=n?n:"";b.classList.toggle("on",n>0)}document.title=(n?"("+n+") ":"")+"Admin · Recherche Luka";if(A.tmCh)A.tmCh()}
 function upd(x,patch){Object.keys(patch).forEach(function(k){x[k]=patch[k]});badge();return sb.from("testimonies").update(patch).eq("id",x.id).then(function(r){if(r.error)toast("Échec de l'enregistrement : "+r.error.message,1)})}
 function start(){if(started)return;started=true;load();
- sb.channel("inbox").on("postgres_changes",{event:"INSERT",schema:"public",table:"testimonies"},function(p){var x=p.new;if(x.is_deleted)return;if(T.some(function(y){return y.id===x.id}))return;T.unshift(x);badge();
+ sb.channel("inbox").on("postgres_changes",{event:"INSERT",schema:"public",table:"testimonies"},function(p){var x=p.new;if(x.is_deleted)return;if(T.some(function(y){return y.id===x.id}))return;T.unshift(x);badge();if(estIns(x)){if(A.insNew)A.insNew(x);return}
    toast("Nouveau témoignage"+(x.name?" de "+x.name:"")+" · "+(x.content||"").slice(0,60),0,function(){location.hash="#inbox/"+x.id});ding();if(cur())render()})
   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"testimonies"},function(p){var x=p.new,i=T.findIndex(function(y){return y.id===x.id});if(i<0)return;if(x.is_deleted)T.splice(i,1);else T[i]=x;badge();if(cur())render()}).subscribe()}
 sb.auth.getSession().then(function(r){if(r.data&&r.data.session)start()});
@@ -45,13 +52,13 @@ var tw=null;function toast(m,err,click){if(!tw){tw=document.createElement("div")
 
 function ask(title,text,ok){return new Promise(function(res){var w=document.createElement("div");w.className="ib-mw";w.innerHTML='<div class="ib-md" role="alertdialog" aria-modal="true" aria-labelledby="mdT"><h3 id="mdT">'+esc(title)+"</h3><p>"+esc(text)+'</p><div><button type="button" class="ib-b" data-r="0">Annuler</button><button type="button" class="ib-b dngf" data-r="1">'+esc(ok||"Supprimer")+"</button></div></div>";document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add("in")});var b0=w.querySelector('[data-r="0"]');b0.focus();
  function done(v){w.classList.remove("in");setTimeout(function(){w.remove()},200);document.removeEventListener("keydown",k);res(v)}function k(e){if(e.key==="Escape")done(false)}document.addEventListener("keydown",k);w.onclick=function(e){if(e.target===w)return done(false);var b=e.target.closest("[data-r]");if(b)done(b.dataset.r==="1")}})}
-A.ask=ask;A.ext=ext;A.toast=toast;A.copy=copy;A.gmail=gmail;A.hue=hue;A.ini=ini;
+A.ask=ask;A.ext=ext;A.dev=dev;A.toast=toast;A.copy=copy;A.gmail=gmail;A.hue=hue;A.ini=ini;
 /* ---------- liste ---------- */
 var FL=[["all","Tous"],["new","Non lus"],["contact","Avec contact"],["pos","Avec position"],["media","Avec média"],["dess","Secteurs dessinés"],["flagged","Signalés"],["archived","Archivés"]];
 function pass(x){var f=ST.f;if(f!=="archived"&&x.status==="archived")return false;if(f==="archived")return x.status==="archived";if(f==="new"&&x.status!=="new"&&x.id!==ST.last)return false;if(f==="contact"&&!hasC(x))return false;if(f==="pos"&&!hasPos(x))return false;if(f==="media"&&!x.media_path)return false;if(f==="flagged"&&x.status!=="flagged")return false;if(f==="dess"&&!(A.trace&&A.trace(x)))return false;
  if(ST.q){var q=ST.q.toLowerCase();return[x.name,x.phone,x.email,x.content,x.where_text,x.when_text,x.note].join(" ").toLowerCase().indexOf(q)>-1}return true}
-function rows(){var L=T.filter(pass);L.sort(function(a,b){var na=a.status==="new"||a.id===ST.last,nb=b.status==="new"||b.id===ST.last;if(ST.sort==="unread"&&na!==nb)return na?-1:1;var d=Date.parse(b.created_at)-Date.parse(a.created_at);return ST.sort==="old"?-d:d});return L}
-function count(f){var o=ST.f,q=ST.q,l=ST.last;ST.f=f;ST.q="";ST.last=null;var n=T.filter(pass).length;ST.f=o;ST.q=q;ST.last=l;return n}
+function rows(){var L=M.filter(pass);L.sort(function(a,b){var na=a.status==="new"||a.id===ST.last,nb=b.status==="new"||b.id===ST.last;if(ST.sort==="unread"&&na!==nb)return na?-1:1;var d=Date.parse(b.created_at)-Date.parse(a.created_at);return ST.sort==="old"?-d:d});return L}
+function count(f){var o=ST.f,q=ST.q,l=ST.last;ST.f=f;ST.q="";ST.last=null;var n=M.filter(pass).length;ST.f=o;ST.q=q;ST.last=l;return n}
 function item(x){var n=x.name||x.email||"Anonyme",h=hue(x.name||x.id);
  return'<button type="button" class="ib-it'+(x.status==="new"?" unread":"")+(ST.sel===x.id?" sel":!ST.sel&&ST.last===x.id?" lu":"")+'" data-id="'+esc(x.id)+'"><span class="ib-av" style="--h:'+h+'">'+esc(ini(x.name))+'</span><span class="ib-mid"><span class="ib-top"><b>'+esc(n)+"</b><time>"+esc(when(x.created_at))+'</time></span><span class="ib-ex">'+esc(ext(x).body.replace(/\s+/g," ").slice(0,140))+'</span><span class="ib-tags">'+(ext(x).reason?'<i class="t-rs">'+esc(ext(x).reason)+'</i>':"")+
   (x.status==="new"?'<i class="t-new">Nouveau</i>':"")+(x.status==="flagged"?'<i class="t-fl">Signalé</i>':"")+(x.status==="replied"?'<i class="t-ok">Répondu</i>':"")+(hasC(x)?'<i>'+(x.phone?"📞":"")+(x.email?"✉️":"")+" contact</i>":"")+(hasPos(x)?"<i>📍 lieu</i>":"")+(A.trace&&A.trace(x)?'<i class="t-ok">✏️ secteur dessiné</i>':"")+(ext(x).has?'<i class="t-gp">📍 position</i>':'<i class="t-np">position non captée</i>')+(A.puce?A.puce(x):"")+(x.media_path?"<i>"+(/^video/.test(x.media_type)?"🎬":/^audio/.test(x.media_type)?"🎙️":"📷")+" média</i>":"")+"</span></span></button>"}
@@ -69,8 +76,8 @@ function render(full){var V=$("view");if(!V)return;
   V.innerHTML='<div class="ib'+(sel?" has-sel":"")+'"><section class="ib-l gl"><div class="ib-tb"><input type="search" id="ibQ" placeholder="Rechercher un nom, un lieu, un mot…" value="'+esc(ST.q)+'" aria-label="Rechercher"><select id="ibS" aria-label="Trier"><option value="new">Plus récents</option><option value="old">Plus anciens</option><option value="unread">Non lus d\'abord</option></select></div><div class="ib-fl" id="ibF"></div><div class="ib-list" id="ibL" role="list"></div><div class="ib-ft"><button class="bt2" id="ibCsv">CSV</button><button class="bt2" id="ibJson">JSON</button><button class="bt2" id="ibSnd" aria-pressed="'+sound+'">'+(sound?"🔔 Son activé":"🔕 Son coupé")+'</button></div></section><section class="ib-r gl" id="ibR"></section></div>';
   $("ibS").value=ST.sort;
   $("ibQ").oninput=function(){ST.q=this.value;list(1)};$("ibS").onchange=function(){ST.sort=this.value;list(1)};
-  $("ibCsv").onclick=function(){var H=["created_at","status","name","phone","email","when_text","where_text","where_lat","where_lon","content","media_name","country","client_id","note"],q=function(v){v=v==null?"":String(v);return'"'+v.replace(/"/g,'""')+'"'};A.dl("temoignages.csv","\ufeff"+H.join(";")+"\n"+T.map(function(x){return H.map(function(k){return q(x[k])}).join(";")}).join("\n"),"text/csv")};
-  $("ibJson").onclick=function(){A.dl("temoignages.json",JSON.stringify(T,null,2),"application/json")};
+  $("ibCsv").onclick=function(){var H=["created_at","status","name","phone","email","when_text","where_text","where_lat","where_lon","content","media_name","country","client_id","note"],q=function(v){v=v==null?"":String(v);return'"'+v.replace(/"/g,'""')+'"'};A.dl("temoignages.csv","\ufeff"+H.join(";")+"\n"+M.map(function(x){return H.map(function(k){return q(x[k])}).join(";")}).join("\n"),"text/csv")};
+  $("ibJson").onclick=function(){A.dl("temoignages.json",JSON.stringify(M,null,2),"application/json")};
   $("ibSnd").onclick=function(){sound=!sound;localStorage.setItem("adm_snd",sound?"1":"0");this.textContent=sound?"🔔 Son activé":"🔕 Son coupé";this.setAttribute("aria-pressed",sound);if(sound)ding()};
   $("ibL").onclick=function(e){var b=e.target.closest(".ib-it");if(b)location.hash="#inbox/"+b.dataset.id};
   $("ibF").onclick=function(e){var b=e.target.closest("[data-f]");if(b){ST.f=b.dataset.f;ST.last=null;list(1)}};
@@ -78,11 +85,11 @@ function render(full){var V=$("view");if(!V)return;
  else{document.querySelector(".ib").classList.toggle("has-sel",!!sel);if(sel&&$("ibR").dataset.id!==sel.id)detail(sel);else if(!sel)detail(null)}
  list()}
 function list(top){var K=top?null:A.keep.snap($("ibL")),L=rows();$("ibF").innerHTML=FL.map(function(f){var n=count(f[0]);return'<button type="button" data-f="'+f[0]+'" class="'+(ST.f===f[0]?"on":"")+'">'+f[1]+(n?" <em>"+n+"</em>":"")+"</button>"}).join("");
- $("ibL").innerHTML=L.length?L.map(item).join(""):'<p class="empty" style="padding:28px 16px;text-align:center">'+(T.length?"Aucun message pour ce filtre.":"Aucun témoignage pour l'instant. Ils arriveront ici en direct.")+"</p>";if(top)$("ibL").scrollTop=0;else A.keep.put($("ibL"),K)}
+ $("ibL").innerHTML=L.length?L.map(item).join(""):'<p class="empty" style="padding:28px 16px;text-align:center">'+(M.length?"Aucun message pour ce filtre.":"Aucun témoignage pour l'instant. Ils arriveront ici en direct.")+"</p>";if(top)$("ibL").scrollTop=0;else A.keep.put($("ibL"),K)}
 
 /* ---------- lecture ---------- */
 function detail(x){var R=$("ibR");if(!R)return;if(mini){mini.remove();mini=null}
- if(!x){R.dataset.id="";R.innerHTML='<div class="ib-none"><span>✉️</span><p>Choisissez un message à gauche.</p><small>'+T.length+" témoignage"+(T.length>1?"s":"")+" · "+T.filter(function(y){return y.status==="new"}).length+" non lu(s)</small></div>";return}
+ if(!x){R.dataset.id="";R.innerHTML='<div class="ib-none"><span>✉️</span><p>Choisissez un message à gauche.</p><small>'+M.length+" témoignage"+(M.length>1?"s":"")+" · "+M.filter(function(y){return y.status==="new"}).length+" non lu(s)</small></div>";return}
  var ke=R.dataset.id===String(x.id)?[R.scrollTop,window.scrollY]:null;R.dataset.id=x.id;if(x.status==="new")upd(x,{status:"read"}).then(function(){if($("ibL"))list()});
  var E=ext(x),S=A.sess(),cl=x.client_id&&S[x.client_id]?'<a href="#visits/'+esc(x.client_id)+'">Voir la fiche client</a>':x.client_id?"<code>"+esc(x.client_id.slice(0,8))+"</code>":"—";
  var su="Re: votre témoignage · recherche de Luka Gaugein",rb="Bonjour"+(x.name?" "+x.name.split(" ")[0]:"")+",\n\nMerci pour votre témoignage au sujet de Luka.\n\n\n\n— Votre message du "+full(x.created_at)+" —\n"+(x.content||"");
